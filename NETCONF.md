@@ -262,7 +262,8 @@ commit the configuration
 <rpc>
     <commit/>
 </rpc>
-]]>]]><rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:junos="http://xml.juniper.net/junos/18.3I0/junos">
+]]>]]>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:junos="http://xml.juniper.net/junos/18.3I0/junos">
 <ok/>
 </rpc-reply>
 ]]>]]>
