@@ -1,3 +1,5 @@
+## CURL
+
 curl is an open source command line tool for transferring data.
 ```
 $ curl --version
@@ -5,6 +7,9 @@ $ curl --version
 ```
 $ curl --help
 ```
+
+## Here's a Healthbot REST API demo using CURL.  
+
 Running configuration - get the list of devices
 ```
 $ curl -X GET "https://10.49.126.46:8080/api/v1/device/" -H "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" --insecure
