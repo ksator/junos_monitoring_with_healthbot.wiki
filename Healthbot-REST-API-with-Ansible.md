@@ -1,5 +1,3 @@
-Here's a Healthbot REST API demo using Ansible. 
-
 ### install ansible and healthbot  
 This is not covered 
 
