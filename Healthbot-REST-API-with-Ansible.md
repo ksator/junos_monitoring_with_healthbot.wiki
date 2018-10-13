@@ -6,7 +6,7 @@ This is not covered
 git clone
 cd 
 ```
-### indicate healthbot ip address and credentials, indicate the healthbot desired configuration 
+### indicate some healthbot details (ip address, credentials, desired configuration) 
 ```
 vi variables.yml
 ```
