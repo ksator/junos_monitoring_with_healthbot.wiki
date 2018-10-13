@@ -23,5 +23,7 @@ ansible-playbook pb_configure_healthbot.yml
 ```
 more output/healthbot_running_config_for_devices.json
 ```
+### Verify on healthbot GUI
+This is not covered 
 
 
