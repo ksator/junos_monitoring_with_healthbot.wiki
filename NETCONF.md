@@ -1,3 +1,5 @@
+Healthbot uses MGD (management daemon) and a NETCONF server.   
+
 ssh to healthbot
 ```
 $ ssh root@10.49.126.46
