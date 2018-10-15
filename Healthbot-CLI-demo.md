@@ -1,0 +1,1 @@
+Healthbot uses MGD (management daemon)
