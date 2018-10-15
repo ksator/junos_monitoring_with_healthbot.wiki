@@ -1,0 +1,12 @@
+```
+$ sudo pip install jupyter
+```
+```
+$ pip list | grep jupyter
+jupyter                            1.0.0      
+jupyter-client                     5.2.3      
+jupyter-console                    5.2.0      
+jupyter-core                       4.4.0      
+```
+$ jupyter notebook
+```
