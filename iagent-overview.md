@@ -1,4 +1,5 @@
-# Start a shell session in an iagent container
+# How to start a shell session in an iagent container
+
 ### ssh to healthbot
 ```
 $ ssh root@10.49.126.46
@@ -13,9 +14,22 @@ $ ssh root@10.49.126.46
 ```
 # iagent overview 
 
+Iagent containers use PyEZ tables and views to collect data from Junos devices.  
+PyEZ uses ncclient (NETCONF client implementation in Python).  
+This is orchestrated by SaltStack.  
+
 ### Tables and Views (PyEZ)
 ```
 # ls jfit/salt/_tables/
+```
+### SaltStack pillars
+top file
+```
+# more /srv/pillar/top.sls 
+```
+pillars
+```
+# ls /srv/pillar/        
 ```
 ### SaltStack states 
 top file
@@ -26,12 +40,9 @@ Schedulers
 ```
 # ls jfit/salt/         
 ```
-### SaltStack pillars
+###
+```
+# salt '*' schedule.list
 
-```
-# more /srv/pillar/top.sls 
-```
-```
-# ls /srv/pillar/        
 ```
 
