@@ -3,7 +3,7 @@ PyEZ uses ncclient (NETCONF client implementation in Python).
 
 Iagent is orchestrated by SaltStack. 
 
-# How to start a shell session in an iagent container
+# Start a shell session in an iagent container
 
 ### ssh to healthbot
 ```
