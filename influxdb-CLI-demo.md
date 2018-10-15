@@ -37,5 +37,4 @@ Run this command to list measurements.
 > show measurements
 ```
 
-# influxdb REST API 
 
