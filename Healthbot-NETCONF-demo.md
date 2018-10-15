@@ -1,5 +1,7 @@
 Healthbot uses MGD (management daemon) and a NETCONF server.   
 
+Note: This service is currently not exposed outside Healthbot 
+
 ssh to healthbot
 ```
 $ ssh root@10.49.126.46
