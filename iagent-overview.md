@@ -1,3 +1,5 @@
+Healthbot uses iagent containers.  
+
 Iagent containers use PyEZ "tables and views" to collect data from Junos devices.  
 PyEZ uses ncclient (NETCONF client implementation in Python).  
 
