@@ -1,4 +1,7 @@
-### install ansible and healthbot  
+### install healthbot  
+This is not covered 
+
+### install ansible 
 This is not covered 
 
 ### clone this repository
