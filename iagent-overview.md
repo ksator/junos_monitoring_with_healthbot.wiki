@@ -42,16 +42,30 @@ Schedulers
 ```
 # ls jfit/salt/         
 ```
-### List the jobs currently scheduled 
+### jobs currently scheduled 
+Run this command to list the jobs currently scheduled 
 ```
 # salt '*' schedule.list
 
 ```
-### List the keys
+### Salt keys
+Run this command to list the keys
 ```
 # salt-key -L
 ```
-### To see the Salt-proxy processes:
+### Salt-proxy processes
+Run this command to see the Salt-proxy processes
 ```
 # ps -ef | grep salt-proxy
+```
+### master <-> proxies communication 
+Run this command to make sure the proxies are up and responding to the master. This is not an ICMP ping.
+```
+salt '*' test.ping
+```
+### proxies <-> junos communication
+Run this command to make sure the proxies can communicate with Junos devices
+```
+salt '*' junos.cli "show version"
+```
 ```
