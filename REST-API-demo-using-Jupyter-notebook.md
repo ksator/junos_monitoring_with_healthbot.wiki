@@ -14,18 +14,25 @@ jupyter-core                       4.4.0
 $ jupyter --version
 4.4.0
 ```
-### Start the notebook server 
-run this command to start the notebook server from the command line
+### How to start the notebook server 
+
+To start the notebook server from the command line, run this command 
 ```
 $ jupyter notebook
 ```
+
+To open a specific Notebook, run this command
+```
+$ jupyter notebook notebook.ipynb
+```
+
 By default, the notebook server starts on port 8888  
-It opens your default web browser to this URL. You should see the notebook open in your browser.
+It opens your default web browser.  
+You should see the notebook notebook.ipynb open in your default browser.
 
-
-How do I open a specific Notebook?
-
-The following code should open the given notebook in the currently running notebook server, starting one if necessary.
-
-jupyter notebook notebook.ipynb
-
+### Start the notebook server with the notepbook ```healthbot.ipynb```
+```
+$ git clone 
+$ cd
+$ jupyter notebook notebook.ipynb
+```
