@@ -17,12 +17,21 @@ $ ssh root@10.49.126.46
 ```
 # ls jfit/salt/_tables/
 ```
-### SaltStack state files
+### SaltStack states 
 top file
 ```
 # more jfit/salt/top.sls   
 ```  
-states files 
+Schedulers 
 ```
 # ls jfit/salt/         
 ```
+### SaltStack pillars
+
+```
+# more /srv/pillar/top.sls 
+```
+```
+# ls /srv/pillar/        
+```
+
