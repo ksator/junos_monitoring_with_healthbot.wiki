@@ -40,9 +40,16 @@ Schedulers
 ```
 # ls jfit/salt/         
 ```
-###
+### List the jobs currently scheduled 
 ```
 # salt '*' schedule.list
 
 ```
-
+### List the keys
+```
+# salt-key -L
+```
+### To see the Salt-proxy processes:
+```
+# ps -ef | grep salt-proxy
+```
