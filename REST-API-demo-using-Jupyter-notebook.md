@@ -8,5 +8,6 @@ jupyter-client                     5.2.3
 jupyter-console                    5.2.0      
 jupyter-core                       4.4.0      
 ```
+```
 $ jupyter notebook
 ```
