@@ -1,5 +1,3 @@
-Here's a Healthbot REST API demo using Python 
-
 ### install healthbot  
 This is not covered 
 
