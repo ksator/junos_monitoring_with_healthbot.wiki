@@ -18,6 +18,8 @@ Iagent containers use PyEZ tables and views to collect data from Junos devices.
 PyEZ uses ncclient (NETCONF client implementation in Python).  
 This is orchestrated by SaltStack.  
 
+Start a shell session in an iagent container and execute these commands 
+
 ### Tables and Views (PyEZ)
 ```
 # ls jfit/salt/_tables/
