@@ -34,5 +34,8 @@ You should see the notebook notebook.ipynb open in your default browser.
 ```
 $ git clone 
 $ cd
-$ jupyter notebook notebook.ipynb
+$ ls | grep healthbot.ipynb
+$ jupyter notebook healthbot.ipynb
 ```
+It opens your default web browser.
+You should see the notebook ```healthbot.ipynb``` open in your default browser.
