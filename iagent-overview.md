@@ -1,7 +1,7 @@
 Iagent containers use PyEZ "tables and views" to collect data from Junos devices.  
 PyEZ uses ncclient (NETCONF client implementation in Python).  
 
-Iagent is orchestrated by SaltStack. 
+Iagent is scheduled by SaltStack. 
 
 # Start a shell session in an iagent container
 
@@ -71,7 +71,7 @@ salt '*' junos.cli "show version"
 ```
 ### ZMQ messages
 
-Salt provides a runner that displays events in real-time as they are received on the Salt master/sent from the master
+Salt provides a runner that displays events in real-time as they are received on the Salt master/sent from the master  
 Run this command to watch the events bus.  
 You should see the data collected from Junos devices by SaltStack.
 ```
