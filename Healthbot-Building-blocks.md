@@ -1,3 +1,7 @@
+install healthbot (this is not covered).  
+  
+Start healthbot (this is not covered).   
+ 
 ssh to healthbot
 ```
 $ ssh root@10.49.126.46
