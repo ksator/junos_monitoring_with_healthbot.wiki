@@ -104,6 +104,16 @@ $ curl -X GET "https://10.49.126.46:8080/api/v1/devices/" -H  "accept: applicati
 ```
 ## Add a table (tables and views) to healthbot
 
+clone this repository
+```
+git clone
+cd 
+ls tables_and_views
+```
+```
+curl -X POST "https://"10.49.102.129":8080/api/v1/files/helper-files/bgp.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" -F "up_file=@tables_and_views/bgp.yml" --insecure
+```
+
 ## Remove a device from healthbot
 
 remove a device from the candidate configuration 
