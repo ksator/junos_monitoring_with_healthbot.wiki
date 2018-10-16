@@ -102,7 +102,7 @@ $ curl -X GET "https://10.49.126.46:8080/api/v1/devices/" -H  "accept: applicati
   ]
 }
 ```
-## Add a table (tables and views) to healthbot
+## Tables and views - Add a table to healthbot
 
 clone this repository
 ```
