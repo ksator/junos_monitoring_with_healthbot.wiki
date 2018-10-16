@@ -1,4 +1,4 @@
-## CURL
+# CURL
 
 curl is an open source command line tool for transferring data.
 ```
@@ -8,7 +8,9 @@ $ curl --version
 $ curl --help
 ```
 
-## Here's a Healthbot REST API demo using CURL.  
+# Here's a Healthbot REST API demo using CURL.  
+
+## Add a device to healthbot
 
 Running configuration - get the list of devices
 ```
@@ -100,6 +102,10 @@ $ curl -X GET "https://10.49.126.46:8080/api/v1/devices/" -H  "accept: applicati
   ]
 }
 ```
+## Add a table (tables and views) to healthbot
+
+## Remove a device from healthbot
+
 remove a device from the candidate configuration 
 ```
 $ curl -X DELETE "https://10.49.126.46:8080/api/v1/device/vmx101/" -u "Embe1mpls:Embe1mpls" --insecure
