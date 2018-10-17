@@ -13,6 +13,12 @@ cd
 ```
 vi variables.yml
 ```
+### generate ansible inventory
+```
+python ./generate_ansible_inventory.py
+more hosts
+```
+
 ### generate ansible variables 
 ```
 python ./generate_vars_for_ansible.py
