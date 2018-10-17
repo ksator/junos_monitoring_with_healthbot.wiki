@@ -3,7 +3,7 @@
 influxdb is an open source time series database written in GO.  
 Healthbot uses influxdb (docker container)  
 
-# influxdb CLI demo
+# Demo
 
 ## Start a shell session in influxdb container
 
