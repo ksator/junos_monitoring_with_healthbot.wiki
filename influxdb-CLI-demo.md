@@ -1,6 +1,11 @@
-Healthbot uses influxdb
+# About Influxbb
 
-# Start a shell session in influxdb container
+influxdb is an open source time serie database written in GO.  
+Healthbot uses influxdb (docker container)  
+
+# Demo
+
+## Start a shell session in influxdb container
 
 ### ssh to healthbot
 ```
