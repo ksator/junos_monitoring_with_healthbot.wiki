@@ -1,4 +1,4 @@
-Healthbot uses several docker containers.  
+Healthbot uses several docker containers:   
 
 ssh to healthbot
 ```
