@@ -8,7 +8,9 @@ $ curl --version
 $ curl --help
 ```
 
-# Here's a Healthbot REST API demo using CURL.  
+# Demo
+
+Here's a Healthbot REST API demo using CURL. 
 
 ## Add a device to healthbot
 
