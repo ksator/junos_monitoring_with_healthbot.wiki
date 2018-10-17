@@ -1,6 +1,11 @@
-Healthbot uses MGD (management daemon) and a NETCONF server.   
+### About this demo
 
-Note: This service is currently not exposed outside Healthbot 
+Healthbot uses MGD (management daemon) and a NETCONF server.   
+Note: This service is currently not exposed outside Healthbot, so, I am invoking the NETCONF service from inside Healthbot.  
+In the below demo we will invoke the NETCONF service from MGD, we will add to Healthbot new devices. 
+
+
+### Demo 
 
 ssh to healthbot
 ```
