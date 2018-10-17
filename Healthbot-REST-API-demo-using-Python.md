@@ -18,10 +18,10 @@ vi variables.yml
 ```
 python ./configure_healthbot.py
 ```
-This added tables and views, and  created devices, notifications, device-groups ...  
+This added the details described in the file variables.yml: tables and views, devices, notifications, device-groups ...  
 Verify with healthbot GUI 
 ### Delete healthbot configuration 
 ```
 python ./delete_healthbot_configuration
 ```
-This deleted the healtbot configuration (device groups, notifications, devices, ...) and removed your own tables and views.  
+This deleted the healthtbot running configuration (device groups, notifications, devices, ...). This also removed the tables and views listed in the file variables.yml 
