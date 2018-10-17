@@ -11,7 +11,9 @@ So we will use Python to:
 ### install healthbot  
 This is not covered 
 
-### install the requirements
+### install the requirements 
+
+run this command on ubuntu to install the ```requests``` python library  
 ```
 pip install requests
 ```
@@ -25,16 +27,19 @@ cd
 vi variables.yml
 ```
 ### configure healthbot
+
+Run this command to add to healthbot configuration the details you described in the file variables.yml (tables and views, devices, notifications, device-groups ...) 
+
 ```
 python ./configure_healthbot.py
 ```
-This added the details described in the file variables.yml (tables and views, devices, notifications, device-groups ...) 
-
-Verify with healthbot GUI 
+Verify using healthbot GUI 
 
 ### Delete healthbot configuration 
+
+Run this command to delete the healthtbot running configuration (device groups, notifications, devices, ...).  
+This will also remove the tables and views listed in the file variables.yml 
 ```
 python ./delete_healthbot_configuration 
 ```
-This deleted the healthtbot running configuration (device groups, notifications, devices, ...).  
-This also removed the tables and views listed in the file variables.yml 
+Verify using healthbot GUI 
