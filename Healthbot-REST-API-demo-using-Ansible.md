@@ -26,7 +26,7 @@ ls host_vars
 ```
 ### execute this playbook
 ```
-ansible-playbook pb_configure_healthbot.yml
+ansible-playbook pb_configure_healthbot.yml --forks 1
 ```
 ### Verify on your Ansible server
 ```
