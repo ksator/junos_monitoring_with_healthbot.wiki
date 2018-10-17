@@ -1,3 +1,8 @@
+### About Jupyter notebook
+
+Jupyter Notebook is an open-source web application that allows you to create and share documents that contain live code.  
+This repository has a notebook (healthbot.ipynb) that contains live python code making rest calls to healthbot (using the python module requests).   
+
 ### Install Jupyter notebook
 
 ```
@@ -38,4 +43,6 @@ $ ls | grep healthbot.ipynb
 $ jupyter notebook healthbot.ipynb
 ```
 It opens your default web browser.  
-You should see the notebook ```healthbot.ipynb``` open in your default browser.
+You should see the notebook ```healthbot.ipynb``` open in your default browser.  
+It contains live python code making rest calls to healthbot (using the python module requests).  
+
