@@ -1,3 +1,13 @@
+# About the demo
+
+we will use the python module ```requests``` to make REST API calls to healthbot.     
+So we will use Python to: 
+- configure healthbot (adding tables and views, devices, notifications, device-groups ...), 
+- collect healthbot running/candidate configuration (devices configuration, device groups configuration ....),  
+- delete healthbot configuration (removing device groups, notifications, devices, ...)
+
+# Demo
+
 ### install healthbot  
 This is not covered 
 
