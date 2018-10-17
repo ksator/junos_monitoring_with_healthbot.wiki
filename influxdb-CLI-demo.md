@@ -1,9 +1,9 @@
-# About Influxbb
+# About Influxdb
 
-influxdb is an open source time serie database written in GO.  
+influxdb is an open source time series database written in GO.  
 Healthbot uses influxdb (docker container)  
 
-# Demo
+# influxdb CLI demo
 
 ## Start a shell session in influxdb container
 
