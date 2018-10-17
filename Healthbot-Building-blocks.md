@@ -1,3 +1,5 @@
+Healthbot uses several docker containers.  
+
 ssh to healthbot
 ```
 $ ssh root@10.49.126.46
