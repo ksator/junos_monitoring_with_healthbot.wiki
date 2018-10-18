@@ -32,6 +32,7 @@ list the databases
 >>> influx_client.query('show databases')
 ResultSet({'(u'databases', None)': [{u'name': u'_internal'}, {u'name': u'ast_vmx101'}, {u'name': u'ast_vmx102'}, {u'name': u'ast_vmx103'}, {u'name': u'ast_vmx104'}, {u'name': u'ast_vmx105'}, {u'name': u'ast_vmx106'}, {u'name': u'ast_vmx107'}, {u'name': u'Group1_vmx101'}, {u'name': u'Group1_vmx102'}, {u'name': u'Group1_vmx103'}, {u'name': u'Group1_vmx104'}, {u'name': u'Group1_vmx105'}, {u'name': u'Group1_vmx106'}, {u'name': u'Group1_vmx107'}]})
 ```
+There is one database per device group/device pair.
 ```
 >>> gp=influx_client.query('show databases').get_points()
 >>> for item in gp:
@@ -53,7 +54,7 @@ ResultSet({'(u'databases', None)': [{u'name': u'_internal'}, {u'name': u'ast_vmx
 {u'name': u'Group1_vmx106'}
 {u'name': u'Group1_vmx107'}
 ```
-list measurements
+list measurements for the database related to the group Group1 and device vmx101
 ```
 >>> influx_client.query('show measurements', database='Group1_vmx101')
 
