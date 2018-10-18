@@ -33,14 +33,6 @@ To list the databases, run this command.
 name: databases
 name
 ----
-_internal
-ast_vmx101
-ast_vmx102
-ast_vmx103
-ast_vmx104
-ast_vmx105
-ast_vmx106
-ast_vmx107
 Group1_vmx101
 Group1_vmx102
 Group1_vmx103
@@ -68,7 +60,7 @@ jfit_sensor_health
 protocol.bgp/ast
 protocol.bgp/ast/neighborship
 ```
-bgpTable (PyEZ Tables and Views - Iagent)  
+bgpTable (PyEZ Tables and Views - Table bgp_sessions_state.yml - Iagent)  
 ```
 > select * from bgpTable order by desc limit 15
 name: bgpTable
@@ -92,7 +84,7 @@ time                flap_count hostname      peer-address   peer_address   peer_
 >
 ```
 
-protocol.bgp/ast (healtbot rule) 
+protocol.bgp/ast (healtbot rule and playbook) 
 ```
 > select * from "protocol.bgp/ast" order by desc limit 15
 name: protocol.bgp/ast
@@ -115,7 +107,7 @@ time                _instance-id _playbook-name hostname      peer-address   sta
 1539867886849635000 ["ast774"]   ast            10.49.102.160 11.0.0.103+179 Established
 ```
 
-protocol.bgp/ast/neighborship
+protocol.bgp/ast/neighborship (healthbot rule and playbook - rule trigger) 
 ```
 >
 > select * from "protocol.bgp/ast/neighborship" order by desc limit 15
