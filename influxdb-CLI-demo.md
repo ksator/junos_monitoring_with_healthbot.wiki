@@ -50,7 +50,7 @@ Group1_vmx106
 Group1_vmx107
 ```
 There is one database per device group/device pair.  
-To use the database related to the device group group1 and device vmx101, run this command
+To use the database related to the group group1 and device vmx101, run this command
 
 ```
 > use Group1_vmx101
