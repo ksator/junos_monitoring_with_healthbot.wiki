@@ -61,7 +61,10 @@ list measurements for the database related to the group Group1 and device vmx101
 ResultSet({'(u'measurements', None)': [{u'name': u'bgpTable'}, {u'name': u'jfit_sensor_health'}, {u'name': u'protocol.bgp/ast'}, {u'name': u'protocol.bgp/ast/neighborship'}]})
 >>>
 ```
-bgpTable - PyEZ Tables and Views - Table bgp_sessions_state.yml - Collected by Iagent
+bgpTable  
+(PyEZ Tables and Views - Table bgp_sessions_state.yml)  
+(Collected by Iagent - Configured in a rule - used in a playbook instance)
+
 ```
 >>> influx_client.query('select * from "bgpTable"  order by desc limit 10 ', database='Group1_vmx101')
 ResultSet({'(u'bgpTable', None)': [{u'peer-id': None, u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-18T14:24:51.851636724Z', u'peer_address': u'11.0.0.107+179', u'peer_id': None}, {u'peer-id': None, u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.105+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-18T14:24:51.851636724Z', u'peer_address': u'11.0.0.105+179', u'peer_id': None}, {u'peer-id': None, u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.102+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-18T14:24:51.851636724Z', u'peer_address': u'11.0.0.102+179', u'peer_id': None}, {u'peer-id': None, u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-18T14:24:51.851636724Z', u'peer_address': u'11.0.0.106+179', u'peer_id': None}, {u'peer-id': None, u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-10-18T14:24:51.851636724Z', u'peer_address': u'11.0.0.103+179', u'peer_id': None}, {u'peer-id': None, u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-18T14:24:51.851636724Z', u'peer_address': u'11.0.0.104+179', u'peer_id': None}, {u'peer-id': None, u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-10-18T14:24:35.880060101Z', u'peer_address': u'11.0.0.103+179', u'peer_id': None}, {u'peer-id': None, u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-18T14:24:35.880060101Z', u'peer_address': u'11.0.0.104+179', u'peer_id': None}, {u'peer-id': None, u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-18T14:24:35.880060101Z', u'peer_address': u'11.0.0.107+179', u'peer_id': None}, {u'peer-id': None, u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-18T14:24:35.880060101Z', u'peer_address': u'11.0.0.106+179', u'peer_id': None}]})
@@ -131,7 +134,7 @@ Established
 >>>
 
 ```
-rule protocol.bgp/ast 
+rule protocol.bgp/ast (used in a playbook instance)  
 
 ```
 >>> influx_client.query('select * from "protocol.bgp/ast"  order by desc limit 10 ', database='Group1_vmx101')
