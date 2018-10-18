@@ -5,6 +5,8 @@ Healthbot uses influxdb (docker container)
 
 # Demo
 
+I am sharing this demo for healthbot troubleshooting purpose.
+
 ## Start a shell session in influxdb container
 
 ssh to healthbot
