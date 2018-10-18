@@ -21,7 +21,7 @@ Start a shell session in influxdb container
 ```
 ## influxdb CLI
 
-Run these commands
+Run this command
 
 ```
 # influx
