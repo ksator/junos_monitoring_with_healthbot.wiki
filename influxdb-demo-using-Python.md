@@ -3,14 +3,26 @@ Healthbot uses influxdb
 Here's an Influxdb demo using Python
 
 # requirements
+
+To interact with Influxdb using Python, you need to install the ```influxdb``` python library. 
+
 ```
 pip install influxdb
 ```
+Verify
+```
+pip list | grep influx
+
+```
 # Demo
 
+run this command to start a python interactive session
 ```
 $ python
 ```
+connect to influxdb using Python.  
+10.49.102.129 is the healthbot ip address   
+8086 is the influxdb port. 
 ```
 >>> from influxdb import InfluxDBClient
 >>> influx_client = InfluxDBClient('10.49.102.129',8086)
@@ -19,6 +31,7 @@ list the databases
 ```
 >>> influx_client.query('show databases')
 ResultSet({'(u'databases', None)': [{u'name': u'_internal'}, {u'name': u'ast_vmx101'}, {u'name': u'ast_vmx102'}, {u'name': u'ast_vmx103'}, {u'name': u'ast_vmx104'}, {u'name': u'ast_vmx105'}, {u'name': u'ast_vmx106'}, {u'name': u'ast_vmx107'}, {u'name': u'Group1_vmx101'}, {u'name': u'Group1_vmx102'}, {u'name': u'Group1_vmx103'}, {u'name': u'Group1_vmx104'}, {u'name': u'Group1_vmx105'}, {u'name': u'Group1_vmx106'}, {u'name': u'Group1_vmx107'}]})
+```
 ```
 >>> gp=influx_client.query('show databases').get_points()
 >>> for item in gp:
@@ -106,6 +119,7 @@ rule protocol.bgp/ast
 
 ResultSet({'(u'protocol.bgp/ast', None)': [{u'_playbook-name': u'ast', u'peer-id': None, u'hostname': u'10.49.102.160', u'peer-address': u'11.0.0.107+179', u'state': u'Established', u'time': u'2018-10-18T14:25:39.858754688Z', u'_instance-id': u'["ast774"]'}, {u'_playbook-name': u'ast', u'peer-id': None, u'hostname': u'10.49.102.160', u'peer-address': u'11.0.0.105+179', u'state': u'Established', u'time': u'2018-10-18T14:25:39.858754688Z', u'_instance-id': u'["ast774"]'}, {u'_playbook-name': u'ast', u'peer-id': None, u'hostname': u'10.49.102.160', u'peer-address': u'11.0.0.102+179', u'state': u'Established', u'time': u'2018-10-18T14:25:39.858754688Z', u'_instance-id': u'["ast774"]'}, {u'_playbook-name': u'ast', u'peer-id': None, u'hostname': u'10.49.102.160', u'peer-address': u'11.0.0.106+179', u'state': u'Established', u'time': u'2018-10-18T14:25:39.858754688Z', u'_instance-id': u'["ast774"]'}, {u'_playbook-name': u'ast', u'peer-id': None, u'hostname': u'10.49.102.160', u'peer-address': u'11.0.0.103+179', u'state': u'Established', u'time': u'2018-10-18T14:25:39.858754688Z', u'_instance-id': u'["ast774"]'}, {u'_playbook-name': u'ast', u'peer-id': None, u'hostname': u'10.49.102.160', u'peer-address': u'11.0.0.104+179', u'state': u'Established', u'time': u'2018-10-18T14:25:39.858754688Z', u'_instance-id': u'["ast774"]'}, {u'_playbook-name': u'ast', u'peer-id': None, u'hostname': u'10.49.102.160', u'peer-address': u'11.0.0.103+179', u'state': u'Established', u'time': u'2018-10-18T14:25:23.885863537Z', u'_instance-id': u'["ast774"]'}, {u'_playbook-name': u'ast', u'peer-id': None, u'hostname': u'10.49.102.160', u'peer-address': u'11.0.0.104+179', u'state': u'Established', u'time': u'2018-10-18T14:25:23.885863537Z', u'_instance-id': u'["ast774"]'}, {u'_playbook-name': u'ast', u'peer-id': None, u'hostname': u'10.49.102.160', u'peer-address': u'11.0.0.107+179', u'state': u'Established', u'time': u'2018-10-18T14:25:23.885863537Z', u'_instance-id': u'["ast774"]'}, {u'_playbook-name': u'ast', u'peer-id': None, u'hostname': u'10.49.102.160', u'peer-address': u'11.0.0.106+179', u'state': u'Established', u'time': u'2018-10-18T14:25:23.885863537Z', u'_instance-id': u'["ast774"]'}]})
 >>>
+```
 ```
 >>> r = influx_client.query('select * from "protocol.bgp/ast"  order by desc limit 10 ', database='Group1_vmx101')
 >>> for item in r.raw['series'][0]['values']:
