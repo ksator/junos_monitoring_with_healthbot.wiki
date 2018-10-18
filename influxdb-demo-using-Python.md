@@ -1,6 +1,8 @@
 Healthbot uses influxdb 
 
-Here's an Influxdb demo using Python
+Here's an Influxdb demo using Python.  
+You can use it to extract data from Influxdb, or for healthbot troubleshooting purpose. 
+
 
 # requirements
 
