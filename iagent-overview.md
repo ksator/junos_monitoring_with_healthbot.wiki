@@ -1,11 +1,20 @@
+# About Iagent  
+
 Healthbot uses iagent containers.  
 
 Iagent containers use PyEZ "tables and views" to collect data from Junos devices.  
 PyEZ uses ncclient (NETCONF client implementation in Python).  
 
-Iagent is scheduled by SaltStack. 
+Iagent is scheduled by SaltStack.  
 
-# Start a shell session in an iagent container
+# About the below demo  
+
+We are not supposed to interact with iagent this way.  
+However, I am sharing this demo for troubleshooting purpose.  
+
+# Demo 
+
+## Start a shell session in an iagent container
 
 ### ssh to healthbot
 ```
@@ -19,7 +28,7 @@ $ ssh root@10.49.126.46
 ```
 # docker exec -it <container-id> bash
 ```
-# iagent overview 
+## iagent technical overview 
 
 Start a shell session in an iagent container and execute these commands 
 
