@@ -68,73 +68,74 @@ jfit_sensor_health
 protocol.bgp/ast
 protocol.bgp/ast/neighborship
 ```
-bgpTable
+bgpTable (PyEZ Tables and Views - Iagent)  
 ```
 > select * from bgpTable order by desc limit 15
 name: bgpTable
-time                flap_count hostname      peer-address   peer-id peer_address   peer_as peer_id peer_state  peer_type
-----                ---------- --------      ------------   ------- ------------   ------- ------- ----------  ---------
-1539867623905661158 0          10.49.102.160 11.0.0.107+179         11.0.0.107+179 11              Established Internal
-1539867623905661158 0          10.49.102.160 11.0.0.105+179         11.0.0.105+179 11              Established Internal
-1539867623905661158 0          10.49.102.160 11.0.0.102+179         11.0.0.102+179 11              Established Internal
-1539867623905661158 0          10.49.102.160 11.0.0.106+179         11.0.0.106+179 11              Established Internal
-1539867623905661158 1          10.49.102.160 11.0.0.103+179         11.0.0.103+179 11              Established Internal
-1539867623905661158 0          10.49.102.160 11.0.0.104+179         11.0.0.104+179 11              Established Internal
-1539867606878508072 1          10.49.102.160 11.0.0.103+179         11.0.0.103+179 11              Established Internal
-1539867606878508072 0          10.49.102.160 11.0.0.104+179         11.0.0.104+179 11              Established Internal
-1539867606878508072 0          10.49.102.160 11.0.0.107+179         11.0.0.107+179 11              Established Internal
-1539867606878508072 0          10.49.102.160 11.0.0.106+179         11.0.0.106+179 11              Established Internal
-1539867606878508072 0          10.49.102.160 11.0.0.105+179         11.0.0.105+179 11              Established Internal
-1539867606878508072 0          10.49.102.160 11.0.0.102+179         11.0.0.102+179 11              Established Internal
-1539867590815303585 0          10.49.102.160 11.0.0.105+179         11.0.0.105+179 11              Established Internal
-1539867590815303585 0          10.49.102.160 11.0.0.102+179         11.0.0.102+179 11              Established Internal
-1539867590815303585 1          10.49.102.160 11.0.0.103+179         11.0.0.103+179 11              Established Internal
+time                flap_count hostname      peer-address   peer_address   peer_as peer_state  peer_type
+----                ---------- --------      ------------   ------------   ------- ----------  ---------
+1539867623905661158 0          10.49.102.160 11.0.0.107+179 11.0.0.107+179 11      Established Internal
+1539867623905661158 0          10.49.102.160 11.0.0.105+179 11.0.0.105+179 11 	   Established Internal
+1539867623905661158 0          10.49.102.160 11.0.0.102+179 11.0.0.102+179 11      Established Internal
+1539867623905661158 0          10.49.102.160 11.0.0.106+179 11.0.0.106+179 11      Established Internal
+1539867623905661158 1          10.49.102.160 11.0.0.103+179 11.0.0.103+179 11      Established Internal
+1539867623905661158 0          10.49.102.160 11.0.0.104+179 11.0.0.104+179 11      Established Internal
+1539867606878508072 1          10.49.102.160 11.0.0.103+179 11.0.0.103+179 11      Established Internal
+1539867606878508072 0          10.49.102.160 11.0.0.104+179 11.0.0.104+179 11      Established Internal
+1539867606878508072 0          10.49.102.160 11.0.0.107+179 11.0.0.107+179 11      Established Internal
+1539867606878508072 0          10.49.102.160 11.0.0.106+179 11.0.0.106+179 11      Established Internal
+1539867606878508072 0          10.49.102.160 11.0.0.105+179 11.0.0.105+179 11      Established Internal
+1539867606878508072 0          10.49.102.160 11.0.0.102+179 11.0.0.102+179 11      Established Internal
+1539867590815303585 0          10.49.102.160 11.0.0.105+179 11.0.0.105+179 11      Established Internal
+1539867590815303585 0          10.49.102.160 11.0.0.102+179 11.0.0.102+179 11      Established Internal
+1539867590815303585 1          10.49.102.160 11.0.0.103+179 11.0.0.103+179 11      Established Internal
 >
 ```
+
+protocol.bgp/ast (healtbot rule) 
+```
+> select * from "protocol.bgp/ast" order by desc limit 15
+name: protocol.bgp/ast
+time                _instance-id _playbook-name hostname      peer-address   state
+----                ------------ -------------- --------      ------------   -----
+1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.107+179 Established
+1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.105+179 Established
+1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.102+179 Established
+1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.106+179 Established
+1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.103+179 Established
+1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.104+179 Established
+1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.103+179 Established
+1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.104+179 Established
+1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.107+179 Established
+1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.106+179 Established
+1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.105+179 Established
+1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.102+179 Established
+1539867886849635000 ["ast774"]   ast            10.49.102.160 11.0.0.105+179 Established
+1539867886849635000 ["ast774"]   ast            10.49.102.160 11.0.0.102+179 Established
+1539867886849635000 ["ast774"]   ast            10.49.102.160 11.0.0.103+179 Established
+```
+
 protocol.bgp/ast/neighborship
 ```
 >
 > select * from "protocol.bgp/ast/neighborship" order by desc limit 15
 name: protocol.bgp/ast/neighborship
-time                _instance-id _playbook-name color hostname      is-establish_when1 is_not_established_when1 message peer-address   peer-id state       used_fields
-----                ------------ -------------- ----- --------      ------------------ ------------------------ ------- ------------   ------- -----       -----------
-1539867894503298655 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.102+179         Established state
-1539867894501441671 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.103+179         Established state
-1539867894500637501 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.104+179         Established state
-1539867894498746643 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.105+179         Established state
-1539867894498471474 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.106+179         Established state
-1539867894498045999 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.107+179         Established state
-1539867864502309793 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.102+179         Established state
-1539867864501769791 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.103+179         Established state
-1539867864501278607 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.104+179         Established state
-1539867864500777259 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.105+179         Established state
-1539867864500297711 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.106+179         Established state
-1539867864499639230 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.107+179         Established state
-1539867834500253838 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.102+179         Established state
-1539867834499812571 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.103+179         Established state
-1539867834499121983 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.104+179         Established state
->
-```
-protocol.bgp/ast
-```
-> select * from "protocol.bgp/ast" order by desc limit 15
-name: protocol.bgp/ast
-time                _instance-id _playbook-name hostname      peer-address   peer-id state
-----                ------------ -------------- --------      ------------   ------- -----
-1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.107+179         Established
-1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.105+179         Established
-1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.102+179         Established
-1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.106+179         Established
-1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.103+179         Established
-1539867920881566969 ["ast774"]   ast            10.49.102.160 11.0.0.104+179         Established
-1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.103+179         Established
-1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.104+179         Established
-1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.107+179         Established
-1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.106+179         Established
-1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.105+179         Established
-1539867903918527118 ["ast774"]   ast            10.49.102.160 11.0.0.102+179         Established
-1539867886849635000 ["ast774"]   ast            10.49.102.160 11.0.0.105+179         Established
-1539867886849635000 ["ast774"]   ast            10.49.102.160 11.0.0.102+179         Established
-1539867886849635000 ["ast774"]   ast            10.49.102.160 11.0.0.103+179         Established
+time                _instance-id _playbook-name color hostname      is-establish_when1 is_not_established_when1 message peer-address   state       used_fields
+----                ------------ -------------- ----- --------      ------------------ ------------------------ ------- ------------   -----       -----------
+1539867894503298655 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.102+179 Established state
+1539867894501441671 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.103+179 Established state
+1539867894500637501 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.104+179 Established state
+1539867894498746643 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.105+179 Established state
+1539867894498471474 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.106+179 Established state
+1539867894498045999 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.107+179 Established state
+1539867864502309793 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.102+179 Established state
+1539867864501769791 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.103+179 Established state
+1539867864501278607 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.104+179 Established state
+1539867864500777259 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.105+179 Established state
+1539867864500297711 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.106+179 Established state
+1539867864499639230 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.107+179 Established state
+1539867834500253838 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.102+179 Established state
+1539867834499812571 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.103+179 Established state
+1539867834499121983 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.104+179 Established state
 >
 ```
