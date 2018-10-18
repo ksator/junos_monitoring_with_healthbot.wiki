@@ -10,7 +10,7 @@ Iagent is scheduled by SaltStack.
 # About the below demo  
 
 We are not supposed to interact with iagent this way.  
-However, I am sharing this demo for troubleshooting purpose.  
+However, I am sharing this demo for healthbot troubleshooting purpose.  
 
 # Demo 
 
