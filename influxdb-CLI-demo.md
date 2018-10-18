@@ -68,6 +68,7 @@ jfit_sensor_health
 protocol.bgp/ast
 protocol.bgp/ast/neighborship
 ```
+bgpTable
 ```
 > select * from bgpTable order by desc limit 15
 name: bgpTable
@@ -90,7 +91,7 @@ time                flap_count hostname      peer-address   peer-id peer_address
 1539867590815303585 1          10.49.102.160 11.0.0.103+179         11.0.0.103+179 11              Established Internal
 >
 ```
-
+protocol.bgp/ast/neighborship
 ```
 >
 > select * from "protocol.bgp/ast/neighborship" order by desc limit 15
@@ -114,6 +115,7 @@ time                _instance-id _playbook-name color hostname      is-establish
 1539867834499121983 ["ast774"]   ast            green 10.49.102.160 True                                                11.0.0.104+179         Established state
 >
 ```
+protocol.bgp/ast
 ```
 > select * from "protocol.bgp/ast" order by desc limit 15
 name: protocol.bgp/ast
