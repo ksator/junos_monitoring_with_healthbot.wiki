@@ -112,8 +112,7 @@ base:
 
 ```  
 ```
-# more jfit/salt/Group1_vmx101__scheduler__bgp_sessions_state_
-bgp_sessions_state.yml bgpTable:
+# more jfit/salt/Group1_vmx101__scheduler__bgp_sessions_state_bgp_sessions_state.yml bgpTable:
   schedule.present:
     - function: iagent.run
     - job_args:
