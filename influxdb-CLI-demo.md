@@ -84,7 +84,7 @@ time                flap_count hostname      peer-address   peer_address   peer_
 >
 ```
 
-protocol.bgp/ast (rule protocol.bgp/ast - playbook ast) 
+protocol.bgp/ast (rule protocol.bgp/ast) 
 ```
 > select * from "protocol.bgp/ast" order by desc limit 15
 name: protocol.bgp/ast
@@ -107,7 +107,7 @@ time                _instance-id _playbook-name hostname      peer-address   sta
 1539867886849635000 ["ast774"]   ast            10.49.102.160 11.0.0.103+179 Established
 ```
 
-protocol.bgp/ast/neighborship (rule protocol.bgp/ast (trigger) - playbook ast) 
+protocol.bgp/ast/neighborship (rule protocol.bgp/ast - trigger neighborship) 
 
 ```
 >
