@@ -22,7 +22,7 @@ pip install requests
 git clone
 cd 
 ```
-## Described healthbot desired configuration 
+## Describe healthbot desired configuration 
 
 edit the file variables.yml to indicate healtbot ip address and credentials, and the healthbot desired configuration 
 ```
@@ -52,4 +52,4 @@ This will also remove the tables and views listed in the file variables.yml
 ```
 python ./delete_healthbot_configuration 
 ```
-Verify using healthbot GUI/
+Verify using healthbot GUI
