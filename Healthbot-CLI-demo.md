@@ -58,7 +58,11 @@ set iceberg device vmx101 iAgent port 830
 set iceberg device vmx101 authentication password username root
 set iceberg device vmx101 authentication password password Embe1mpls
 ```
-device-group Group1 configuration
+device-group Group1 configuration  
+it has devices vmx101 to vmx107.  
+it uses notifications. 
+it uses the playbook ast  
+it runs the playbook instance ast1  
 
 ```
 root@b0841c08522a# show iceberg device-group Group1 | display set
@@ -70,9 +74,11 @@ set iceberg device-group Group1 devices vmx104
 set iceberg device-group Group1 devices vmx105
 set iceberg device-group Group1 devices vmx106
 set iceberg device-group Group1 devices vmx107
+set iceberg device-group Group1 playbooks ast
 set iceberg device-group Group1 notification minor another_notification
 set iceberg device-group Group1 notification major another_notification
 set iceberg device-group Group1 notification major heathbot_to_saltstack
+set iceberg device-group Group1 variable ast1 ast protocol.bgp/ast
 ```
 rule ast configuration. This rule is defined under the topic protocol.bgp
 ```
