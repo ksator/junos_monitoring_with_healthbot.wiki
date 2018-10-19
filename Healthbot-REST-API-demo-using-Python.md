@@ -36,10 +36,10 @@ python ./configure_healthbot.py
 
 ## Verify healthbot configuration 
 
-### Verify healthbot configuration using GUI
+### Using the GUI
 This is not covered
 
-### Verify healthbot configuration using Python
+### Using Python
 ```
 python ./audit_healthbot.py
 ```
