@@ -1,6 +1,6 @@
 # About the demo
 
-we will use the python module ```requests``` to make REST API calls to healthbot.     
+Let's use the python module ```requests``` to make REST API calls to healthbot.     
 So we will use Python to: 
 - configure healthbot (adding tables and views, devices, notifications, device-groups ...), 
 - collect healthbot running/candidate configuration (devices configuration, device groups configuration ....),  
@@ -35,11 +35,11 @@ python ./configure_healthbot.py
 ```
 
 ## Verify healthbot configuration 
-### 
-using  GUI 
+
+### Verify healthbot configuration using GUI
 This is not covered
 
-### Verify with Python
+### Verify healthbot configuration using Python
 ```
 python ./audit_healthbot.py
 ```
@@ -50,4 +50,4 @@ This will also remove the tables and views listed in the file variables.yml
 ```
 python ./delete_healthbot_configuration 
 ```
-Verify using healthbot GUI 
+Verify using healthbot GUI/
