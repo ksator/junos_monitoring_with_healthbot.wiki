@@ -25,10 +25,11 @@ load the configuration to MGD
 ```
 root@b0841c08522a> request iceberg load
 ```
-use cli
+use cli to get the configuration and to update the configuration
 ```
 root@b0841c08522a> edit 
 ```
+device vmx101 configuration
 ```
 root@b0841c08522a# show iceberg device vmx101
 host 10.49.102.160;
@@ -46,6 +47,8 @@ authentication {
     }
 }
 ```
+device vmx101 configuration
+
 ```
 root@b0841c08522a# show iceberg device vmx101 | display set
 set iceberg device vmx101 host 10.49.102.160
@@ -55,6 +58,8 @@ set iceberg device vmx101 iAgent port 830
 set iceberg device vmx101 authentication password username root
 set iceberg device vmx101 authentication password password Embe1mpls
 ```
+device-group Group1 configuration
+
 ```
 root@b0841c08522a# show iceberg device-group Group1 | display set
 set iceberg device-group Group1 description Group1
@@ -69,6 +74,7 @@ set iceberg device-group Group1 notification minor another_notification
 set iceberg device-group Group1 notification major another_notification
 set iceberg device-group Group1 notification major heathbot_to_saltstack
 ```
+rule ast configuration. This rule is defined under the topic protocol.bgp
 ```
 root@b0841c08522a# show iceberg topic protocol.bgp rule ast | display set
 set iceberg topic protocol.bgp rule ast keys peer-address
@@ -89,17 +95,21 @@ set iceberg topic protocol.bgp rule ast variable neighbors value .*
 set iceberg topic protocol.bgp rule ast variable neighbors description "Enter neighbor name or address using regular expression"
 set iceberg topic protocol.bgp rule ast variable neighbors type string
 ```
+playbook ast configuration
 ```
 root@b0841c08522a# show iceberg playbook ast | display set
 set iceberg playbook ast rules protocol.bgp/ast
 set iceberg playbook ast description ast
 set iceberg playbook ast synopsis ast
 ```
+notification heathbot_to_saltstack configuration
 ```
 root@b0841c08522a# show iceberg notification heathbot_to_saltstack | display set
 set iceberg notification heathbot_to_saltstack http-post url http://10.49.102.129:5001/healthbot
 set iceberg notification heathbot_to_saltstack description "heathbot to saltstack webhook notifications"
 ```
+remove a device
+
 ```
 root@b0841c08522a# delete iceberg device vmx102
 root@b0841c08522a# show | compare
@@ -121,6 +131,7 @@ root@b0841c08522a# show | compare
 -       }
 -   }
 ```
+add a device
 ```
 root@b0841c08522a# edit iceberg
 
@@ -179,6 +190,7 @@ root@b0841c08522a# show | compare
 +  }
 
 ```
+commit the changeset
 ```
 [edit iceberg]
 root@b0841c08522a# top
@@ -186,6 +198,7 @@ root@b0841c08522a# top
 ```
 root@b0841c08522a# commit and-quit
 ```
+deploy the change from mgd to heathbot
 ```
 root@b0841c08522a> request iceberg deploy action ?
 Possible completions:
