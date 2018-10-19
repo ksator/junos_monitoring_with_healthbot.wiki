@@ -22,7 +22,7 @@ pip install requests
 git clone
 cd 
 ```
-## indicate some healthbot details 
+## Described healthbot desired configuration 
 
 edit the file variables.yml to indicate healtbot ip address and credentials, and the healthbot desired configuration 
 ```
