@@ -8,33 +8,41 @@ So we will use Python to:
 
 # Demo
 
-### install healthbot  
+## install healthbot  
 This is not covered 
 
-### install the requirements 
+## install the requirements 
 
 run this command on ubuntu to install the ```requests``` python library  
 ```
 pip install requests
 ```
-### clone this repository
+## clone this repository
 ```
 git clone
 cd 
 ```
-### indicate some healthbot details (ip address, credentials, desired configuration) 
+## indicate some healthbot details (healtbot ip address and credentials, healthbot desired configuration) 
 ```
 vi variables.yml
 ```
-### configure healthbot
+## configure healthbot with Python
 
 Run this command to add to healthbot configuration the details you described in the file variables.yml (tables and views, devices, notifications, device-groups ...) 
 
 ```
 python ./configure_healthbot.py
 ```
-Verify using healthbot GUI 
 
+## Verify healthbot configuration 
+### 
+using  GUI 
+This is not covered
+
+### Verify with Python
+```
+python ./audit_healthbot.py
+```
 ### Delete healthbot configuration 
 
 Run this command to delete the healthtbot running configuration (device groups, notifications, devices, ...).  
