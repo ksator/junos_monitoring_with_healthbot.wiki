@@ -7,7 +7,7 @@ PyEZ uses ncclient (NETCONF client implementation in Python).
 
 Iagent is scheduled by SaltStack.  
 
-# About the below demo  
+# About the demo  
 
 We are not supposed to interact with iagent this way.  
 However, I am sharing this demo as healthbot troubleshooting examples. 
