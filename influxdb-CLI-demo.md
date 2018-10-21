@@ -9,7 +9,6 @@ The data collected by Healthbot from network devices is stored in Influxdb
 
 # Demo
 
-I am sharing this demo as healthbot troubleshooting examples. 
 
 ## Start a shell session in influxdb container
 
