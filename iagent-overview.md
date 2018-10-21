@@ -55,7 +55,7 @@ bgpView:
   peer_type: peer-type
 
 ```
-### SaltStack pillars
+### SaltStack pillars (variables)
 top file
 ```
 # more /srv/pillar/top.sls 
