@@ -3,12 +3,11 @@ Healthbot uses influxdb (docker container)
 The data collected by Healthbot from network devices is stored in Influxdb  
 
 Here's an Influxdb demo using Python.  
-You can use similar code to extract data from Influxdb, or for healthbot troubleshooting purpose. 
-
+You can use similar code to extract data from Influxdb
 
 # requirements
 
-To interact with Influxdb using Python, you need to install the ```influxdb``` python library. 
+install the ```influxdb``` python library
 
 ```
 pip install influxdb
@@ -16,8 +15,11 @@ pip install influxdb
 Verify
 ```
 pip list | grep influx
-
 ```
+
+you can now interact with Influxdb using Python
+
+
 # Demo
 
 run this command to start a python interactive session
@@ -66,7 +68,7 @@ ResultSet({'(u'measurements', None)': [{u'name': u'bgpTable'}, {u'name': u'jfit_
 >>>
 ```
 bgpTable  
-(PyEZ Tables and Views - Table bgp_sessions_state.yml)  
+(PyEZ Tables and Views - bgp_sessions_state.yml)  
 (Collected by Iagent - Configured in a rule - used in a playbook instance)
 
 ```
@@ -138,7 +140,7 @@ Established
 >>>
 
 ```
-rule protocol.bgp/ast (used in a playbook instance)  
+protocol.bgp/ast (rule used in a playbook instance)  
 
 ```
 >>> influx_client.query('select * from "protocol.bgp/ast"  order by desc limit 10 ', database='Group1_vmx101')
