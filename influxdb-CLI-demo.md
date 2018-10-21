@@ -1,6 +1,9 @@
 # About Influxdb
 
 influxdb is an open source time series database written in GO.  
+
+# Healthbot and Influxdb 
+
 Healthbot uses influxdb (docker container)  
 The data collected by Healthbot from network devices is stored in Influxdb  
 
@@ -64,7 +67,7 @@ protocol.bgp/ast
 protocol.bgp/ast/neighborship
 ```
 bgpTable  
-(PyEZ Tables and Views - Table bgp_sessions_state.yml - Iagent - Configured in a rule - used in a playbook instance)  
+(PyEZ Tables and Views - bgp_sessions_state.yml - Iagent - Configured in a rule - used in a playbook instance)  
 ```
 > select * from bgpTable order by desc limit 15
 name: bgpTable
