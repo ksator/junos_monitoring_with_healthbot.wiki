@@ -1,11 +1,15 @@
+# About Influxbd 
 influxdb is an open source time series database written in GO.  
+
+# Influxdb and healthbot
 Healthbot uses influxdb (docker container)  
 The data collected by Healthbot from network devices is stored in Influxdb  
 
+# about the demo 
 Here's an Influxdb demo using Python.  
 You can use similar code to extract data from Influxdb
 
-# requirements
+# Demo requirements
 
 install the ```influxdb``` python library
 
