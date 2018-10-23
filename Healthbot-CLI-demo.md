@@ -5,7 +5,7 @@ So you can use ```commit```, ```compare```, ```rollback```, ```set```, ```delete
 
 The data model is Healthbot specific. 
 
-## How to update HEalthbot configuration using CLI 
+## Demo - update HEalthbot configuration using CLI 
 
 ssh to healthbot and start a shell session in the MGD container
 ```
@@ -147,7 +147,7 @@ Possible completions:
 root@b0841c08522a> request iceberg deploy action merge
 ```
 
-## Healthbot working configuration 
+## Demo - Healthbot working configuration 
 This section has a working configuration with rules, playbooks, playbooks instances, devices, notifications, devices groups ...  
 
 ssh to healthbot and start a shell session in the MGD container
