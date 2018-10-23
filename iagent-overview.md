@@ -7,12 +7,7 @@ PyEZ uses ncclient (NETCONF client implementation in Python).
 
 Iagent is scheduled by SaltStack.  
 
-# About the demo  
-
-We are not supposed to interact with iagent this way.  
-However, I am sharing this demo as healthbot troubleshooting examples. 
-
-# Demo 
+# Iagent troubleshooting demo 
 
 ## Start a shell session in an iagent container
 
@@ -28,11 +23,7 @@ $ ssh root@10.49.126.46
 ```
 # docker exec -it <container-id> bash
 ```
-## iagent technical overview 
-
-Start a shell session in an iagent container and execute these commands 
-
-### Tables and Views (PyEZ)
+## Tables and Views (PyEZ)
 ```
 # ls jfit/salt/_tables/
 bgp_sessions_state.yml
@@ -55,8 +46,7 @@ bgpView:
   peer_type: peer-type
 
 ```
-### SaltStack pillars (variables)
-top file
+## SaltStack pillars (variables)
 ```
 # more /srv/pillar/top.sls 
 base:
@@ -83,7 +73,6 @@ base:
         - Group1_vmx107
 
 ```
-pillars
 ```
 # ls /srv/pillar/        
 Group1_vmx101.sls  Group1_vmx103.sls  Group1_vmx105.sls  Group1_vmx107.sls
@@ -99,8 +88,7 @@ proxy:
    timeout: 300
 
 ```
-### SaltStack states 
-top file
+## SaltStack states 
 ```
 # more jfit/salt/top.sls
 base:
@@ -121,8 +109,8 @@ base:
 
 ```  
 ```
-# more jfit/salt/Group1_vmx101__scheduler__bgp_sessions_state_bgp_sessions_state.yml 
-bgpTable:
+# more jfit/salt/Group1_vmx101__scheduler__bgp_sessions_state_bgpTable.sls
+bgp_sessions_state.yml bgpTable:
   schedule.present:
     - function: iagent.run
     - job_args:
@@ -136,23 +124,138 @@ bgpTable:
     - return_config: Group1_vmx101
 
 ```
-Schedulers 
 ```
 # ls jfit/salt/
-Group1_vmx101__scheduler__bgp_sessions_state_bgpTable.sls
-Group1_vmx102__scheduler__bgp_sessions_state_bgpTable.sls
-Group1_vmx103__scheduler__bgp_sessions_state_bgpTable.sls
-Group1_vmx104__scheduler__bgp_sessions_state_bgpTable.sls
-Group1_vmx105__scheduler__bgp_sessions_state_bgpTable.sls
-Group1_vmx106__scheduler__bgp_sessions_state_bgpTable.sls
-Group1_vmx107__scheduler__bgp_sessions_state_bgpTable.sls
-top.sls
-        
+Group1_vmx101__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx104__scheduler__bgp_sessions_state_bgpTable.sls  
+Group1_vmx107__scheduler__bgp_sessions_state_bgpTable.sls  top.sls  
+Group1_vmx102__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx105__scheduler__bgp_sessions_state_bgpTable.sls  
+Group1_vmx103__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx106__scheduler__bgp_sessions_state_bgpTable.sls  
+      
 ```
-### jobs currently scheduled 
+## jobs currently scheduled 
 Run this command to list the jobs currently scheduled 
 ```
 # salt '*' schedule.list
+Group1_vmx105:
+    schedule:
+      bgp_sessions_state.yml bgpTable:
+        args:
+        - bgpTable
+        - bgp_sessions_state.yml
+        - /jfit/salt/_tables
+        enabled: true
+        function: iagent.run
+        jid_include: true
+        maxrunning: 1
+        name: bgp_sessions_state.yml bgpTable
+        return_config: Group1_vmx105
+        returner: iagent_influxdb
+        seconds: 15
+        splay: 2
+      enabled: true
+Group1_vmx102:
+    schedule:
+      bgp_sessions_state.yml bgpTable:
+        args:
+        - bgpTable
+        - bgp_sessions_state.yml
+        - /jfit/salt/_tables
+        enabled: true
+        function: iagent.run
+        jid_include: true
+        maxrunning: 1
+        name: bgp_sessions_state.yml bgpTable
+        return_config: Group1_vmx102
+        returner: iagent_influxdb
+        seconds: 15
+        splay: 2
+      enabled: true
+Group1_vmx104:
+    schedule:
+      bgp_sessions_state.yml bgpTable:
+        args:
+        - bgpTable
+        - bgp_sessions_state.yml
+        - /jfit/salt/_tables
+        enabled: true
+        function: iagent.run
+        jid_include: true
+        maxrunning: 1
+        name: bgp_sessions_state.yml bgpTable
+        return_config: Group1_vmx104
+        returner: iagent_influxdb
+        seconds: 15
+        splay: 2
+      enabled: true
+Group1_vmx101:
+    schedule:
+      bgp_sessions_state.yml bgpTable:
+        args:
+        - bgpTable
+        - bgp_sessions_state.yml
+        - /jfit/salt/_tables
+        enabled: true
+        function: iagent.run
+        jid_include: true
+        maxrunning: 1
+        name: bgp_sessions_state.yml bgpTable
+        return_config: Group1_vmx101
+        returner: iagent_influxdb
+        seconds: 15
+        splay: 2
+      enabled: true
+Group1_vmx103:
+    schedule:
+      bgp_sessions_state.yml bgpTable:
+        args:
+        - bgpTable
+        - bgp_sessions_state.yml
+        - /jfit/salt/_tables
+        enabled: true
+        function: iagent.run
+        jid_include: true
+        maxrunning: 1
+        name: bgp_sessions_state.yml bgpTable
+        return_config: Group1_vmx103
+        returner: iagent_influxdb
+        seconds: 15
+        splay: 2
+      enabled: true
+Group1_vmx107:
+    schedule:
+      bgp_sessions_state.yml bgpTable:
+        args:
+        - bgpTable
+        - bgp_sessions_state.yml
+        - /jfit/salt/_tables
+        enabled: true
+        function: iagent.run
+        jid_include: true
+        maxrunning: 1
+        name: bgp_sessions_state.yml bgpTable
+        return_config: Group1_vmx107
+        returner: iagent_influxdb
+        seconds: 15
+        splay: 2
+      enabled: true
+Group1_vmx106:
+    schedule:
+      bgp_sessions_state.yml bgpTable:
+        args:
+        - bgpTable
+        - bgp_sessions_state.yml
+        - /jfit/salt/_tables
+        enabled: true
+        function: iagent.run
+        jid_include: true
+        maxrunning: 1
+        name: bgp_sessions_state.yml bgpTable
+        return_config: Group1_vmx106
+        returner: iagent_influxdb
+        seconds: 15
+        splay: 2
+      enabled: true
+
 Group1_vmx103:
     schedule:
       bgp_sessions_state.yml bgpTable:
@@ -471,7 +574,7 @@ Group1_vmx101:
         True
 
 ```
-### ZMQ messages
+## ZMQ messages
 
 Salt provides a runner that displays events in real-time as they are received on the Salt master/sent from the master  
 Run this command to watch the events bus.  
