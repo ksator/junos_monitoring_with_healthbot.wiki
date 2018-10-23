@@ -1,11 +1,11 @@
-# About Healthbot CLI
+## About Healthbot CLI
 Healthbot uses MGD (management daemon)  
 
 So you can use ```commit```, ```compare```, ```rollback```, ```set``` commands, ```delete``` commands, ```show xxx | display xml``` ....
 
 The data model is Healthbot specific. 
 
-# How to update HEalthbot configuration using CLI 
+## How to update HEalthbot configuration using CLI 
 
 ssh to healthbot and start a shell session in the MGD container
 ```
@@ -146,7 +146,7 @@ Possible completions:
 root@b0841c08522a> request iceberg deploy action merge
 ```
 
-# Healthbot working configuration (rules, playbooks, playbooks instances, devices, notifications, devices groups ...)
+## Healthbot working configuration (rules, playbooks, playbooks instances, devices, notifications, devices groups ...)
 
 ssh to healthbot and start a shell session in the MGD container
 ```
