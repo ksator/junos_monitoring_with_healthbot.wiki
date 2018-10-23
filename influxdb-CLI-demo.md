@@ -2,13 +2,12 @@
 
 influxdb is an open source time series database written in GO.  
 
-# Healthbot and Influxdb 
+# About Healthbot 
 
 Healthbot uses influxdb (docker container)  
 The data collected by Healthbot from network devices is stored in Influxdb  
 
-# Demo
-
+# influxdb CLI demo
 
 ## Start a shell session in influxdb container
 
@@ -38,6 +37,7 @@ To list the databases, run this command.
 name: databases
 name
 ----
+_internal
 Group1_vmx101
 Group1_vmx102
 Group1_vmx103
@@ -45,9 +45,12 @@ Group1_vmx104
 Group1_vmx105
 Group1_vmx106
 Group1_vmx107
+Group2_vmx103
+Group2_vmx104
+>
 ```
 There is one database per device group/device pair.  
-To use the database related to the group Group1 and device vmx101, run this command
+To use the database related to the group ```Group1``` and device ```vmx101```, run this command
 
 ```
 > use Group1_vmx101
@@ -60,11 +63,21 @@ Run this command to list measurements.
 name: measurements
 name
 ----
+Group1_vmx101.1.3.6.1.2.1.15.3
 bgpTable
 jfit_sensor_health
-protocol.bgp/ast
-protocol.bgp/ast/neighborship
+ksator.bgp/check-bgp-session-state
+ksator.bgp/check-bgp-session-state-using-netconf
+ksator.bgp/check-bgp-session-state-using-netconf/neighborship
+ksator.bgp/check-bgp-session-state-using-snmp
+ksator.bgp/check-bgp-session-state-using-snmp/check-bgp-session-state
+ksator.bgp/check-bgp-session-state/neighborship
+>
 ```
+```ksator.bgp``` is a topic.  
+```check-bgp-session-state-using-netconf``` and ```check-bgp-session-state-using-snmp``` are rules.  
+```neighborship``` is a trigger for the rule ```check-bgp-session-state-using-netconf```  
+```bgpTable``` is the table (tables and views ```bgp_sessions_state.yml```) used by Iagent in the rule ```check-bgp-session-state-using-netconf```  
 bgpTable  
 (PyEZ Tables and Views - bgp_sessions_state.yml - Iagent - Configured in a rule - used in a playbook instance)  
 ```
