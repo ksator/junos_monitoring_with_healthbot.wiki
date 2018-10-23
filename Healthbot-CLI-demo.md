@@ -9,13 +9,13 @@ The data model is Healthbot specific.
 
 ssh to healthbot and start a shell session in the MGD container
 ```
-# ssh healthbot
-# docker ps | grep mgd
-# docker exec -it <container_id> bash
+ssh healthbot
+docker ps | grep mgd
+docker exec -it <container_id> bash
 ```
 Example with container b0841c08522a
 ```
-# docker exec -it b0841c08522a bash
+docker exec -it b0841c08522a bash
 ```
 start cli
 ```
@@ -58,44 +58,6 @@ set iceberg device vmx101 iAgent port 830
 set iceberg device vmx101 authentication password username root
 set iceberg device vmx101 authentication password password Embe1mpls
 ```
-device-group ```Group1``` configuration  
-- it has devices ```vmx101``` to ```vmx107```.  
-- it uses notifications. 
-- it uses the playbook ```playbook_bgp_using_netconf```
-- it runs the playbook instance ```playbook_bgp_using_netconf_intance_1```  
-
-```
-root@b0841c08522a# show iceberg device-group Group1 | display set
-set iceberg device-group Group1 description Group1
-set iceberg device-group Group1 devices vmx101
-set iceberg device-group Group1 devices vmx102
-set iceberg device-group Group1 devices vmx103
-set iceberg device-group Group1 devices vmx104
-set iceberg device-group Group1 devices vmx105
-set iceberg device-group Group1 devices vmx106
-set iceberg device-group Group1 devices vmx107
-set iceberg device-group Group1 playbooks playbook_bgp_using_netconf
-set iceberg device-group Group1 notification minor another_webhook_listener
-set iceberg device-group Group1 notification major another_webhook_listener
-set iceberg device-group Group1 notification major heathbot_to_saltstack
-set iceberg device-group Group1 variable playbook_bgp_using_netconf_intance_1 playbook_bgp_using_netconf ksator.bgp/check-bgp-session-state-using-netconf variable-value neighbors value 11.*
-
-```
-device-group ```Group2``` configuration  
-- it has devices ```vmx103``` to ```vmx104```.  
-- it uses the playbook ```playbook_bgp_using_snmp```
-- it runs the playbook instance ```playbook_bgp_using_snmp_intance_1```  
-
-```
-root@b0841c08522a# show iceberg device-group Group2 | display set
-set iceberg device-group Group2 description Group2
-set iceberg device-group Group2 devices vmx103
-set iceberg device-group Group2 devices vmx104
-set iceberg device-group Group2 playbooks playbook_bgp_using_snmp
-set iceberg device-group Group2 variable playbook_bgp_using_snmp_intance_1 playbook_bgp_using_snmp ksator.bgp/check-bgp-session-state-using-snmp
-
-```
-
 rule ```check-bgp-session-state-using-snmp``` configuration. 
 ```
 root@b0841c08522a# show iceberg topic ksator.bgp rule check-bgp-session-state-using-snmp | display set
@@ -154,12 +116,57 @@ set iceberg playbook playbook_bgp_using_netconf description playbook_bgp_using_n
 set iceberg playbook playbook_bgp_using_netconf synopsis playbook_bgp_using_netconf
 
 ```
-notification heathbot_to_saltstack configuration
+notifications configuration
 ```
 root@b0841c08522a# show iceberg notification heathbot_to_saltstack | display set
 set iceberg notification heathbot_to_saltstack http-post url http://10.49.102.129:5001/healthbot
 set iceberg notification heathbot_to_saltstack description "heathbot to saltstack webhook notifications"
 ```
+```
+root@b0841c08522a# show iceberg notification another_webhook_listener | display set
+set iceberg notification another_webhook_listener http-post url http://10.49.102.128:5001/healthbot
+set iceberg notification another_webhook_listener description another_webhook_listener
+
+```
+device-group ```Group1``` configuration  
+- it has devices ```vmx101``` to ```vmx107```.  
+- it uses notifications. 
+- it uses the playbook ```playbook_bgp_using_netconf```
+- it runs the playbook instance ```playbook_bgp_using_netconf_intance_1```  
+
+```
+root@b0841c08522a# show iceberg device-group Group1 | display set
+set iceberg device-group Group1 description Group1
+set iceberg device-group Group1 devices vmx101
+set iceberg device-group Group1 devices vmx102
+set iceberg device-group Group1 devices vmx103
+set iceberg device-group Group1 devices vmx104
+set iceberg device-group Group1 devices vmx105
+set iceberg device-group Group1 devices vmx106
+set iceberg device-group Group1 devices vmx107
+set iceberg device-group Group1 playbooks playbook_bgp_using_netconf
+set iceberg device-group Group1 notification minor another_webhook_listener
+set iceberg device-group Group1 notification major another_webhook_listener
+set iceberg device-group Group1 notification major heathbot_to_saltstack
+set iceberg device-group Group1 variable playbook_bgp_using_netconf_intance_1 playbook_bgp_using_netconf ksator.bgp/check-bgp-session-state-using-netconf variable-value neighbors value 11.*
+
+```
+device-group ```Group2``` configuration  
+- it has devices ```vmx103``` to ```vmx104```.  
+- it uses the playbook ```playbook_bgp_using_snmp```
+- it runs the playbook instance ```playbook_bgp_using_snmp_intance_1```  
+
+```
+root@b0841c08522a# show iceberg device-group Group2 | display set
+set iceberg device-group Group2 description Group2
+set iceberg device-group Group2 devices vmx103
+set iceberg device-group Group2 devices vmx104
+set iceberg device-group Group2 playbooks playbook_bgp_using_snmp
+set iceberg device-group Group2 variable playbook_bgp_using_snmp_intance_1 playbook_bgp_using_snmp ksator.bgp/check-bgp-session-state-using-snmp
+
+```
+
+
 remove a device
 
 ```
