@@ -1,7 +1,7 @@
 ## About Healthbot CLI
 Healthbot uses MGD (management daemon)  
 
-So you can use ```commit```, ```compare```, ```rollback```, ```set``` commands, ```delete``` commands, ```show xxx | display xml``` ....
+So you can use ```commit```, ```compare```, ```rollback```, ```set```, ```delete```, ```show xxx | display xml``` ....
 
 The data model is Healthbot specific. 
 
