@@ -147,7 +147,8 @@ Possible completions:
 root@b0841c08522a> request iceberg deploy action merge
 ```
 
-## Healthbot working configuration (rules, playbooks, playbooks instances, devices, notifications, devices groups ...)
+## Healthbot working configuration 
+This section has a working configuration with rules, playbooks, playbooks instances, devices, notifications, devices groups ...  
 
 ssh to healthbot and start a shell session in the MGD container
 ```
