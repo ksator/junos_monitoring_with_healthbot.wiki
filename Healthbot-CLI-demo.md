@@ -25,6 +25,7 @@ load the configuration to MGD
 ```
 root@b0841c08522a> request iceberg load
 ```
+edit candidate configuration
 ```
 root@b0841c08522a> edit 
 ```
