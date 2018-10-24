@@ -1,13 +1,10 @@
-# About Influxbd 
 influxdb is an open source time series database written in GO.  
 
-# Influxdb and healthbot
 Healthbot uses influxdb (docker container)  
 The data collected by Healthbot from network devices is stored in Influxdb  
 
 # about the demo 
-Here's an Influxdb demo using Python.  
-You can use similar code to extract data from Influxdb
+Influxdb demo using Python.  
 
 # Demo requirements
 
@@ -40,7 +37,7 @@ connect to influxdb using Python.
 list the databases
 ```
 >>> influx_client.query('show databases')
-ResultSet({'(u'databases', None)': [{u'name': u'_internal'}, {u'name': u'ast_vmx101'}, {u'name': u'ast_vmx102'}, {u'name': u'ast_vmx103'}, {u'name': u'ast_vmx104'}, {u'name': u'ast_vmx105'}, {u'name': u'ast_vmx106'}, {u'name': u'ast_vmx107'}, {u'name': u'Group1_vmx101'}, {u'name': u'Group1_vmx102'}, {u'name': u'Group1_vmx103'}, {u'name': u'Group1_vmx104'}, {u'name': u'Group1_vmx105'}, {u'name': u'Group1_vmx106'}, {u'name': u'Group1_vmx107'}]})
+ResultSet({'(u'databases', None)': [{u'name': u'_internal'}, {u'name': u'Group1_vmx101'}, {u'name': u'Group1_vmx102'}, {u'name': u'Group1_vmx103'}, {u'name': u'Group1_vmx104'}, {u'name': u'Group1_vmx105'}, {u'name': u'Group1_vmx106'}, {u'name': u'Group1_vmx107'}, {u'name': u'Group2_vmx103'}, {u'name': u'Group2_vmx104'}]})
 ```
 There is one database per device group/device pair.
 ```
@@ -49,13 +46,6 @@ There is one database per device group/device pair.
 ...     print item
 ...
 {u'name': u'_internal'}
-{u'name': u'ast_vmx101'}
-{u'name': u'ast_vmx102'}
-{u'name': u'ast_vmx103'}
-{u'name': u'ast_vmx104'}
-{u'name': u'ast_vmx105'}
-{u'name': u'ast_vmx106'}
-{u'name': u'ast_vmx107'}
 {u'name': u'Group1_vmx101'}
 {u'name': u'Group1_vmx102'}
 {u'name': u'Group1_vmx103'}
@@ -63,17 +53,19 @@ There is one database per device group/device pair.
 {u'name': u'Group1_vmx105'}
 {u'name': u'Group1_vmx106'}
 {u'name': u'Group1_vmx107'}
+{u'name': u'Group2_vmx103'}
+{u'name': u'Group2_vmx104'}
+>>>
+
 ```
 list measurements for the database related to the group Group1 and device vmx101
 ```
 >>> influx_client.query('show measurements', database='Group1_vmx101')
 
-ResultSet({'(u'measurements', None)': [{u'name': u'bgpTable'}, {u'name': u'jfit_sensor_health'}, {u'name': u'protocol.bgp/ast'}, {u'name': u'protocol.bgp/ast/neighborship'}]})
+ResultSet({'(u'measurements', None)': [{u'name': u'Group1_vmx101.1.3.6.1.2.1.15.3'}, {u'name': u'bgpTable'}, {u'name': u'jfit_sensor_health'}, {u'name': u'ksator.bgp/check-bgp-session-state-using-netconf'}, {u'name': u'ksator.bgp/check-bgp-session-state-using-netconf/neighborship'}, {u'name': u'ksator.bgp/check-bgp-session-state-using-snmp'}, {u'name': u'ksator.bgp/check-bgp-session-state-using-snmp/check-bgp-session-state'}]})
 >>>
+
 ```
-bgpTable  
-(PyEZ Tables and Views - bgp_sessions_state.yml)  
-(Collected by Iagent - Configured in a rule - used in a playbook instance)
 
 ```
 >>> influx_client.query('select * from "bgpTable"  order by desc limit 10 ', database='Group1_vmx101')
