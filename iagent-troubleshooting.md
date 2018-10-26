@@ -1,29 +1,25 @@
-# About Iagent  
+# About iagent 
 
 Healthbot uses iagent containers.  
-
 Iagent containers use PyEZ "tables and views" to collect data from Junos devices.  
 PyEZ uses ncclient (NETCONF client implementation in Python).  
-
 Iagent is scheduled by SaltStack.  
 
-# Iagent troubleshooting demo 
+# Start a shell session in an iagent container
 
-## Start a shell session in an iagent container
-
-### ssh to healthbot
+## ssh to healthbot
 ```
 $ ssh root@10.49.126.46
 ```
-### Run this command to list iagent containers
+## Run this command to list iagent containers
 ```
 # docker ps | grep iagent
 ```
-### Start a shell session in an iagent container
+## Start a shell session in an iagent container
 ```
 # docker exec -it <container-id> bash
 ```
-## Tables and Views (PyEZ)
+# Tables and Views (PyEZ)
 ```
 # ls jfit/salt/_tables/
 bgp_sessions_state.yml
@@ -46,6 +42,8 @@ bgpView:
   peer_type: peer-type
 
 ```
+# SaltStack
+
 ## SaltStack pillars (variables)
 ```
 # more /srv/pillar/top.sls 
@@ -378,7 +376,7 @@ Group1_vmx105:
 
 
 ```
-### Salt keys
+## Salt keys
 Run this command to list the keys
 ```
 # salt-key -L
@@ -395,7 +393,7 @@ Unaccepted Keys:
 Rejected Keys:
 
 ```
-### Salt-proxy processes
+## Salt-proxy processes
 Run this command to see the Salt-proxy processes
 ```
 # ps -ef | grep salt-proxy
@@ -408,7 +406,7 @@ root       167     1  0 11:03 ?        00:00:57 /usr/bin/python /usr/local/bin/s
 root       209     1  0 11:03 ?        00:00:55 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx107 -d
 
 ```
-### master <-> proxies communication 
+## master <-> proxies communication 
 Run this command to make sure the proxies are up and responding to the master. This is not an ICMP ping.
 ```
 # salt '*' test.ping
@@ -428,7 +426,7 @@ Group1_vmx101:
     True
 
 ```
-### proxies <-> junos communication
+## proxies <-> junos communication
 Run this command to make sure the proxies can communicate with Junos devices
 ```
 # salt '*' junos.cli "show chassis hardware"
