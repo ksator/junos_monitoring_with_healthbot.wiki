@@ -1,9 +1,8 @@
 # About the demo
 
-Let's use the python module ```requests``` to make REST API calls to healthbot.     
-So we will use Python to: 
+We will use the python module ```requests``` to make REST API calls to healthbot to: 
 - configure healthbot (adding tables and views, devices, notifications, device-groups ...), 
-- collect healthbot running/candidate configuration (devices configuration, device groups configuration ....),  
+- collect healthbot configuration (devices configuration, device groups configuration ....),  
 - delete healthbot configuration (removing device groups, notifications, devices, ...)
 
 # Demo
@@ -24,13 +23,13 @@ cd
 ```
 ## Describe healthbot desired configuration 
 
-edit the file variables.yml to indicate healtbot ip address and credentials, and the healthbot desired configuration 
+edit the file ```variables.yml``` to indicate healtbot ip address and credentials, and the healthbot desired configuration (devices ip address, ...)  
 ```
 vi variables.yml
 ```
 ## configure healthbot with Python
 
-Run this command to add to healthbot configuration the details you described in the file variables.yml (tables and views, devices, notifications, device-groups ...) 
+Run this command to configure healthbot with the details you described in the file ```variables.yml``` (tables and views, devices, notifications, device-groups ...) 
 
 ```
 python ./configure_healthbot.py
@@ -38,18 +37,14 @@ python ./configure_healthbot.py
 
 ## Verify healthbot configuration 
 
-### Using the GUI
-This is not covered
-
-### Using Python
 ```
 python ./audit_healthbot.py
 ```
-### Delete healthbot configuration 
+
+## Delete healthbot configuration 
 
 Run this command to delete the healthtbot running configuration (device groups, notifications, devices, ...).  
 This will also remove the tables and views listed in the file variables.yml 
 ```
 python ./delete_healthbot_configuration 
 ```
-Verify using healthbot GUI
