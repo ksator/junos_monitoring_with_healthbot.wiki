@@ -1,12 +1,11 @@
-influxdb is an open source time series database written in GO.  
-
-Healthbot uses influxdb (docker container)  
-The data collected by Healthbot from network devices is stored in Influxdb  
-
+InfluxDB is an open source time series database written in GO.  
+Healthbot uses InfluxDB (docker container).    
+The data collected by Healthbot from network devices is stored in InfluxDB. 
 
 # Demo requirements
 
-install the ```influxdb``` python library
+install the ```influxdb``` python library.  
+This python library is a client for interacting with InfluxDB.
 
 ```
 pip install influxdb
@@ -16,7 +15,7 @@ Verify
 pip list | grep influx
 ```
 
-you can now interact with Influxdb using Python
+you can now interact with InfluxDB using Python
 
 
 # Demo
@@ -25,9 +24,9 @@ run this command to start a python interactive session
 ```
 $ python
 ```
-connect to influxdb using Python.  
-10.49.102.129 is the healthbot ip address   
-8086 is the influxdb port. 
+connect to InfluxDB using Python.  
+```10.49.102.129``` is the Healthbot IP address   
+```8086``` is the InfluxDB port. 
 ```
 >>> from influxdb import InfluxDBClient
 >>> influx_client = InfluxDBClient('10.49.102.129',8086)
@@ -56,7 +55,7 @@ There is one database per device group/device pair.
 >>>
 
 ```
-list measurements for the database related to the group Group1 and device vmx101
+list measurements for a database
 ```
 >>> influx_client.query('show measurements', database='Group1_vmx101')
 
