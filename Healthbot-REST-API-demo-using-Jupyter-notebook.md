@@ -1,6 +1,6 @@
 ### About Jupyter notebook
 
-Jupyter Notebook is an open-source web application that allows you to create and share documents that contain live code.  
+Jupyter Notebook is an open-source web application that allows you to create and share documents that contains live code.  
 This repository has a notebook (healthbot.ipynb) that contains live python code making rest calls to healthbot (using the python module requests).   
 
 ### Install Jupyter notebook
