@@ -32,7 +32,8 @@ root@ab8f3f81af52:/# cli
 
 run the command ```netconf```.  
 Once the NetConf session is open, the NetConf server advertises its capabilities.  
-The NetConf server has the ```candidate``` capability, ```confirmed-commit``` capability, ```validate``` capability .... They are defined in the RFC 6241.  
+The NetConf server has the ```candidate``` capability, ```confirmed-commit``` capability, ```validate``` capability ...  
+They are defined in the RFC 6241.  
 ```
 root@ab8f3f81af52> netconf
 <!-- No zombies were killed during the creation of this user interface -->
