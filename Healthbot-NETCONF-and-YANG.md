@@ -4,7 +4,23 @@ Healthbot uses MGD (management daemon) and a NETCONF server.
 In the below demo we will invoke the NETCONF service, and we will add new devices to Healthbot using NETCONF.  
 Note: This service is currently not exposed outside Healthbot. I am invoking the NETCONF service from inside Healthbot. So this section is currently useless but still interesting.    
 
+### YANG files 
 
+ssh to healthbot
+```
+$ ssh root@10.49.126.46
+```
+run these commands to connect to the mgd container:
+```
+# docker ps | grep mgd
+```
+```
+# docker exec -it <container_id> bash
+```
+The YANG files are located here: 
+```
+ls jfit/*.yang
+```
 
 ### Demo 
 
