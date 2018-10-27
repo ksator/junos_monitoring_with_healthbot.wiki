@@ -19,7 +19,7 @@ run these commands to connect to the mgd container:
 ```
 The YANG files are located here: 
 ```
-ls jfit/*.yang
+# ls jfit/*.yang
 ```
 
 ### Demo 
