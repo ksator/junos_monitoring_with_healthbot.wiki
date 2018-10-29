@@ -26,7 +26,7 @@ curl -X DELETE "https://10.49.102.129:8080/api/v1/files/helper-files/ospf.yml" -
 ```
 ## rules
 
-Add a rule to Heathbot
+Add a rule to Heathbot candidate configuration
 ```
 curl -X POST --insecure  -u "admin:Embe1mpls" https://10.49.102.129:8080/api/v1/topics/ -H 'Content-Type: multipart/form-data' -F topics=@rules/check-bgp-state-using-snmp.rule
 ```
@@ -44,6 +44,32 @@ curl -X GET "https://10.49.102.129:8080/api/v1/topic/bgp/" -H  "accept: applicat
 ```
 
 ## playbooks
+
+Add a playbook to healthbot candidate configuration
+```
+curl -X POST --insecure  -u "admin:Embe1mpls" https://10.49.102.129:8080/api/v1/playbooks/ -H 'Content-Type: multipart/form-data' -F playbooks=@playbooks/interfaces-using-snmp.playbook
+```
+Get all playbooks from the candidate configuration
+```
+curl -X GET "https://10.49.102.129:8080/api/v1/playbooks/?working=true" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
+```
+Get a playbook from the candidate configuration
+```
+curl -X GET "https://10.49.102.129:8080/api/v1/playbook/interfaces-using-snmp/?working=true" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
+```
+Commit the candidate configuration
+```
+curl -X POST "https://10.49.102.129:8080/api/v1/configuration" -u "admin:Embe1mpls" --insecure
+```
+Get a playbook from the running configuration
+```
+curl -X GET "https://10.49.102.129:8080/api/v1/playbook/interfaces-using-snmp/" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
+```
+Get all playbooks from the running configuration
+```
+curl -X GET "https://10.49.102.129:8080/api/v1/playbooks/" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
+
+```
 
 # How to load these rules and playbooks using Heathbot API and Python
 
