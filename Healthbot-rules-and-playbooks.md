@@ -1,17 +1,13 @@
-# Examples 
+# Rules and playbooks examples 
 
-This directory has [tables and views](tables_and_views)
+This directory has [tables and views](tables_and_views)  
 This directory has healthbot [rules](rules)  
-This directory has healthbot [playbooks](playbooks)
+This directory has healthbot [playbooks](playbooks)  
 
 # How to load these files using Healthbot GUI
 
 # How to load these files using Heathbot API and CURL
 
-```
-git clone
-cd 
-```
 
 ## tables and views
 
@@ -36,7 +32,7 @@ curl -X POST --insecure  -u "admin:Embe1mpls" https://10.49.102.129:8080/api/v1/
 ```
 Get a topic from the candidate configuration
 ```
-curl -X GET "https://10.49.102.129:8080/api/v1/topics/bgp/?working=true" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
+curl -X GET "https://10.49.102.129:8080/api/v1/topic/bgp/?working=true" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 ```
 Commit the candidate configuration
 ```
@@ -44,7 +40,7 @@ curl -X POST "https://10.49.102.129:8080/api/v1/configuration" -u "admin:Embe1mp
 ```
 Get a topic from the running configuration
 ```
-curl -X GET "https://10.49.102.129:8080/api/v1/topics/bgp/" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
+curl -X GET "https://10.49.102.129:8080/api/v1/topic/bgp/" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 ```
 
 ## playbooks
