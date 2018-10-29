@@ -23,13 +23,13 @@ cd
 ```
 ## Describe healthbot desired configuration 
 
-edit the file ```variables.yml``` to indicate healtbot ip address and credentials, and the healthbot desired configuration (devices ip address, ...)  
+edit the file ```variables.yml``` to indicate healtbot ip address and credentials, and the healthbot desired configuration (devices ip address)  
 ```
 vi variables.yml
 ```
 ## configure healthbot with Python
 
-Run this command to configure healthbot with the details you described in the file ```variables.yml``` (tables and views, devices, notifications, device-groups ...) 
+Run this command to configure healthbot with the details described in the file ```variables.yml``` (tables and views, devices, notifications, device-groups ...) 
 
 ```
 python ./configure_healthbot.py

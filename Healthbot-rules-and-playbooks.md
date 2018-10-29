@@ -85,10 +85,6 @@ root@b0841c08522a# show | compare
 ```
 commit the changeset
 ```
-[edit iceberg]
-root@b0841c08522a# top
-```
-```
 root@b0841c08522a# commit and-quit
 ```
 deploy the change from mgd to heathbot

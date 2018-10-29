@@ -1,9 +1,9 @@
-Healthbot uses MGD (management daemon) and a NETCONF server.   
+Healthbot uses MGD (management daemon) and a NETCONF server.
+Its data model is defined with YANG files.    
+In the below demo we will invoke the NETCONF service, and we will add new devices to Healthbot using NETCONF.
+Note: NETCONF is currently not exposed outside Healthbot. I am invoking the NETCONF service from inside Healthbot. So this section is currently useless but still interesting.
 
-In the below demo we will invoke the NETCONF service, and we will add new devices to Healthbot using NETCONF.  
-Note: NETCONF is currently not exposed outside Healthbot. I am invoking the NETCONF service from inside Healthbot. So this section is currently useless but still interesting.    
-
-### connect to the MGD container 
+# connect to the MGD container
 
 ssh to healthbot
 ```
@@ -16,24 +16,24 @@ run these commands to connect to the mgd container:
 ```
 # docker exec -it <container_id> bash
 ```
-### YANG files 
+# YANG files
 
-The YANG files are located here: 
+The YANG files are located here:
 ```
 root@ab8f3f81af52:/# ls jfit/*.yang
 ```
 
-### NETCONF
+# NETCONF
 
 run this command to start cli
 ```
 root@ab8f3f81af52:/# cli
 ```
 
-run the command ```netconf```.  
-Once the NetConf session is open, the NetConf server advertises its capabilities.  
-The NetConf server has the ```candidate``` capability, ```confirmed-commit``` capability, ```validate``` capability ...  
-They are defined in the RFC 6241.  
+run the command ```netconf```.
+Once the NetConf session is open, the NetConf server advertises its capabilities.
+The NetConf server has the ```candidate``` capability, ```confirmed-commit``` capability, ```validate``` capability ...
+They are defined in the RFC 6241.
 ```
 root@ab8f3f81af52> netconf
 <!-- No zombies were killed during the creation of this user interface -->
@@ -359,3 +359,4 @@ Let's gracefully close the NetConf session:
 ```
 <rpc><close-session></close-session></rpc>]]>]]>
 ```
+
