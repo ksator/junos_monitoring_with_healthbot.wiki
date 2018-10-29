@@ -78,7 +78,17 @@ commit the candidate configuration
 ksator@ksator-virtual-machine:~/test$ curl -X POST "https://10.49.102.129:8080/api/v1/configuration" -u "admin:Embe1mpls" --insecure
 ```
 
-# How to load these rules and playbooks using Heathbot API and Python
+# How to load these files using Heathbot API and Python
+
+update this file with healthbot ip address and credentials
+```
+vi add_files_to_healthbot.py
+```
+Run this command to load these tables and views, rules and playbooks to your healthbot
+```
+python add_files_to_healthbot.py
+
+```
 
 # How to load these rules and playbooks using Healthbot CLI
 
