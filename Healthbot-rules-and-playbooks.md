@@ -4,6 +4,9 @@ This directory has [tables and views](tables_and_views)
 This directory has healthbot [rules](rules)  
 This directory has healthbot [playbooks](playbooks)  
 
+You can load these files with GUI, CLI, API. 
+
+
 # How to load these files using Healthbot GUI
 
 # How to load these files using Heathbot API and CURL
