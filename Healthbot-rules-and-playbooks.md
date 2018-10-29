@@ -6,9 +6,6 @@ This directory has healthbot [playbooks](playbooks)
 
 You can load these files with GUI, CLI, API. 
 
-
-# How to load these files using Healthbot GUI
-
 # How to load these files using Heathbot API and CURL
 
 
@@ -119,7 +116,7 @@ root@b0841c08522a> edit
 ```
 copy the files from [rules directory](rules) and [playbooks directory](playbooks) and paste them
 ```
-load merge terminal relative
+root@b0841c08522a# load merge terminal relative
 ```
 compare the candidate configuration and the running configuration
 ```
@@ -131,5 +128,5 @@ root@b0841c08522a# commit and-quit
 ```
 deploy the change from mgd to heathbot
 ```
-request iceberg deploy action merge 
+root@b0841c08522a> request iceberg deploy action merge 
 ``` 
