@@ -14,9 +14,9 @@ This is not covered
 git clone
 cd 
 ```
-### indicate some healthbot details (ip address, credentials, desired configuration) 
+### indicate healthbot ip address and credentials, and devices you want to add to healthbot
 ```
-vi variables.yml
+vi ansible_input.yml
 ```
 ### generate ansible inventory
 ```
@@ -35,7 +35,8 @@ ansible-playbook pb_configure_healthbot.yml --forks 1
 ```
 ### Verify on your Ansible server
 ```
-more output/healthbot_running_config_for_devices.json
+ls ansible_output/
+more ansible_output/healthbot_running_config_for_devices.json
 ```
 
 
