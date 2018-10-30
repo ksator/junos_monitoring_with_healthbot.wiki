@@ -1,5 +1,6 @@
 
-This Ansible playbook generates healthbot configuration for new devices, load and commit this change. It then also collects the healthtbot running configuration for devices. So this is a very basic demo.    
+This Ansible playbook generates healthbot configuration for new devices, load and commit this change. It then also collects the healthtbot running configuration for devices.  
+So this is a very basic demo.    
 
 # Demo 
 
