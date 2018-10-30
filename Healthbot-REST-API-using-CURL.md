@@ -14,7 +14,7 @@ Here's a Healthbot REST API demo using CURL.
 
 In the below examples, Healthbot IP is ```10.49.126.46```, Healthbot credentials are ```Embe1mpls```/```Embe1mpls```
 
-## Add devices to healthbot
+## Add a device to healthbot
 
 get the list of devices from the running configuration 
 ```
@@ -138,7 +138,7 @@ $ curl -X GET "https://10.49.126.46:8080/api/v1/device/?working=true" -H "accept
   "status": 404
 }
 ```
-running configuration - get the devices list
+get the devices list from running configuration
 
 ```
 $ curl -X GET "https://10.49.126.46:8080/api/v1/device/" -H "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" --insecure
@@ -149,12 +149,11 @@ $ curl -X GET "https://10.49.126.46:8080/api/v1/device/" -H "accept: application
 
 ```
 
-commit 
+commit the candidate configuration
 ```
 $ curl -X POST "https://10.49.126.46:8080/api/v1/configuration" -u "Embe1mpls:Embe1mpls" --insecure
 ```
-running configuration - get the devices list
-
+get the devices list from running configuration
 ```
 $ curl -X GET "https://10.49.126.46:8080/api/v1/device/" -H "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" --insecure
 
