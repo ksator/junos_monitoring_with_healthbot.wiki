@@ -1,13 +1,28 @@
 # Rules and playbooks examples 
 
-This directory has [tables and views](tables_and_views)  
-This directory has healthbot [rules](rules)  
-This directory has healthbot [playbooks](playbooks)  
+[This directory](tables_and_views) has tables and views  
+[This directory](rules) has healthbot rules   
+[This directory](playbooks) has healthbot playbooks  
 
-You can load these files with GUI, CLI, API. 
+You can load these files using Healthbot GUI, CLI, API. 
+
+# How to load these files using Heathbot API and Python
+
+requirements
+```
+pip install requests
+```
+update this file with healthbot ip address and credentials
+```
+vi add_files_to_healthbot.py
+```
+Run this command to load these tables and views, rules and playbooks to your healthbot
+```
+python add_files_to_healthbot.py
+```
+
 
 # How to load these files using Heathbot API and CURL
-
 
 ## tables and views
 
@@ -76,18 +91,6 @@ curl -X DELETE "https://10.49.102.129:8080/api/v1/playbook/interfaces-using-snmp
 commit the candidate configuration
 ```
 curl -X POST "https://10.49.102.129:8080/api/v1/configuration" -u "admin:Embe1mpls" --insecure
-```
-
-# How to load these files using Heathbot API and Python
-
-update this file with healthbot ip address and credentials
-```
-vi add_files_to_healthbot.py
-```
-Run this command to load these tables and views, rules and playbooks to your healthbot
-```
-python add_files_to_healthbot.py
-
 ```
 
 # How to load these rules and playbooks using Healthbot CLI
