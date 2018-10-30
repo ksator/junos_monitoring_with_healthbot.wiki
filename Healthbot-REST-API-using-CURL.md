@@ -12,11 +12,11 @@ $ curl --help
 
 Here's a Healthbot REST API demo using CURL. 
 
-In the below example, Healthbot IP is ```10.49.126.46```, Healthbot credentials are ```Embe1mpls```/```Embe1mpls```
+In the below examples, Healthbot IP is ```10.49.126.46```, Healthbot credentials are ```Embe1mpls```/```Embe1mpls```
 
-## Add a device to healthbot
+## Add devices to healthbot
 
-Running configuration - get the list of devices
+get the list of devices from the running configuration 
 ```
 $ curl -X GET "https://10.49.126.46:8080/api/v1/device/" -H "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" --insecure
 {
@@ -24,18 +24,18 @@ $ curl -X GET "https://10.49.126.46:8080/api/v1/device/" -H "accept: application
   "status": 404
 }
 ```
-update candidate configuration - Add a new device 
+Add a new device update to the candidate configuration
 ```
 $ curl -X POST "https://10.49.126.46:8080/api/v1/device/vmx101/" -H  "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" -d '{"authentication": {"password": {"password": "Embe1mpls", "username": "root"}}, "description": "vmx101", "device-id": "vmx101", "host": "10.49.126.63", "iAgent": {"port": 830}, "open-config": {"port": 32768}, "system-id": "vmx101:10.49.126.63"}' --insecure
 ```
-candidate configuration - get the list of devices
+get the list of devices from the candidate configuration
 ```
 $ curl -X GET "https://10.49.126.46:8080/api/v1/device/?working=true" -H "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" --insecure
 [
   "vmx101"
 ]
 ```
-candidate configuration - get the devices details 
+get the devices details from the candidate configuration
 ```
 $ curl -X GET "https://10.49.126.46:8080/api/v1/devices/?working=true" -H  "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" --insecure
 {
@@ -60,8 +60,7 @@ $ curl -X GET "https://10.49.126.46:8080/api/v1/devices/?working=true" -H  "acce
   ]
 }
 ```
-
-Running configuration - get the list of devices
+get the list of devices from the running configuration 
 ```
 $ curl -X GET "https://10.49.126.46:8080/api/v1/device/" -H "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" --insecure
 {
@@ -73,7 +72,7 @@ commit the candidate configuration
 ```
 $ curl -X POST "https://10.49.126.46:8080/api/v1/configuration" -u "Embe1mpls:Embe1mpls" --insecure
 ```
-Running configuration - get the list of devices
+get the list of devices from the running configuration
 
 ```
 $ curl -X GET "https://10.49.126.46:8080/api/v1/device/" -H "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" --insecure
@@ -81,7 +80,7 @@ $ curl -X GET "https://10.49.126.46:8080/api/v1/device/" -H "accept: application
   "vmx101"
 ]
 ```
-Running configuration - get the devices details
+get the devices details from running configuration
 ```
 $ curl -X GET "https://10.49.126.46:8080/api/v1/devices/" -H  "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" --insecure
 {
@@ -114,13 +113,13 @@ git clone
 cd 
 ls tables_and_views
 ```
-add a table
+add a table to healthbot
 ```
-curl -X POST "https://"10.49.126.46":8080/api/v1/files/helper-files/bgp.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "Embe1mpls:Embe1mpls" -F "up_file=@tables_and_views/bgp.yml" --insecure
+curl -X POST "https://10.49.126.46:8080/api/v1/files/helper-files/bgp.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "Embe1mpls:Embe1mpls" -F "up_file=@tables_and_views/bgp.yml" --insecure
 ```
-get a table
+get a table from healthbot
 ```
-curl -X GET "https://"10.49.126.46":8080/api/v1/files/helper-files/bgp.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "Embe1mpls:Embe1mpls" --insecure
+curl -X GET "https://10.49.126.46:8080/api/v1/files/helper-files/bgp.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "Embe1mpls:Embe1mpls" --insecure
 ```
 
 ## Remove a device from healthbot
@@ -129,7 +128,7 @@ remove a device from the candidate configuration
 ```
 $ curl -X DELETE "https://10.49.126.46:8080/api/v1/device/vmx101/" -u "Embe1mpls:Embe1mpls" --insecure
 ```
-candidate configuration - get the devices list
+Get the devices list from healthbot candidate configuration
 
 ```
 $ curl -X GET "https://10.49.126.46:8080/api/v1/device/?working=true" -H "accept: application/json" -H "Content-Type: application/json" -u "Embe1mpls:Embe1mpls" --insecure
