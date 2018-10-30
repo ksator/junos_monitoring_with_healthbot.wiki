@@ -22,7 +22,7 @@ vi  python_input.yml
 ```
 ## configure healthbot with Python
 
-Run this command to configure healthbot with the details described in the file ```python_input.yml```
+Run this command to configure healthbot with the details described in the file ```python_input.yml```  
 This will add tables and views, devices, rules, playbooks, notifications, device-groups ... 
 
 ```
@@ -30,7 +30,7 @@ python ./configure_healthbot.py
 ```
 
 ## Verify healthbot configuration 
-Run this verify you were able to configure Healthbot.  
+Run this verify you were able to configure Healthbot properly with the details described in the file ```python_input.yml```  .  
 ```
 python ./audit_healthbot.py
 ```
