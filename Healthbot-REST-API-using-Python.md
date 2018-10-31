@@ -1,8 +1,8 @@
 # About the demo
 
 We will use the python module ```requests``` to make REST API calls to healthbot to: 
-- configure healthbot (adding tables and views, devices, notifications, rules, playbooks, device-groups ...), 
-- collect healthbot configuration (devices configuration, device groups configuration ....),  
+- configure healthbot with an end to end configuration (adding tables and views, devices, rules, playbooks, notifications, device-groups, playbook instances ...)   
+- collect healthbot configuration (printing devices configuration, device groups configuration ....),  
 - delete healthbot configuration (removing device groups, notifications, devices, ...)
 
 # Demo
@@ -20,7 +20,7 @@ edit the file ``` python_input.yml``` to indicate healtbot ip address and creden
 vi  python_input.yml
 
 ```
-## configure healthbot with Python
+## configure healthbot using Python
 
 Run this command to configure healthbot with the details described in the file ```python_input.yml```  
 This will add tables and views, devices, rules, playbooks, notifications, device-groups ... 
@@ -29,13 +29,13 @@ This will add tables and views, devices, rules, playbooks, notifications, device
 python ./configure_healthbot.py
 ```
 
-## Verify healthbot configuration 
+## Verify healthbot configuration using Python
 Run this verify you were able to configure Healthbot properly with the details described in the file ```python_input.yml```  .  
 ```
 python ./audit_healthbot.py
 ```
 
-## Delete healthbot configuration 
+## Delete healthbot configuration using Python
 
 Run this command to delete the healthtbot configuration described in the file ```python_input.yml```  
 This will also remove the tables and views listed in the file ```python_input.yml```
