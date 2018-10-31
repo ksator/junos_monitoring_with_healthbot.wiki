@@ -10,7 +10,7 @@ $ curl --help
 
 # Demo
 
-Here's a Healthbot REST API demo using CURL. 
+Here's a basic Healthbot REST API demo using CURL. 
 
 In the below examples, Healthbot IP is ```10.49.126.46```, Healthbot credentials are ```Embe1mpls```/```Embe1mpls```
 
