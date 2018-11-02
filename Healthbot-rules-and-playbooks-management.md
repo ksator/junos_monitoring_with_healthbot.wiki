@@ -1,10 +1,10 @@
 # Rules and playbooks examples 
 
-[This directory](tables_and_views) has tables and views  
-[This directory](rules) has healthbot rules   
-[This directory](playbooks) has healthbot playbooks  
+[This directory](tables_and_views) has tables and views examples  
+[This directory](rules) has healthbot rules examples  
+[This directory](playbooks) has healthbot playbooks examples  
 
-You can load these files using Healthbot GUI, CLI, API. 
+You can load rules and playbooks using Healthbot GUI, CLI, API. 
 
 # How to load these files using Heathbot API and Python
 
@@ -24,7 +24,7 @@ python add_files_to_healthbot.py
 
 # How to load these files using Heathbot API and CURL
 
-## tables and views
+## tables and views management
 
 Add a table to Heathbot
 ```
@@ -39,7 +39,7 @@ Remove a table from Heathboth
 curl -X DELETE "https://10.49.102.129:8080/api/v1/files/helper-files/ospf.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 
 ```
-## rules
+## topics and rules management
 
 Add a rule to Heathbot candidate configuration
 ```
@@ -58,7 +58,7 @@ Get a topic from the running configuration
 curl -X GET "https://10.49.102.129:8080/api/v1/topic/bgp/" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 ```
 
-## playbooks
+## playbooks management
 
 Add a playbook to healthbot candidate configuration
 ```
