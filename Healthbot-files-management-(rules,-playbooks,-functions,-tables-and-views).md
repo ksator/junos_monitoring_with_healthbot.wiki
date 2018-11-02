@@ -1,6 +1,7 @@
 [This directory](tables_and_views) has tables and views examples  
 [This directory](rules) has healthbot rules examples  
 [This directory](playbooks) has healthbot playbooks examples  
+[This directory](functions) has healthbot functions examples  
 
 You can load rules and playbooks using Healthbot GUI, CLI, API. 
 
@@ -53,10 +54,10 @@ Get a function from Heathboth
 ```
 curl -X GET "https://10.49.102.129:8080/api/v1/files/helper-files/enable_interface.py" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 ```
-Remove a function from Heathboth
 ```
 curl -X GET "https://10.49.102.129:8080/api/v1/files/helper-files/enable_interface.j2" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 ```
+Remove a function from Heathboth
 ```
 curl -X DELETE "https://10.49.102.129:8080/api/v1/files/helper-files/enable_interface.j2" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 ```
