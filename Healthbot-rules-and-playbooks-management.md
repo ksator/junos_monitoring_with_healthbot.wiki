@@ -117,7 +117,11 @@ edit candidate configuration
 ```
 root@b0841c08522a> edit
 ```
-copy the files from [rules directory](rules) and [playbooks directory](playbooks) and paste them
+to load these rules and playbooks:
+ - run the below command
+ - copy the files from [rules directory](rules) and [playbooks directory](playbooks) 
+ - and paste them
+
 ```
 root@b0841c08522a# load merge terminal relative
 ```
