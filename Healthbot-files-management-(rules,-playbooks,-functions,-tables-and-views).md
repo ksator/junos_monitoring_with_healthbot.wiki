@@ -14,7 +14,7 @@ update this file with healthbot ip address and credentials
 ```
 vi add_files_to_healthbot.py
 ```
-Run this command to load these tables and views, rules and playbooks to your healthbot
+Run this command to load these tables and views, functions, rules and playbooks to your healthbot
 ```
 python add_files_to_healthbot.py
 ```
@@ -36,6 +36,32 @@ Remove a table from Heathboth
 ```
 curl -X DELETE "https://10.49.102.129:8080/api/v1/files/helper-files/ospf.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 
+```
+
+## functions management 
+
+Add a function to Heathboth
+
+```
+curl -X POST "https://10.49.102.129:8080/api/v1/files/helper-files/enable_interface.py" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure -F "up_file=@functions/enable_interface.py"
+```
+```
+curl -X POST "https://10.49.102.129:8080/api/v1/files/helper-files/enable_interface.j2" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure -F "up_file=@functions/enable_interface.j2"
+```
+Get a function from Heathboth
+
+```
+curl -X GET "https://10.49.102.129:8080/api/v1/files/helper-files/enable_interface.py" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
+```
+Remove a function from Heathboth
+```
+curl -X GET "https://10.49.102.129:8080/api/v1/files/helper-files/enable_interface.j2" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
+```
+```
+curl -X DELETE "https://10.49.102.129:8080/api/v1/files/helper-files/enable_interface.j2" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
+```
+```
+curl -X DELETE "https://10.49.102.129:8080/api/v1/files/helper-files/enable_interface.py" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 ```
 ## topics and rules management
 
