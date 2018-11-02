@@ -7,7 +7,7 @@ The data collected by Healthbot from network devices is stored in Influxdb
 
 ssh to healthbot
 ```
-$ ssh root@10.49.126.46
+$ ssh root@10.49.102.129
 ```
 Run this command 
 ```
@@ -20,7 +20,6 @@ Start a shell session in influxdb container
 ## influxdb CLI demo
 
 Run this command
-
 ```
 # influx
 ```
