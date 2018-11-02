@@ -31,9 +31,6 @@ python ./configure_healthbot.py
     - devices ```vmx103``` and ```vmx104``` 
     - an instance of the playbook ```bgp-using-snmp```
 
-
-
-
 ## Start a shell session in influxdb container
 
 ssh to healthbot
@@ -93,11 +90,10 @@ bgpTable
 >
 
 ```
-```ksator.bgp``` is a topic.  
-```check-bgp-session-state-using-netconf``` and ```check-bgp-session-state-using-snmp``` are rules.  
-```neighborship``` is a trigger for the rule ```check-bgp-session-state-using-netconf```  
-```bgpTable``` is a table (tables and views, ```bgp_sessions_state.yml```) used by Iagent sensor in the rule ```check-bgp-session-state-using-netconf```   
-the OID ```1.3.6.1.2.1.15.3``` used by an SNMP sensor in the rule ```check-bgp-session-state-using-snmp``` 
+```bgp``` is a healthbot topic.  
+```check-bgp-state-using-netconf``` is a healthbot rules.  
+```neighborship``` is a trigger for the rule ```check-bgp-state-using-netconf```  
+```bgpTable``` is a table (table and view ```bgp_sessions_state.yml```) used by iagent sensor in the rule ```check-bgp-state-using-netconf```   
 
 ```
 > select * from bgpTable order by desc limit 10
