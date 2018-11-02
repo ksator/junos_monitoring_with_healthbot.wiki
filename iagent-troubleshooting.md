@@ -458,7 +458,6 @@ Run this command to watch the events bus.
 You should see the data collected from Junos devices by SaltStack.
 ```
 # salt-run state.event pretty=True
-root@0940f10cc8d7:/# salt-run state.event pretty=True
 salt/job/20181102085112629925/ret/Group1_vmx102 {
     "_stamp": "2018-11-02T08:51:12.631546",
     "arg": [
