@@ -1,9 +1,26 @@
 # About iagent 
 
-Healthbot uses iagent containers  
-- Iagent containers use PyEZ "tables and views" to collect data from Junos devices.  
-- PyEZ uses ncclient (NETCONF client implementation in Python).  
-- Iagent is scheduled by SaltStack.  
+Healthbot uses iagent (ingest agent) containers  
+Iagent containers use PyEZ "tables and views" to collect data from Junos devices.  
+PyEZ uses ncclient (NETCONF client implementation in Python).  
+Iagent is scheduled by SaltStack.  
+
+# Configure healthbot with a rule that uses an iagent sensor
+
+Example:  
+- edit the file python_input.yml to indicate healtbot ip address and credentials
+```
+vi  python_input.yml
+```
+- Run this command to configure healthbot with the details described in the file python_input.yml
+```
+python ./configure_healthbot.py
+```
+- so, healthbot is now configured with 
+  - devices ```vmx101``` to ```vmx107``` 
+  - The rule ```check-bgp-state-using-netconf```. This rule uses an iagent sensor with the table and view ```bgp_sessions_state.yml```
+  - The playbook ```bgp-using-netconf``` uses the rule ```check-bgp-state-using-netconf```
+  - The device group ```Group1``` is configured with devices ```vmx101``` to ```vmx107``` and with an instance of the playbook ```bgp-using-netconf```
 
 # Start a shell session in an iagent container
 
