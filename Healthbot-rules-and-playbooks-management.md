@@ -1,5 +1,3 @@
-# Rules and playbooks examples 
-
 [This directory](tables_and_views) has tables and views examples  
 [This directory](rules) has healthbot rules examples  
 [This directory](playbooks) has healthbot playbooks examples  
