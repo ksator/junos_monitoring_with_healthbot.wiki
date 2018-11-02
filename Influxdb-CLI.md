@@ -100,54 +100,54 @@ bgpTable
 name: bgpTable
 time                flap_count hostname      peer-address     peer_address     peer_as peer_state  peer_type
 ----                ---------- --------      ------------     ------------     ------- ----------  ---------
-1540339078480850323 0          10.49.102.160 11.0.0.107+179   11.0.0.107+179   11      Established Internal
-1540339078480850323 0          10.49.102.160 11.0.0.102+179   11.0.0.102+179   11      Established Internal
-1540339078480850323 0          10.49.102.160 11.0.0.105+179   11.0.0.105+179   11      Established Internal
-1540339078480850323 0          10.49.102.160 11.0.0.106+179   11.0.0.106+179   11      Established Internal
-1540339078480850323 1          10.49.102.160 11.0.0.103+179   11.0.0.103+179   11      Established Internal
-1540339078480850323 1          10.49.102.160 11.0.0.104+52618 11.0.0.104+52618 11      Established Internal
-1540339062516826641 1          10.49.102.160 11.0.0.103+179   11.0.0.103+179   11      Established Internal
-1540339062516826641 1          10.49.102.160 11.0.0.104+52618 11.0.0.104+52618 11      Established Internal
-1540339062516826641 0          10.49.102.160 11.0.0.102+179   11.0.0.102+179   11      Established Internal
-1540339062516826641 0          10.49.102.160 11.0.0.105+179   11.0.0.105+179   11      Established Internal
+1541155389362533327 0          10.49.102.160 11.0.0.107+179   11.0.0.107+179   11      Established Internal
+1541155389362533327 0          10.49.102.160 11.0.0.102+179   11.0.0.102+179   11      Established Internal
+1541155389362533327 0          10.49.102.160 11.0.0.105+179   11.0.0.105+179   11      Established Internal
+1541155389362533327 0          10.49.102.160 11.0.0.106+179   11.0.0.106+179   11      Established Internal
+1541155389362533327 1          10.49.102.160 11.0.0.103+179   11.0.0.103+179   11      Established Internal
+1541155389362533327 1          10.49.102.160 11.0.0.104+52618 11.0.0.104+52618 11      Established Internal
+1541155372397470219 1          10.49.102.160 11.0.0.103+179   11.0.0.103+179   11      Established Internal
+1541155372397470219 1          10.49.102.160 11.0.0.104+52618 11.0.0.104+52618 11      Established Internal
+1541155372397470219 0          10.49.102.160 11.0.0.107+179   11.0.0.107+179   11      Established Internal
+1541155372397470219 0          10.49.102.160 11.0.0.106+179   11.0.0.106+179   11      Established Internal
 >
 
 ```
 
 ```
-> select * from "ksator.bgp/check-bgp-session-state-using-netconf" order by desc limit 10
-name: ksator.bgp/check-bgp-session-state-using-netconf
-time                _instance-id                             _playbook-name             hostname      peer-address     state
-----                ------------                             --------------             --------      ------------     -----
-1540339459450593015 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf 10.49.102.160 11.0.0.107+179   Established
-1540339459450593015 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf 10.49.102.160 11.0.0.102+179   Established
-1540339459450593015 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf 10.49.102.160 11.0.0.105+179   Established
-1540339459450593015 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf 10.49.102.160 11.0.0.106+179   Established
-1540339459450593015 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf 10.49.102.160 11.0.0.103+179   Established
-1540339459450593015 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf 10.49.102.160 11.0.0.104+52618 Established
-1540339443464142965 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf 10.49.102.160 11.0.0.103+179   Established
-1540339443464142965 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf 10.49.102.160 11.0.0.104+52618 Established
-1540339443464142965 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf 10.49.102.160 11.0.0.107+179   Established
-1540339443464142965 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf 10.49.102.160 11.0.0.106+179   Established
+> select * from "bgp/check-bgp-state-using-netconf" order by desc limit 10
+name: bgp/check-bgp-state-using-netconf
+time                _instance-id                    _playbook-name    hostname      peer-address     state
+----                ------------                    --------------    --------      ------------     -----
+1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.107+179   Established
+1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.102+179   Established
+1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.105+179   Established
+1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.106+179   Established
+1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.103+179   Established
+1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.104+52618 Established
+1541155438328760892 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.103+179   Established
+1541155438328760892 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.104+52618 Established
+1541155438328760892 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.107+179   Established
+1541155438328760892 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.106+179   Established
 >
 
 ```
 
 ```
-> select * from "ksator.bgp/check-bgp-session-state-using-netconf/neighborship" order by desc limit 10
-name: ksator.bgp/check-bgp-session-state-using-netconf/neighborship
-time                _instance-id                             _playbook-name             color hostname      message peer-address     session_is_established_when1 session_is_not_established_when1 state       used_fields
-----                ------------                             --------------             ----- --------      ------- ------------     ---------------------------- -------------------------------- -----       -----------
-1540339517037192312 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf green 10.49.102.160         11.0.0.102+179   True                                                          Established state
-1540339517036747822 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf green 10.49.102.160         11.0.0.103+179   True                                                          Established state
-1540339517036243313 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf green 10.49.102.160         11.0.0.104+52618 True                                                          Established state
-1540339517035821121 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf green 10.49.102.160         11.0.0.105+179   True                                                          Established state
-1540339517035286726 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf green 10.49.102.160         11.0.0.106+179   True                                                          Established state
-1540339517024406601 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf green 10.49.102.160         11.0.0.107+179   True                                                          Established state
-1540339487025197453 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf green 10.49.102.160         11.0.0.102+179   True                                                          Established state
-1540339487024787780 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf green 10.49.102.160         11.0.0.103+179   True                                                          Established state
-1540339487024291613 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf green 10.49.102.160         11.0.0.104+52618 True                                                          Established state
-1540339487023792224 ["playbook_bgp_using_netconf_intance_1"] playbook_bgp_using_netconf green 10.49.102.160         11.0.0.105+179   True                                                          Established state
+> select * from "bgp/check-bgp-state-using-netconf/neighborship" order by desc limit 10
+name: bgp/check-bgp-state-using-netconf/neighborship
+time                _instance-id                    _playbook-name    color hostname      message                                               peer-address     session_is_established_when1 state       used_fields
+----                ------------                    --------------    ----- --------      -------                                               ------------     ---------------------------- -----       -----------
+1541155473608691133 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.102+179 is in Established state   11.0.0.102+179   True                         Established peer-address, state
+1541155473608262994 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.103+179 is in Established state   11.0.0.103+179   True                         Established peer-address, state
+1541155473607740662 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.104+52618 is in Established state 11.0.0.104+52618 True                         Established peer-address, state
+1541155473607168047 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.105+179 is in Established state   11.0.0.105+179   True                         Established peer-address, state
+1541155473605377577 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.106+179 is in Established state   11.0.0.106+179   True                         Established peer-address, state
+1541155473604844460 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.107+179 is in Established state   11.0.0.107+179   True                         Established peer-address, state
+1541155443607186029 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.102+179 is in Established state   11.0.0.102+179   True                         Established peer-address, state
+1541155443600180220 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.103+179 is in Established state   11.0.0.103+179   True                         Established peer-address, state
+1541155443599834598 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.104+52618 is in Established state 11.0.0.104+52618 True                         Established peer-address, state
+1541155443599285583 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.105+179 is in Established state   11.0.0.105+179   True                         Established peer-address, state
 >
 
 ```
