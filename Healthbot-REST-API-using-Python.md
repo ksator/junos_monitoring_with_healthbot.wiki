@@ -1,9 +1,7 @@
-# About the demo
-
 We will use the python module ```requests``` to make REST API calls to healthbot to: 
-- configure healthbot with an end to end configuration (adding tables and views, devices, rules, playbooks, notifications, device-groups, playbook instances ...)   
-- collect healthbot configuration (printing devices configuration, device groups configuration ....),  
-- delete healthbot configuration (removing device groups, notifications, devices, ...)
+- configure healthbot with an **end to end** configuration
+- collect and print the healthbot configuration 
+- delete healthbot configuration
 
 # Demo
 
@@ -18,12 +16,18 @@ pip install requests
 edit the file ``` python_input.yml``` to indicate healtbot ip address and credentials, and the healthbot desired configuration (devices ip address ...)  
 ```
 vi  python_input.yml
-
 ```
+
 ## configure healthbot using Python
 
 Run this command to configure healthbot with the details described in the file ```python_input.yml```  
-This will add tables and views, devices, rules, playbooks, notifications, device-groups ... 
+This will add an **end to end** configuration:  
+   - tables and views
+   - devices
+   - topics and rules 
+   - playbooks 
+   - notifications
+   - device-groups (including playbook instances)
 
 ```
 python ./configure_healthbot.py
@@ -31,6 +35,7 @@ python ./configure_healthbot.py
 
 ## Verify healthbot configuration using Python
 Run this verify you were able to configure Healthbot properly with the details described in the file ```python_input.yml```  .  
+This will collect configuration from Healthbot and print it.
 ```
 python ./audit_healthbot.py
 ```
@@ -38,6 +43,15 @@ python ./audit_healthbot.py
 ## Delete healthbot configuration using Python
 
 Run this command to delete the healthtbot configuration described in the file ```python_input.yml```  
+This will add an **end to end** configuration:  
+   - device-groups (including playbook instances)
+   - notifications
+   - devices
+   - playbooks 
+   - topics and rules 
+   - tables and views
+
+
 This will also remove the tables and views listed in the file ```python_input.yml```
 ```
 python ./delete_healthbot_configuration 
