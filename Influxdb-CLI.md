@@ -20,8 +20,10 @@ python ./configure_healthbot.py
     - This rule uses an iagent sensor with the table and view ```bgp_sessions_state.yml```
   - The rule ```check-bgp-state-using-snmp```. 
     - This rule uses an SNMP sensor.
-  - The playbook ```bgp-using-netconf``` uses the rule ```check-bgp-state-using-netconf```
-  - The playbook ```bgp-using-snmp``` uses the rule ```check-bgp-state-using-snmp```
+  - The playbook ```bgp-using-netconf``` 
+    - This playbook uses the rule ```check-bgp-state-using-netconf```
+  - The playbook ```bgp-using-snmp``` 
+    - This playbook uses the rule ```check-bgp-state-using-snmp```
   - The device group ```Group1``` is configured with 
     - devices ```vmx101``` to ```vmx107``` 
     - an instance of the playbook ```bgp-using-netconf```
