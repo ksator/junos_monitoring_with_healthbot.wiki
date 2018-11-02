@@ -1,9 +1,9 @@
 # About iagent 
 
-Healthbot uses iagent containers.  
-Iagent containers use PyEZ "tables and views" to collect data from Junos devices.  
-PyEZ uses ncclient (NETCONF client implementation in Python).  
-Iagent is scheduled by SaltStack.  
+Healthbot uses iagent containers  
+- Iagent containers use PyEZ "tables and views" to collect data from Junos devices.  
+- PyEZ uses ncclient (NETCONF client implementation in Python).  
+- Iagent is scheduled by SaltStack.  
 
 # Start a shell session in an iagent container
 
