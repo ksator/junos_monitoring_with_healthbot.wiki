@@ -458,8 +458,9 @@ Run this command to watch the events bus.
 You should see the data collected from Junos devices by SaltStack.
 ```
 # salt-run state.event pretty=True
-salt/job/20181018125257692340/ret/Group1_vmx103 {
-    "_stamp": "2018-10-18T12:52:57.693891",
+root@0940f10cc8d7:/# salt-run state.event pretty=True
+salt/job/20181102085112629925/ret/Group1_vmx102 {
+    "_stamp": "2018-11-02T08:51:12.631546",
     "arg": [
         "bgpTable",
         "bgp_sessions_state.yml",
@@ -472,119 +473,18 @@ salt/job/20181018125257692340/ret/Group1_vmx103 {
         "bgp_sessions_state.yml",
         "/jfit/salt/_tables"
     ],
-    "id": "Group1_vmx103",
-    "jid": "20181018125257692340",
-    "pid": 120,
-    "ret_config": "Group1_vmx103",
+    "id": "Group1_vmx102",
+    "jid": "20181102085112629925",
+    "pid": 45,
+    "ret_config": "Group1_vmx102",
     "return": {
         "changes": {
-            "hostname": "10.49.102.151",
+            "hostname": "10.49.102.157",
             "out": true,
             "reply": {
-                "11.0.0.101+56257": {
-                    "flap_count": "1",
-                    "peer_address": "11.0.0.101+56257",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.102+61076": {
-                    "flap_count": "1",
-                    "peer_address": "11.0.0.102+61076",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.104+179": {
-                    "flap_count": "1",
-                    "peer_address": "11.0.0.104+179",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.105+54421": {
-                    "flap_count": "1",
-                    "peer_address": "11.0.0.105+54421",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.106+179": {
-                    "flap_count": "1",
-                    "peer_address": "11.0.0.106+179",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.107+55136": {
-                    "flap_count": "1",
-                    "peer_address": "11.0.0.107+55136",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                }
-            },
-            "table": {
-                "bgpTable": {
-                    "item": "bgp-peer",
-                    "key": "peer-address",
-                    "rpc": "get-bgp-neighbor-information",
-                    "view": "bgpView"
-                },
-                "bgpView": {
-                    "fields": {
-                        "flap_count": "flap-count",
-                        "peer_address": "peer-address",
-                        "peer_as": "peer-as",
-                        "peer_state": "peer-state",
-                        "peer_type": "peer-type"
-                    }
-                }
-            },
-            "tablename": "bgpTable"
-        },
-        "comment": "",
-        "name": "'iagent.run'",
-        "result": true
-    },
-    "schedule": "bgp_sessions_state.yml bgpTable",
-    "success": true,
-    "tgt": "Group1_vmx103",
-    "tgt_type": "glob"
-}
-salt/job/20181018125258592459/ret/Group1_vmx105 {
-    "_stamp": "2018-10-18T12:52:58.594227",
-    "arg": [
-        "bgpTable",
-        "bgp_sessions_state.yml",
-        "/jfit/salt/_tables"
-    ],
-    "cmd": "_return",
-    "fun": "iagent.run",
-    "fun_args": [
-        "bgpTable",
-        "bgp_sessions_state.yml",
-        "/jfit/salt/_tables"
-    ],
-    "id": "Group1_vmx105",
-    "jid": "20181018125258592459",
-    "pid": 152,
-    "ret_config": "Group1_vmx105",
-    "return": {
-        "changes": {
-            "hostname": "10.49.102.142",
-            "out": true,
-            "reply": {
-                "11.0.0.101+54704": {
-                    "flap_count": "0",
-                    "peer_address": "11.0.0.101+54704",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.102+53756": {
-                    "flap_count": "0",
-                    "peer_address": "11.0.0.102+53756",
+                "11.0.0.101+49922": {
+                    "flap_count": "9",
+                    "peer_address": "11.0.0.101+49922",
                     "peer_as": "11",
                     "peer_state": "Established",
                     "peer_type": "Internal"
@@ -596,9 +496,16 @@ salt/job/20181018125258592459/ret/Group1_vmx105 {
                     "peer_state": "Established",
                     "peer_type": "Internal"
                 },
-                "11.0.0.104+179": {
+                "11.0.0.104+59203": {
+                    "flap_count": "1",
+                    "peer_address": "11.0.0.104+59203",
+                    "peer_as": "11",
+                    "peer_state": "Established",
+                    "peer_type": "Internal"
+                },
+                "11.0.0.105+179": {
                     "flap_count": "0",
-                    "peer_address": "11.0.0.104+179",
+                    "peer_address": "11.0.0.105+179",
                     "peer_as": "11",
                     "peer_state": "Established",
                     "peer_type": "Internal"
@@ -610,16 +517,9 @@ salt/job/20181018125258592459/ret/Group1_vmx105 {
                     "peer_state": "Established",
                     "peer_type": "Internal"
                 },
-                "11.0.0.107+56974": {
+                "11.0.0.107+50107": {
                     "flap_count": "0",
-                    "peer_address": "11.0.0.107+56974",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.105.199.1+179": {
-                    "flap_count": "0",
-                    "peer_address": "11.105.199.1+179",
+                    "peer_address": "11.0.0.107+50107",
                     "peer_as": "11",
                     "peer_state": "Established",
                     "peer_type": "Internal"
@@ -650,7 +550,101 @@ salt/job/20181018125258592459/ret/Group1_vmx105 {
     },
     "schedule": "bgp_sessions_state.yml bgpTable",
     "success": true,
-    "tgt": "Group1_vmx105",
+    "tgt": "Group1_vmx102",
+    "tgt_type": "glob"
+}
+salt/job/20181102085115436098/ret/Group1_vmx106 {
+    "_stamp": "2018-11-02T08:51:15.437705",
+    "arg": [
+        "bgpTable",
+        "bgp_sessions_state.yml",
+        "/jfit/salt/_tables"
+    ],
+    "cmd": "_return",
+    "fun": "iagent.run",
+    "fun_args": [
+        "bgpTable",
+        "bgp_sessions_state.yml",
+        "/jfit/salt/_tables"
+    ],
+    "id": "Group1_vmx106",
+    "jid": "20181102085115436098",
+    "pid": 167,
+    "ret_config": "Group1_vmx106",
+    "return": {
+        "changes": {
+            "hostname": "10.49.102.140",
+            "out": true,
+            "reply": {
+                "11.0.0.101+59901": {
+                    "flap_count": "0",
+                    "peer_address": "11.0.0.101+59901",
+                    "peer_as": "11",
+                    "peer_state": "Established",
+                    "peer_type": "Internal"
+                },
+                "11.0.0.102+53939": {
+                    "flap_count": "0",
+                    "peer_address": "11.0.0.102+53939",
+                    "peer_as": "11",
+                    "peer_state": "Established",
+                    "peer_type": "Internal"
+                },
+                "11.0.0.103+65401": {
+                    "flap_count": "1",
+                    "peer_address": "11.0.0.103+65401",
+                    "peer_as": "11",
+                    "peer_state": "Established",
+                    "peer_type": "Internal"
+                },
+                "11.0.0.104+60912": {
+                    "flap_count": "1",
+                    "peer_address": "11.0.0.104+60912",
+                    "peer_as": "11",
+                    "peer_state": "Established",
+                    "peer_type": "Internal"
+                },
+                "11.0.0.105+55522": {
+                    "flap_count": "0",
+                    "peer_address": "11.0.0.105+55522",
+                    "peer_as": "11",
+                    "peer_state": "Established",
+                    "peer_type": "Internal"
+                },
+                "11.0.0.107+57889": {
+                    "flap_count": "0",
+                    "peer_address": "11.0.0.107+57889",
+                    "peer_as": "11",
+                    "peer_state": "Established",
+                    "peer_type": "Internal"
+                }
+            },
+            "table": {
+                "bgpTable": {
+                    "item": "bgp-peer",
+                    "key": "peer-address",
+                    "rpc": "get-bgp-neighbor-information",
+                    "view": "bgpView"
+                },
+                "bgpView": {
+                    "fields": {
+                        "flap_count": "flap-count",
+                        "peer_address": "peer-address",
+                        "peer_as": "peer-as",
+                        "peer_state": "peer-state",
+                        "peer_type": "peer-type"
+                    }
+                }
+            },
+            "tablename": "bgpTable"
+        },
+        "comment": "",
+        "name": "'iagent.run'",
+        "result": true
+    },
+    "schedule": "bgp_sessions_state.yml bgpTable",
+    "success": true,
+    "tgt": "Group1_vmx106",
     "tgt_type": "glob"
 }
 
