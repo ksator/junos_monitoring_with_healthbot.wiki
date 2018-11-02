@@ -40,8 +40,10 @@ bgpView:
   peer_state: peer-state
   peer_address: peer-address
   peer_type: peer-type
+  flap_count: flap-count
 
 ```
+
 # SaltStack
 
 ## SaltStack pillars (variables)
@@ -253,7 +255,6 @@ Group1_vmx106:
         seconds: 15
         splay: 2
       enabled: true
-
 Group1_vmx103:
     schedule:
       bgp_sessions_state.yml bgpTable:
