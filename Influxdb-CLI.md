@@ -3,6 +3,35 @@ influxdb is an open source time series database written in GO.
 Healthbot uses influxdb (docker container)  
 The data collected by Healthbot from network devices is stored in Influxdb  
 
+## Configure healthbot to collect some data from network devices
+
+Example:  
+- edit the file python_input.yml to indicate healtbot ip address and credentials
+```
+vi  python_input.yml
+```
+- Run this command to configure healthbot with the details described in the file python_input.yml
+```
+python ./configure_healthbot.py
+```
+- so, healthbot is now configured with 
+  - devices ```vmx101``` to ```vmx107``` 
+  - The rule ```check-bgp-state-using-netconf```. 
+    - This rule uses an iagent sensor with the table and view ```bgp_sessions_state.yml```
+  - The rule ```check-bgp-state-using-snmp```. 
+    - This rule uses an SNMP sensor.
+  - The playbook ```bgp-using-netconf``` uses the rule ```check-bgp-state-using-netconf```
+  - The playbook ```bgp-using-snmp``` uses the rule ```check-bgp-state-using-snmp```
+  - The device group ```Group1``` is configured with 
+    - devices ```vmx101``` to ```vmx107``` 
+    - an instance of the playbook ```bgp-using-netconf```
+  - The device group ```Group3``` is configured with 
+    - devices ```vmx103``` and ```vmx104``` 
+    - an instance of the playbook ```bgp-using-snmp```
+
+
+
+
 ## Start a shell session in influxdb container
 
 ssh to healthbot
