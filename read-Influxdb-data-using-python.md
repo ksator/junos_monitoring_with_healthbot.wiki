@@ -4,6 +4,35 @@ The data collected by Healthbot from network devices is stored in InfluxDB.
 
 In the below demo, we will use Python to interact with InfluxDB.  
 
+# Configure healthbot to collect some data from network devices
+
+Example:  
+- edit the file python_input.yml to indicate healtbot ip address and credentials
+```
+vi  python_input.yml
+```
+- Run this command to configure healthbot with the details described in the file python_input.yml
+```
+python ./configure_healthbot.py
+```
+- so, healthbot is now configured with 
+  - devices ```vmx101``` to ```vmx107``` 
+  - The rule ```check-bgp-state-using-netconf```. 
+    - This rule uses an iagent sensor with the table and view ```bgp_sessions_state.yml```
+  - The rule ```check-bgp-state-using-snmp```. 
+    - This rule uses an SNMP sensor.
+  - The playbook ```bgp-using-netconf``` 
+    - This playbook uses the rule ```check-bgp-state-using-netconf```
+  - The playbook ```bgp-using-snmp``` 
+    - This playbook uses the rule ```check-bgp-state-using-snmp```
+  - The device group ```Group1``` is configured with 
+    - devices ```vmx101``` to ```vmx107``` 
+    - an instance of the playbook ```bgp-using-netconf```
+  - The device group ```Group3``` is configured with 
+    - devices ```vmx103``` and ```vmx104``` 
+    - an instance of the playbook ```bgp-using-snmp```
+
+
 # Demo requirements
 
 install the ```influxdb``` python library.  
@@ -20,7 +49,7 @@ pip list | grep influx
 you can now interact with InfluxDB using Python
 
 
-# Demo
+# Read InfluxDB data using Python
 
 run this command to start a python interactive session
 ```
@@ -60,38 +89,35 @@ There is one database per device group/device pair.
 list measurements for a database
 ```
 >>> influx_client.query('show measurements', database='Group1_vmx101')
-
-ResultSet({'(u'measurements', None)': [{u'name': u'Group1_vmx101.1.3.6.1.2.1.15.3'}, {u'name': u'bgpTable'}, {u'name': u'jfit_sensor_health'}, {u'name': u'ksator.bgp/check-bgp-session-state-using-netconf'}, {u'name': u'ksator.bgp/check-bgp-session-state-using-netconf/neighborship'}, {u'name': u'ksator.bgp/check-bgp-session-state-using-snmp'}, {u'name': u'ksator.bgp/check-bgp-session-state-using-snmp/check-bgp-session-state'}]})
->>>
+ResultSet({'(u'measurements', None)': [{u'name': u'bgp/check-bgp-state-using-netconf'}, {u'name': u'bgp/check-bgp-state-using-netconf/neighborship'}, {u'name': u'bgpTable'}]})
 
 ```
-```ksator.bgp``` is a topic.  
-```check-bgp-session-state-using-netconf``` and ```check-bgp-session-state-using-snmp``` are rules.  
-```neighborship``` is a trigger for the rule ```check-bgp-session-state-using-netconf```  
-```bgpTable``` is a table (tables and views, ```bgp_sessions_state.yml```) used by Iagent sensor in the rule ```check-bgp-session-state-using-netconf```   
-the OID ```1.3.6.1.2.1.15.3``` used by an SNMP sensor in the rule ```check-bgp-session-state-using-snmp``` 
+```bgp``` is a healthbot topic.  
+```check-bgp-state-using-netconf``` is a healthbot rule.  
+```neighborship``` is a trigger for the rule ```check-bgp-state-using-netconf```  
+```bgpTable``` is a table (table and view ```bgp_sessions_state.yml```) used by iagent sensor in the rule ```check-bgp-state-using-netconf```   
 
 
 ```
 >>> influx_client.query('select * from "bgpTable"  order by desc limit 10 ', database='Group1_vmx101')
-ResultSet({'(u'bgpTable', None)': [{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:16:13.505404558Z', u'peer_address': u'11.0.0.107+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.102+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:16:13.505404558Z', u'peer_address': u'11.0.0.102+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.105+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:16:13.505404558Z', u'peer_address': u'11.0.0.105+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:16:13.505404558Z', u'peer_address': u'11.0.0.106+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-10-24T00:16:13.505404558Z', u'peer_address': u'11.0.0.103+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+52618', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-10-24T00:16:13.505404558Z', u'peer_address': u'11.0.0.104+52618'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-10-24T00:15:57.505217862Z', u'peer_address': u'11.0.0.103+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+52618', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-10-24T00:15:57.505217862Z', u'peer_address': u'11.0.0.104+52618'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:15:57.505217862Z', u'peer_address': u'11.0.0.107+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:15:57.505217862Z', u'peer_address': u'11.0.0.106+179'}]})
->>>
+ResultSet({'(u'bgpTable', None)': [{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.107+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.102+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.102+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.105+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.105+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.106+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.103+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+52618', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.104+52618'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:21:37.316906985Z', u'peer_address': u'11.0.0.103+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+52618', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:21:37.316906985Z', u'peer_address': u'11.0.0.104+52618'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:37.316906985Z', u'peer_address': u'11.0.0.107+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:37.316906985Z', u'peer_address': u'11.0.0.106+179'}]})
+
 ```
 ```
 >>> r = influx_client.query('select * from "bgpTable"  order by desc limit 10 ', database='Group1_vmx101')
 >>> for item in r.raw['series'][0]['values']:
 ...     print item
 ...
-[u'2018-10-24T00:16:30.452977297Z', u'0', u'10.49.102.160', u'11.0.0.107+179', u'11.0.0.107+179', u'11', u'Established', u'Internal']
-[u'2018-10-24T00:16:30.452977297Z', u'0', u'10.49.102.160', u'11.0.0.102+179', u'11.0.0.102+179', u'11', u'Established', u'Internal']
-[u'2018-10-24T00:16:30.452977297Z', u'0', u'10.49.102.160', u'11.0.0.105+179', u'11.0.0.105+179', u'11', u'Established', u'Internal']
-[u'2018-10-24T00:16:30.452977297Z', u'0', u'10.49.102.160', u'11.0.0.106+179', u'11.0.0.106+179', u'11', u'Established', u'Internal']
-[u'2018-10-24T00:16:30.452977297Z', u'1', u'10.49.102.160', u'11.0.0.103+179', u'11.0.0.103+179', u'11', u'Established', u'Internal']
-[u'2018-10-24T00:16:30.452977297Z', u'1', u'10.49.102.160', u'11.0.0.104+52618', u'11.0.0.104+52618', u'11', u'Established', u'Internal']
-[u'2018-10-24T00:16:13.505404558Z', u'1', u'10.49.102.160', u'11.0.0.103+179', u'11.0.0.103+179', u'11', u'Established', u'Internal']
-[u'2018-10-24T00:16:13.505404558Z', u'1', u'10.49.102.160', u'11.0.0.104+52618', u'11.0.0.104+52618', u'11', u'Established', u'Internal']
-[u'2018-10-24T00:16:13.505404558Z', u'0', u'10.49.102.160', u'11.0.0.107+179', u'11.0.0.107+179', u'11', u'Established', u'Internal']
-[u'2018-10-24T00:16:13.505404558Z', u'0', u'10.49.102.160', u'11.0.0.106+179', u'11.0.0.106+179', u'11', u'Established', u'Internal']
+[u'2018-11-02T11:22:11.381683312Z', u'0', u'10.49.102.160', u'11.0.0.107+179', u'11.0.0.107+179', u'11', u'Established', u'Internal']
+[u'2018-11-02T11:22:11.381683312Z', u'0', u'10.49.102.160', u'11.0.0.102+179', u'11.0.0.102+179', u'11', u'Established', u'Internal']
+[u'2018-11-02T11:22:11.381683312Z', u'0', u'10.49.102.160', u'11.0.0.105+179', u'11.0.0.105+179', u'11', u'Established', u'Internal']
+[u'2018-11-02T11:22:11.381683312Z', u'0', u'10.49.102.160', u'11.0.0.106+179', u'11.0.0.106+179', u'11', u'Established', u'Internal']
+[u'2018-11-02T11:22:11.381683312Z', u'1', u'10.49.102.160', u'11.0.0.103+179', u'11.0.0.103+179', u'11', u'Established', u'Internal']
+[u'2018-11-02T11:22:11.381683312Z', u'1', u'10.49.102.160', u'11.0.0.104+52618', u'11.0.0.104+52618', u'11', u'Established', u'Internal']
+[u'2018-11-02T11:21:54.394606444Z', u'1', u'10.49.102.160', u'11.0.0.103+179', u'11.0.0.103+179', u'11', u'Established', u'Internal']
+[u'2018-11-02T11:21:54.394606444Z', u'1', u'10.49.102.160', u'11.0.0.104+52618', u'11.0.0.104+52618', u'11', u'Established', u'Internal']
+[u'2018-11-02T11:21:54.394606444Z', u'0', u'10.49.102.160', u'11.0.0.107+179', u'11.0.0.107+179', u'11', u'Established', u'Internal']
+[u'2018-11-02T11:21:54.394606444Z', u'0', u'10.49.102.160', u'11.0.0.106+179', u'11.0.0.106+179', u'11', u'Established', u'Internal']
 >>>
 ```
 ```
@@ -113,16 +139,16 @@ peer_type
 >>> for item in gp:
 ...     print item
 ...
-{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:17:53.443528869Z', u'peer_address': u'11.0.0.107+179'}
-{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.102+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:17:53.443528869Z', u'peer_address': u'11.0.0.102+179'}
-{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.105+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:17:53.443528869Z', u'peer_address': u'11.0.0.105+179'}
-{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:17:53.443528869Z', u'peer_address': u'11.0.0.106+179'}
-{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-10-24T00:17:53.443528869Z', u'peer_address': u'11.0.0.103+179'}
-{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+52618', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-10-24T00:17:53.443528869Z', u'peer_address': u'11.0.0.104+52618'}
-{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-10-24T00:17:36.483885287Z', u'peer_address': u'11.0.0.103+179'}
-{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+52618', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-10-24T00:17:36.483885287Z', u'peer_address': u'11.0.0.104+52618'}
-{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:17:36.483885287Z', u'peer_address': u'11.0.0.107+179'}
-{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-10-24T00:17:36.483885287Z', u'peer_address': u'11.0.0.106+179'}
+{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:23:34.356959942Z', u'peer_address': u'11.0.0.107+179'}
+{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.102+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:23:34.356959942Z', u'peer_address': u'11.0.0.102+179'}
+{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.105+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:23:34.356959942Z', u'peer_address': u'11.0.0.105+179'}
+{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:23:34.356959942Z', u'peer_address': u'11.0.0.106+179'}
+{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:23:34.356959942Z', u'peer_address': u'11.0.0.103+179'}
+{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+52618', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:23:34.356959942Z', u'peer_address': u'11.0.0.104+52618'}
+{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:23:17.392132081Z', u'peer_address': u'11.0.0.103+179'}
+{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+52618', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:23:17.392132081Z', u'peer_address': u'11.0.0.104+52618'}
+{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:23:17.392132081Z', u'peer_address': u'11.0.0.107+179'}
+{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:23:17.392132081Z', u'peer_address': u'11.0.0.106+179'}
 ```
 ```
 >>> gp=influx_client.query('select * from "bgpTable"  order by desc limit 10 ', database='Group1_vmx101').get_points()
