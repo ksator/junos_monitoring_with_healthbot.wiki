@@ -1,11 +1,13 @@
 
-This Ansible playbook generates healthbot configuration for new devices, load and commit this change. It then also collects the healthtbot running configuration for devices.  
+This Ansible playbook:
+- generates healthbot configuration for new devices 
+- load this configuration on healthbot
+- commit this changeset on healthbot
+- collects the healthtbot running configuration for devices.  
+
 So this is a very basic demo.    
 
 # Demo 
-
-### install healthbot  
-This is not covered 
 
 ### install ansible 
 This is not covered 
@@ -15,7 +17,7 @@ This is not covered
 git clone
 cd 
 ```
-### indicate healthbot ip address and credentials, and devices you want to add to healthbot
+### indicate healthbot ip address and credentials, and the devices you want to add to healthbot
 ```
 vi ansible_input.yml
 ```
