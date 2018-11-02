@@ -44,8 +44,8 @@ set iceberg device vmx104 authentication password username root
 set iceberg device vmx104 authentication password password Embe1mpls
 ```
 copy and paste these lines to add the rule ```check-bgp-state-using-snmp``` to the topic ```bgp```  
-the rule ```check-bgp-state-using-snmp``` uses SNMP to monitor bgp sessions state.  
-```bgpPeerRemoteAddr``` is used as an index/key in the healthbot database.  
+- the rule ```check-bgp-state-using-snmp``` uses SNMP to monitor bgp sessions state.  
+- ```bgpPeerRemoteAddr``` is used as index in the healthbot database.  
 ```
 set iceberg topic bgp rule check-bgp-state-using-snmp keys bgpPeerRemoteAddr
 set iceberg topic bgp rule check-bgp-state-using-snmp sensor bgpPeerTable snmp table 1.3.6.1.2.1.15.3
@@ -64,7 +64,7 @@ set iceberg topic bgp rule check-bgp-state-using-snmp trigger state term session
 set iceberg topic bgp rule check-bgp-state-using-snmp trigger state term session_is_not_established then status message "BGP neighbor $bgpPeerRemoteAddr is NOT in ESTABLISHED state"
 ```
 copy and paste these lines to add the playbook ```bgp-using-snmp```  
-the playbook ```bgp-using-snmp``` uses the rule ```check-bgp-state-using-snmp``` from the topic ```bgp```  
+- the playbook ```bgp-using-snmp``` uses the rule ```check-bgp-state-using-snmp``` from the topic ```bgp```  
 
 ```
 set iceberg playbook bgp-using-snmp rules bgp/check-bgp-state-using-snmp
@@ -72,8 +72,8 @@ set iceberg playbook bgp-using-snmp description "playbook to monitor bgp using s
 set iceberg playbook bgp-using-snmp synopsis "playbook to monitor bgp using snmp"
 ```
 copy and paste these lines to add the group ```Group2```  
-this will create the ```Group2``` with the devices ```vmx103``` and ```vmx103```    
-This will also instanciate the playbook ```bgp-using-snmp``` for this group.  
+- this will create the ```Group2``` with the devices ```vmx103``` and ```vmx103```    
+- This will also instanciate the playbook ```bgp-using-snmp``` for this group.  
 
 ```
 
