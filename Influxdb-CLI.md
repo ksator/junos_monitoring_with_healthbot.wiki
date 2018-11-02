@@ -87,14 +87,11 @@ Run this command to list measurements.
 name: measurements
 name
 ----
-Group1_vmx101.1.3.6.1.2.1.15.3
+bgp/check-bgp-state-using-netconf
+bgp/check-bgp-state-using-netconf/neighborship
 bgpTable
-jfit_sensor_health
-ksator.bgp/check-bgp-session-state-using-netconf
-ksator.bgp/check-bgp-session-state-using-netconf/neighborship
-ksator.bgp/check-bgp-session-state-using-snmp
-ksator.bgp/check-bgp-session-state-using-snmp/check-bgp-session-state
 >
+
 ```
 ```ksator.bgp``` is a topic.  
 ```check-bgp-session-state-using-netconf``` and ```check-bgp-session-state-using-snmp``` are rules.  
