@@ -55,14 +55,14 @@ run this command to start a python interactive session
 ```
 $ python
 ```
-connect to InfluxDB using Python.  
-  - ```10.49.102.129``` is the Healthbot IP address   
-  - ```8086``` is the InfluxDB port. 
+## connect to InfluxDB using Python.
+```10.49.102.129``` is the Healthbot IP address   
+```8086``` is the InfluxDB port. 
 ```
 >>> from influxdb import InfluxDBClient
 >>> influx_client = InfluxDBClient('10.49.102.129',8086)
 ```
-list the databases
+## list the databases
 ```
 >>> influx_client.query('show databases')
 ResultSet({'(u'databases', None)': [{u'name': u'_internal'}, {u'name': u'Group1_vmx101'}, {u'name': u'Group1_vmx102'}, {u'name': u'Group1_vmx103'}, {u'name': u'Group1_vmx104'}, {u'name': u'Group1_vmx105'}, {u'name': u'Group1_vmx106'}, {u'name': u'Group1_vmx107'}, {u'name': u'Group2_vmx103'}, {u'name': u'Group2_vmx104'}]})
@@ -86,7 +86,7 @@ There is one database per device group/device pair.
 >>>
 
 ```
-list measurements for a database
+## list measurements for a database
 ```
 >>> influx_client.query('show measurements', database='Group1_vmx101')
 ResultSet({'(u'measurements', None)': [{u'name': u'bgp/check-bgp-state-using-netconf'}, {u'name': u'bgp/check-bgp-state-using-netconf/neighborship'}, {u'name': u'bgpTable'}]})
@@ -97,7 +97,7 @@ ResultSet({'(u'measurements', None)': [{u'name': u'bgp/check-bgp-state-using-net
 ```neighborship``` is a trigger for the rule ```check-bgp-state-using-netconf```  
 ```bgpTable``` is a table (table and view ```bgp_sessions_state.yml```) used by iagent sensor in the rule ```check-bgp-state-using-netconf```   
 
-
+## query data from a particular measurement and database
 ```
 >>> influx_client.query('select * from "bgpTable"  order by desc limit 10 ', database='Group1_vmx101')
 ResultSet({'(u'bgpTable', None)': [{u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.107+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.102+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.102+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.105+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.105+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.106+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.103+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+52618', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:21:54.394606444Z', u'peer_address': u'11.0.0.104+52618'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.103+179', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:21:37.316906985Z', u'peer_address': u'11.0.0.103+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.104+52618', u'flap_count': u'1', u'peer_as': u'11', u'time': u'2018-11-02T11:21:37.316906985Z', u'peer_address': u'11.0.0.104+52618'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:37.316906985Z', u'peer_address': u'11.0.0.107+179'}, {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:21:37.316906985Z', u'peer_address': u'11.0.0.106+179'}]})
