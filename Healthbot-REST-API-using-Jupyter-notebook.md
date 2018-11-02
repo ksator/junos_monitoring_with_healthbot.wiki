@@ -19,6 +19,14 @@ jupyter-core                       4.4.0
 $ jupyter --version
 4.4.0
 ```
+
+### install the ```requests``` python library
+
+This repository has a notebook (```healthbot.ipynb```) that contains a basic healthbot REST API demo using live python code (using the python module ```requests```).   
+run this command on ubuntu to install the ```requests``` python library
+```
+pip install requests
+```
 ### How to start the notebook server 
 
 To start the notebook server from the command line, run this command 
