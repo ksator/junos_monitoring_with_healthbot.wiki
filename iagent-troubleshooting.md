@@ -136,125 +136,6 @@ Group1_vmx103__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx106__schedu
 Run this command to list the jobs currently scheduled 
 ```
 # salt '*' schedule.list
-Group1_vmx105:
-    schedule:
-      bgp_sessions_state.yml bgpTable:
-        args:
-        - bgpTable
-        - bgp_sessions_state.yml
-        - /jfit/salt/_tables
-        enabled: true
-        function: iagent.run
-        jid_include: true
-        maxrunning: 1
-        name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx105
-        returner: iagent_influxdb
-        seconds: 15
-        splay: 2
-      enabled: true
-Group1_vmx102:
-    schedule:
-      bgp_sessions_state.yml bgpTable:
-        args:
-        - bgpTable
-        - bgp_sessions_state.yml
-        - /jfit/salt/_tables
-        enabled: true
-        function: iagent.run
-        jid_include: true
-        maxrunning: 1
-        name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx102
-        returner: iagent_influxdb
-        seconds: 15
-        splay: 2
-      enabled: true
-Group1_vmx104:
-    schedule:
-      bgp_sessions_state.yml bgpTable:
-        args:
-        - bgpTable
-        - bgp_sessions_state.yml
-        - /jfit/salt/_tables
-        enabled: true
-        function: iagent.run
-        jid_include: true
-        maxrunning: 1
-        name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx104
-        returner: iagent_influxdb
-        seconds: 15
-        splay: 2
-      enabled: true
-Group1_vmx101:
-    schedule:
-      bgp_sessions_state.yml bgpTable:
-        args:
-        - bgpTable
-        - bgp_sessions_state.yml
-        - /jfit/salt/_tables
-        enabled: true
-        function: iagent.run
-        jid_include: true
-        maxrunning: 1
-        name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx101
-        returner: iagent_influxdb
-        seconds: 15
-        splay: 2
-      enabled: true
-Group1_vmx103:
-    schedule:
-      bgp_sessions_state.yml bgpTable:
-        args:
-        - bgpTable
-        - bgp_sessions_state.yml
-        - /jfit/salt/_tables
-        enabled: true
-        function: iagent.run
-        jid_include: true
-        maxrunning: 1
-        name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx103
-        returner: iagent_influxdb
-        seconds: 15
-        splay: 2
-      enabled: true
-Group1_vmx107:
-    schedule:
-      bgp_sessions_state.yml bgpTable:
-        args:
-        - bgpTable
-        - bgp_sessions_state.yml
-        - /jfit/salt/_tables
-        enabled: true
-        function: iagent.run
-        jid_include: true
-        maxrunning: 1
-        name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx107
-        returner: iagent_influxdb
-        seconds: 15
-        splay: 2
-      enabled: true
-Group1_vmx106:
-    schedule:
-      bgp_sessions_state.yml bgpTable:
-        args:
-        - bgpTable
-        - bgp_sessions_state.yml
-        - /jfit/salt/_tables
-        enabled: true
-        function: iagent.run
-        jid_include: true
-        maxrunning: 1
-        name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx106
-        returner: iagent_influxdb
-        seconds: 15
-        splay: 2
-      enabled: true
 Group1_vmx103:
     schedule:
       bgp_sessions_state.yml bgpTable:
@@ -374,8 +255,6 @@ Group1_vmx105:
         seconds: 15
         splay: 2
       enabled: true
-
-
 ```
 ## Salt keys
 Run this command to list the keys
