@@ -152,55 +152,60 @@ time                _instance-id                    _playbook-name    color host
 
 ```
 ```
-> select * from "Group1_vmx101.1.3.6.1.2.1.15.3" order by desc limit 10
-name: Group1_vmx101.1.3.6.1.2.1.15.3
+> use Group2_vmx103
+Using database Group2_vmx103
+```
+```
+> show measurements
+name: measurements
+name
+----
+Group2_vmx103.1.3.6.1.2.1.15.3
+bgp/check-bgp-state-using-snmp
+bgp/check-bgp-state-using-snmp/state
+>
+```
+```bgp``` is a healthbot topic.  
+```check-bgp-state-using-snmp``` is a healthbot rules.  
+```state``` is a trigger for the rule ```check-bgp-state-using-snmp```  
+```1.3.6.1.2.1.15.3``` is the OID used by the SNMP sensor in the rule ```check-bgp-state-using-snmp```  
+```
+> select * from "Group2_vmx103.1.3.6.1.2.1.15.3" order by desc limit 6
+name: Group2_vmx103.1.3.6.1.2.1.15.3
 time                agent_host    bgpPeerAdminStatus bgpPeerConnectRetryInterval bgpPeerFsmEstablishedTime bgpPeerFsmEstablishedTransitions bgpPeerHoldTime bgpPeerHoldTimeConfigured bgpPeerIdentifier bgpPeerInTotalMessages bgpPeerInUpdateElapsedTime bgpPeerInUpdates bgpPeerKeepAlive bgpPeerKeepAliveConfigured bgpPeerLastError bgpPeerLocalAddr bgpPeerLocalPort bgpPeerMinASOriginationInterval bgpPeerMinRouteAdvertisementInterval bgpPeerNegotiatedVersion bgpPeerOutTotalMessages bgpPeerOutUpdates bgpPeerRemoteAddr bgpPeerRemoteAs bgpPeerRemotePort bgpPeerState host         index
 ----                ----------    ------------------ --------------------------- ------------------------- -------------------------------- --------------- ------------------------- ----------------- ---------------------- -------------------------- ---------------- ---------------- -------------------------- ---------------- ---------------- ---------------- ------------------------------- ------------------------------------ ------------------------ ----------------------- ----------------- ----------------- --------------- ----------------- ------------ ----         -----
-1540303210000000000 10.49.102.160 2                  32                          707783                    1                                90              90                        11.0.0.105        25763                  707783                     4                30               30                                        11.0.0.101       54704            1                               1                                    4                        25808                   3                 11.0.0.105        11              179               6            a25ba7af8ed9 11.0.0.105
-1540303210000000000 10.49.102.160 2                  32                          437060                    1                                90              90                        11.0.0.102        15945                  437060                     9                30               30                                        11.0.0.101       51692            1                               1                                    4                        15935                   4                 11.0.0.102        11              179               6            a25ba7af8ed9 11.0.0.102
-1540303210000000000 10.49.102.160 2                  32                          707775                    1                                90              90                        11.0.0.107        25813                  707775                     4                30               30                                        11.0.0.101       62300            1                               1                                    4                        25807                   4                 11.0.0.107        11              179               6            a25ba7af8ed9 11.0.0.107
-1540303210000000000 10.49.102.160 2                  32                          595132                    2                                90              90                        11.0.0.103        21712                  595131                     9                30               30                                        11.0.0.101       56257            1                               1                                    4                        21702                   4                 11.0.0.103        11              179               6            a25ba7af8ed9 11.0.0.103
-1540303210000000000 10.49.102.160 2                  32                          707770                    1                                90              90                        11.0.0.106        25814                  707769                     6                30               30                                        11.0.0.101       59901            1                               1                                    4                        25806                   3                 11.0.0.106        11              179               6            a25ba7af8ed9 11.0.0.106
-1540303210000000000 10.49.102.160 2                  32                          707723                    1                                90              90                        11.0.0.104        25816                  707723                     10               30               30                                        11.0.0.101       64679            1                               1                                    4                        25804                   4                 11.0.0.104        11              179               6            a25ba7af8ed9 11.0.0.104
-1540303195000000000 10.49.102.160 2                  32                          707755                    1                                90              90                        11.0.0.106        25814                  707754                     6                30               30                                        11.0.0.101       59901            1                               1                                    4                        25806                   3                 11.0.0.106        11              179               6            a25ba7af8ed9 11.0.0.106
-1540303195000000000 10.49.102.160 2                  32                          707708                    1                                90              90                        11.0.0.104        25816                  707708                     10               30               30                                        11.0.0.101       64679            1                               1                                    4                        25804                   4                 11.0.0.104        11              179               6            a25ba7af8ed9 11.0.0.104
-1540303195000000000 10.49.102.160 2                  32                          707768                    1                                90              90                        11.0.0.105        25762                  707768                     4                30               30                                        11.0.0.101       54704            1                               1                                    4                        25807                   3                 11.0.0.105        11              179               6            a25ba7af8ed9 11.0.0.105
-1540303195000000000 10.49.102.160 2                  32                          437045                    1                                90              90                        11.0.0.102        15945                  437045                     9                30               30                                        11.0.0.101       51692            1                               1                                    4                        15935                   4                 11.0.0.102        11              179               6            a25ba7af8ed9 11.0.0.102
+1541155675000000000 10.49.102.151 2                  32                          1447578                   2                                90              90                        11.0.0.107        52788                  1447578                    4                30               30                                        11.0.0.103       179              1                               1                                    4                        52782                   3                 11.0.0.107        11              55136             6            26860d972993 11.0.0.107
+1541155675000000000 10.49.102.151 2                  32                          1447596                   2                                90              90                        11.0.0.101        52796                  1447596                    8                30               30                                        11.0.0.103       179              1                               1                                    4                        52792                   5                 11.0.0.101        11              56257             6            26860d972993 11.0.0.101
+1541155675000000000 10.49.102.151 2                  32                          1447596                   2                                90              90                        11.0.0.105        52690                  1447596                    4                30               30                                        11.0.0.103       179              1                               1                                    4                        52790                   4                 11.0.0.105        11              54421             6            26860d972993 11.0.0.105
+1541155675000000000 10.49.102.151 2                  32                          1447588                   2                                90              90                        11.0.0.106        52789                  1447587                    6                30               30                                        11.0.0.103       65401            1                               1                                    4                        52782                   4                 11.0.0.106        11              179               6            26860d972993 11.0.0.106
+1541155675000000000 10.49.102.151 2                  32                          1447596                   2                                90              90                        11.0.0.102        52796                  1447596                    9                30               30                                        11.0.0.103       179              1                               1                                    4                        52792                   5                 11.0.0.102        11              61076             6            26860d972993 11.0.0.102
+1541155675000000000 10.49.102.151 2                  32                          850568                    3                                90              90                        11.0.0.104        31024                  850568                     10               30               30                                        11.0.0.103       179              1                               1                                    4                        31012                   5                 11.0.0.104        11              63029             6            26860d972993 11.0.0.104
 >
 
 ```
 ```
-> select * from "ksator.bgp/check-bgp-session-state-using-snmp" order by desc limit 10
-name: ksator.bgp/check-bgp-session-state-using-snmp
-time                _instance-id _playbook-name          agent_host    bgpPeerRemoteAddr bgpPeerState host         index
-----                ------------ --------------          ----------    ----------------- ------------ ----         -----
-1540303210000000000 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.107        6            a25ba7af8ed9 11.0.0.107
-1540303210000000000 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.102        6            a25ba7af8ed9 11.0.0.102
-1540303210000000000 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.105        6            a25ba7af8ed9 11.0.0.105
-1540303210000000000 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.106        6            a25ba7af8ed9 11.0.0.106
-1540303210000000000 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.103        6            a25ba7af8ed9 11.0.0.103
-1540303210000000000 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.104        6            a25ba7af8ed9 11.0.0.104
-1540303195000000000 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.103        6            a25ba7af8ed9 11.0.0.103
-1540303195000000000 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.104        6            a25ba7af8ed9 11.0.0.104
-1540303195000000000 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.107        6            a25ba7af8ed9 11.0.0.107
-1540303195000000000 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.106        6            a25ba7af8ed9 11.0.0.106
+> select * from "bgp/check-bgp-state-using-snmp" order by desc limit 6
+name: bgp/check-bgp-state-using-snmp
+time                _instance-id                 _playbook-name agent_host    bgpPeerRemoteAddr bgpPeerState host         index
+----                ------------                 -------------- ----------    ----------------- ------------ ----         -----
+1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.107        6            26860d972993 11.0.0.107
+1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.101        6            26860d972993 11.0.0.101
+1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.105        6            26860d972993 11.0.0.105
+1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.106        6            26860d972993 11.0.0.106
+1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.102        6            26860d972993 11.0.0.102
+1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.104        6            26860d972993 11.0.0.104
 >
 ```
 ```
-> select * from "ksator.bgp/check-bgp-session-state-using-snmp/check-bgp-session-state" order by desc limit 10
-name: ksator.bgp/check-bgp-session-state-using-snmp/check-bgp-session-state
-time                _instance-id _playbook-name          agent_host    bgpPeerRemoteAddr bgpPeerState color host         index      is-established_when1 message                                                  used_fields
-----                ------------ --------------          ----------    ----------------- ------------ ----- ----         -----      -------------------- -------                                                  -----------
-1540303206708067191 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.102        6            green a25ba7af8ed9 11.0.0.102 True                 "BGP neighbor $bgpPeerLocalAddr is in ESTABLISHED state" bgpPeerLocalAddr, bgpPeerState
-1540303206707464374 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.103        6            green a25ba7af8ed9 11.0.0.103 True                 "BGP neighbor $bgpPeerLocalAddr is in ESTABLISHED state" bgpPeerLocalAddr, bgpPeerState
-1540303206704346670 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.104        6            green a25ba7af8ed9 11.0.0.104 True                 "BGP neighbor $bgpPeerLocalAddr is in ESTABLISHED state" bgpPeerLocalAddr, bgpPeerState
-1540303206701065987 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.105        6            green a25ba7af8ed9 11.0.0.105 True                 "BGP neighbor $bgpPeerLocalAddr is in ESTABLISHED state" bgpPeerLocalAddr, bgpPeerState
-1540303206699106370 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.106        6            green a25ba7af8ed9 11.0.0.106 True                 "BGP neighbor $bgpPeerLocalAddr is in ESTABLISHED state" bgpPeerLocalAddr, bgpPeerState
-1540303206697421989 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.107        6            green a25ba7af8ed9 11.0.0.107 True                 "BGP neighbor $bgpPeerLocalAddr is in ESTABLISHED state" bgpPeerLocalAddr, bgpPeerState
-1540303176701087217 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.102        6            green a25ba7af8ed9 11.0.0.102 True                 "BGP neighbor $bgpPeerLocalAddr is in ESTABLISHED state" bgpPeerLocalAddr, bgpPeerState
-1540303176699174496 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.103        6            green a25ba7af8ed9 11.0.0.103 True                 "BGP neighbor $bgpPeerLocalAddr is in ESTABLISHED state" bgpPeerLocalAddr, bgpPeerState
-1540303176698189039 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.104        6            green a25ba7af8ed9 11.0.0.104 True                 "BGP neighbor $bgpPeerLocalAddr is in ESTABLISHED state" bgpPeerLocalAddr, bgpPeerState
-1540303176696582831 ["test1"]    playbook_bgp_using_snmp 10.49.102.160 11.0.0.105        6            green a25ba7af8ed9 11.0.0.105 True                 "BGP neighbor $bgpPeerLocalAddr is in ESTABLISHED state" bgpPeerLocalAddr, bgpPeerState
+> select * from "bgp/check-bgp-state-using-snmp/state" order by desc limit 6
+name: bgp/check-bgp-state-using-snmp/state
+time                _instance-id                 _playbook-name agent_host    bgpPeerRemoteAddr bgpPeerState color host         index      message                                         session_is_established_when1 used_fields
+----                ------------                 -------------- ----------    ----------------- ------------ ----- ----         -----      -------                                         ---------------------------- -----------
+1541155872272673366 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.101        6            green 26860d972993 11.0.0.101 BGP neighbor 11.0.0.101 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
+1541155872272150999 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.102        6            green 26860d972993 11.0.0.102 BGP neighbor 11.0.0.102 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
+1541155872271501992 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.104        6            green 26860d972993 11.0.0.104 BGP neighbor 11.0.0.104 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
+1541155872268607571 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.105        6            green 26860d972993 11.0.0.105 BGP neighbor 11.0.0.105 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
+1541155872268144266 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.106        6            green 26860d972993 11.0.0.106 BGP neighbor 11.0.0.106 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
+1541155872265986602 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.107        6            green 26860d972993 11.0.0.107 BGP neighbor 11.0.0.107 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
 >
-
 ```
