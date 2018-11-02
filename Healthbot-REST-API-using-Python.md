@@ -45,11 +45,13 @@ python ./audit_healthbot.py
 Run this command to delete the healthtbot configuration described in the file ```python_input.yml```  
 This will add an **end to end** configuration:  
    - device-groups (including playbook instances)
-   - notifications
-   - devices
    - playbooks 
    - topics and rules 
    - tables and views
+   - notifications
+   - devices
+
+
 
 
 This will also remove the tables and views listed in the file ```python_input.yml```
