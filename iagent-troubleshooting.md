@@ -22,21 +22,23 @@ python ./configure_healthbot.py
   - The playbook ```bgp-using-netconf``` uses the rule ```check-bgp-state-using-netconf```
   - The device group ```Group1``` is configured with devices ```vmx101``` to ```vmx107``` and with an instance of the playbook ```bgp-using-netconf```
 
-# Start a shell session in an iagent container
+# iagent troubleshooting
 
-## ssh to healthbot
+## Start a shell session in an iagent container
+
+ssh to healthbot
 ```
 $ ssh root@10.49.102.129
 ```
-## Run this command to list iagent containers
+Run this command to list iagent containers
 ```
 # docker ps | grep iagent
 ```
-## Start a shell session in an iagent container
+Start a shell session in an iagent container
 ```
 # docker exec -it <container-id> bash
 ```
-# Tables and Views (PyEZ)
+## Tables and Views (PyEZ)
 ```
 # ls jfit/salt/_tables/
 bgp_sessions_state.yml
@@ -60,9 +62,9 @@ bgpView:
 
 ```
 
-# SaltStack
+## SaltStack
 
-## SaltStack pillars (variables)
+### SaltStack pillars (variables)
 ```
 # more /srv/pillar/top.sls 
 base:
@@ -104,7 +106,7 @@ proxy:
    timeout: 300
 
 ```
-## SaltStack states 
+### SaltStack states 
 ```
 # more jfit/salt/top.sls
 base:
@@ -148,7 +150,7 @@ Group1_vmx102__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx105__schedu
 Group1_vmx103__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx106__scheduler__bgp_sessions_state_bgpTable.sls  
       
 ```
-## jobs currently scheduled 
+### jobs currently scheduled 
 Run this command to list the jobs currently scheduled 
 ```
 # salt '*' schedule.list
@@ -272,7 +274,7 @@ Group1_vmx105:
         splay: 2
       enabled: true
 ```
-## Salt keys
+### Salt keys
 Run this command to list the keys
 ```
 # salt-key -L
@@ -289,7 +291,7 @@ Unaccepted Keys:
 Rejected Keys:
 
 ```
-## Salt-proxy processes
+### Salt-proxy processes
 Run this command to see the Salt-proxy processes
 ```
 # ps -ef | grep salt-proxy
@@ -302,7 +304,7 @@ root       167     1  0 11:03 ?        00:00:57 /usr/bin/python /usr/local/bin/s
 root       209     1  0 11:03 ?        00:00:55 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx107 -d
 
 ```
-## master <-> proxies communication 
+### master <-> proxies communication 
 Run this command to make sure the proxies are up and responding to the master. This is not an ICMP ping.
 ```
 # salt '*' test.ping
@@ -322,7 +324,7 @@ Group1_vmx101:
     True
 
 ```
-## proxies <-> junos communication
+### proxies <-> junos communication
 Run this command to make sure the proxies can communicate with Junos devices
 ```
 # salt '*' junos.cli "show chassis hardware"
@@ -468,7 +470,7 @@ Group1_vmx101:
         True
 
 ```
-## ZMQ messages
+### ZMQ messages
 
 Salt provides a runner that displays events in real-time as they are received on the Salt master/sent from the master  
 Run this command to watch the events bus.  
