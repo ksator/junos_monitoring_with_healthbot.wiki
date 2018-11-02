@@ -26,7 +26,7 @@ python ./configure_healthbot.py
 
 ## ssh to healthbot
 ```
-$ ssh root@10.49.126.46
+$ ssh root@10.49.102.129
 ```
 ## Run this command to list iagent containers
 ```
