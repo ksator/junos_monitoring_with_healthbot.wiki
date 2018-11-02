@@ -91,7 +91,7 @@ bgpTable
 
 ```
 ```bgp``` is a healthbot topic.  
-```check-bgp-state-using-netconf``` is a healthbot rules.  
+```check-bgp-state-using-netconf``` is a healthbot rule.  
 ```neighborship``` is a trigger for the rule ```check-bgp-state-using-netconf```  
 ```bgpTable``` is a table (table and view ```bgp_sessions_state.yml```) used by iagent sensor in the rule ```check-bgp-state-using-netconf```   
 
@@ -166,7 +166,7 @@ bgp/check-bgp-state-using-snmp/state
 >
 ```
 ```bgp``` is a healthbot topic.  
-```check-bgp-state-using-snmp``` is a healthbot rules.  
+```check-bgp-state-using-snmp``` is a healthbot rule.  
 ```state``` is a trigger for the rule ```check-bgp-state-using-snmp```  
 ```1.3.6.1.2.1.15.3``` is the OID used by the SNMP sensor in the rule ```check-bgp-state-using-snmp```  
 ```
