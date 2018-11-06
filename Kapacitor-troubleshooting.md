@@ -1,0 +1,82 @@
+Healthbot uses Kapacitor containers
+
+Run this command to list Kapacitor containers
+```
+# docker ps | grep kapacitor
+```
+# fetch Kapacitor logs
+
+ssh to healthbot
+```
+$ ssh root@10.49.102.129
+```
+Run this command to list Kapacitor containers
+```
+# docker ps | grep kapacitor
+```
+Run this command to fetch the logs of a container
+```
+docker logs <container_id>
+```
+Example with container_id abe0146baa95 
+```
+docker logs abe0146baa95
+```
+
+# Start a shell session in a Kapacitor container
+
+ssh to healthbot
+```
+ssh root@10.49.102.129
+```
+Run this command to list Kapacitor containers
+```
+docker ps | grep kapacitor
+```
+Start a shell session in an Kapacitor container
+```
+docker exec -it <container-id> bash
+```
+Example with container_id abe0146baa95 
+```
+docker exec -it abe0146baa95 bash
+```
+
+# display Kapacitor configuration
+
+Start a shell session in a Kapacitor container  
+
+use the ```config``` command of the Kapacitor daemon to display the Kapacitor configuration
+```
+kapacitord config
+```
+or run this command to display the Kapacitor configuration
+```
+more /etc/jfit/Kapacitor.conf
+```
+
+# Kapacitor tasks
+
+Start a shell session in a Kapacitor container  
+
+run this command to list Kapacitor tasks
+```
+kapacitor list tasks
+```
+run this command to list the ```tick``` files
+```
+ls /etc/jfit/load_dir/tasks/*.tick
+```
+# Healthbot functions
+
+kapacitor runs Healthbot functions  
+Start a shell session in a Kapacitor container  
+Run this command to list Healthbot functions
+```
+ls /etc/jfit/udfs/
+```
+
+
+
+
+
