@@ -4,6 +4,7 @@ Run this command to list Kapacitor containers
 ```
 # docker ps | grep kapacitor
 ```
+
 # fetch Kapacitor logs
 
 ssh to healthbot
@@ -41,6 +42,14 @@ Example with container_id abe0146baa95
 ```
 docker exec -it abe0146baa95 bash
 ```
+# Healthbot functions
+
+Healthbot functions are executed on kapacitor containers.  
+Start a shell session in a Kapacitor container  
+Run this command to list Healthbot functions
+```
+ls /etc/jfit/udfs/
+```
 
 # display Kapacitor configuration
 
@@ -66,14 +75,6 @@ kapacitor list tasks
 run this command to list the ```tick``` files
 ```
 ls /etc/jfit/load_dir/tasks/*.tick
-```
-# Healthbot functions
-
-kapacitor runs Healthbot functions  
-Start a shell session in a Kapacitor container  
-Run this command to list Healthbot functions
-```
-ls /etc/jfit/udfs/
 ```
 
 
