@@ -1,11 +1,13 @@
+# rules, playbooks, functions, tables and views examples
+
 [This directory](tables_and_views) has tables and views examples  
 [This directory](rules) has healthbot rules examples  
 [This directory](playbooks) has healthbot playbooks examples  
 [This directory](functions) has healthbot functions examples  
 
-You can load rules and playbooks using Healthbot GUI, CLI, API. 
+# How to load these files 
 
-# How to load these files using Heathbot API and Python
+## How to load these files using Heathbot API and Python
 
 requirements
 ```
@@ -21,9 +23,9 @@ python add_files_to_healthbot.py
 ```
 
 
-# How to load these files using Heathbot API and CURL
+## How to load these files using Heathbot API and CURL
 
-## tables and views management
+### tables and views management
 
 Add a table to Heathbot
 ```
@@ -39,7 +41,7 @@ curl -X DELETE "https://10.49.102.129:8080/api/v1/files/helper-files/ospf.yml" -
 
 ```
 
-## functions management 
+### functions management 
 
 Add a function to Heathboth
 
@@ -74,7 +76,7 @@ Get a topic from the running configuration
 curl -X GET "https://10.49.102.129:8080/api/v1/topic/bgp/" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 ```
 
-## playbooks management
+### playbooks management
 
 Add a playbook to healthbot candidate configuration
 ```
@@ -109,7 +111,9 @@ commit the candidate configuration
 curl -X POST "https://10.49.102.129:8080/api/v1/configuration" -u "admin:Embe1mpls" --insecure
 ```
 
-# How to load these rules and playbooks using Healthbot CLI
+## How to load these rules and playbooks using Healthbot CLI
+
+You can load rules and playbooks using Healthbot GUI, CLI, API. 
 
 ssh to healthbot and start a shell session in the MGD container
 ```
