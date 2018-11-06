@@ -44,9 +44,9 @@ docker exec -it abe0146baa95 bash
 ```
 # Healthbot functions
 
-Healthbot functions are executed on kapacitor containers.  
+Healthbot UDF (User-Defined-Functions) are executed on kapacitor containers.  
 Start a shell session in a Kapacitor container  
-Run this command to list Healthbot functions
+Run this command to list Healthbot User-Defined-Functions
 ```
 ls /etc/jfit/udfs/
 ```
