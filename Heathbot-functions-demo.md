@@ -1,4 +1,8 @@
-You can use Heathbot to collect data from the network, store the data, and process data.  
+You can use Heathbot to: 
+- collect data from the network
+- store the data collected
+- process the data collected  
+  
 
 The ```then``` clause in Healtboth ```rules``` is used to set actions to be taken.  
 These actions can be: 
