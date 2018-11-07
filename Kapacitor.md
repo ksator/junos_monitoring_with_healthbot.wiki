@@ -54,6 +54,8 @@ ls /etc/jfit/udfs/
 
 # display Kapacitor configuration
 
+The Kapacitor configuration file uses a TOML format (Tom's Obvious, Minimal Language)  
+
 Start a shell session in a Kapacitor container  
 
 use the ```config``` command of the Kapacitor daemon to display the Kapacitor configuration
@@ -62,7 +64,7 @@ kapacitord config
 ```
 or run this command to display the Kapacitor configuration
 ```
-more /etc/jfit/Kapacitor.conf
+more /etc/jfit/kapacitor.conf
 ```
 
 # Kapacitor tasks
