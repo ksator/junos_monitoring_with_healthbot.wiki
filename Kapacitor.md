@@ -73,7 +73,9 @@ run this command to list Kapacitor tasks
 ```
 kapacitor list tasks
 ```
-run this command to list the ```tick``` files
+Kapacitor uses TICKscript to define tasks.  
+TICKscript is used in ```.tick``` files.    
+run this command to list the ```.tick``` files
 ```
 ls /etc/jfit/load_dir/tasks/*.tick
 ```
