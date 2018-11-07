@@ -3,7 +3,6 @@ You can use Heathbot to:
 - store the data collected
 - process the data collected  
   
-
 The ```then``` clause in Healtboth ```rules``` is used to set actions to be taken.  
 These actions can be: 
 - pre-defined-actions (ex: text message to show, color to show, ...) 
@@ -14,7 +13,7 @@ UDA invoke functions. These functions are implemented in Python
 [This directory](functions) has python functions.    
 These python functions can be triggered by Healthbot rules.  
 
-# Demo 
+# Event driven automation demo 
 
 Here's an end-to-end example 
 
@@ -27,4 +26,12 @@ The python code invoked:
 - uses pyez to connect to the "faulty" device and to enable the disabled interface, i.e configuring the "faulty" device with ```delete interfaces {{ interface }} disable```
 
 [This healtboth playbook]() uses this healthbot rule.  
+
+So you need to: 
+- load [this python code]() to healthbot
+- load [this healthbot rule]() to healthbot
+- load [this healthbot playbook]() to healthbot
+- configure healthbot with devices and a devices group
+ - make sure your devices support openconfig 
+- instantiate this playbook for a device group 
 
