@@ -33,6 +33,6 @@ So you need to:
 - load [this healthbot rule]() to healthbot
 - load [this healthbot playbook]() to healthbot
 - configure healthbot with devices and a devices group
- - make sure your devices support openconfig 
+  - make sure your devices support openconfig 
 - instantiate this playbook for a device group 
 
