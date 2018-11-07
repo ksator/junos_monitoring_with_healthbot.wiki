@@ -8,7 +8,8 @@ These actions can be:
 - pre-defined-actions (ex: text message to show, color to show, ...) 
 - User-Defined-Actions (UDA).  
 
-UDA invoke functions. These functions are implemented in Python
+UDA invoke functions. These functions are implemented in Python.  
+So you create your own python code, and healthbot will execute it automatically based on the data collected and the rules you defined. 
 
 [This directory](functions) has python functions.    
 These python functions can be triggered by Healthbot rules.  
