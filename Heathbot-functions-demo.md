@@ -1,7 +1,9 @@
 You can use Heathbot to collect data from the network, store the data, and process data.  
 
 The ```then``` clause in Healtboth ```rules``` is used to set actions to be taken.  
-Actions can be pre-defined-actions (ex: text message to show, color to show, ...) or User-Defined-Actions (UDA).  
+These actions can be: 
+- pre-defined-actions (ex: text message to show, color to show, ...) 
+- User-Defined-Actions (UDA).  
 
 UDA invoke functions. These functions are implemented in Python
 
