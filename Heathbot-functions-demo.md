@@ -14,6 +14,14 @@ UDA invoke functions. These functions are implemented in Python
 [This directory](functions) has python functions.    
 These python functions can be triggered by Healthbot rules.  
 
+# Demo 
 Here's an end-to-end example 
+
+[This healthbot rule]() uses openconfig telemetry to monitor interfaces state (admin state, op state, ...) of Junos devices.  
+If an interface is DOWN/DOWN, this rule triggers a User-Defined-Actions.  
+This UDA invokes this [python code]().  
+This python code: 
+- makes REST calls to healthbot to get the ip address and credentials of the "faulty" device   
+- uses pyez to connect to the "faulty" device and to configure it with ```delete interfaces {{ interface }} disable``` (in order to enable the disabled interface)  
 
 
