@@ -1,11 +1,14 @@
-# rules, playbooks, functions, tables and views examples
+# files examples
 
-[This directory](tables_and_views) has tables and views examples  
-[This directory](rules) has healthbot rules examples  
-[This directory](playbooks) has healthbot playbooks examples  
-[This directory](functions) has healthbot functions examples  
+This section has rules, playbooks, functions, tables and views examples:
+- [This directory](tables_and_views) has tables and views examples  
+- [This directory](rules) has healthbot rules examples  
+- [This directory](playbooks) has healthbot playbooks examples  
+- [This directory](functions) has healthbot functions examples  
 
 # How to load these files 
+
+This section shows how to load these files using healthbot API and CLI
 
 ## How to load these files using Heathbot API and Python
 
@@ -21,7 +24,6 @@ Run this command to load these tables and views, functions, rules and playbooks 
 ```
 python add_files_to_healthbot.py
 ```
-
 
 ## How to load these files using Heathbot API and CURL
 
@@ -75,7 +77,6 @@ Get a topic from the running configuration
 ```
 curl -X GET "https://10.49.102.129:8080/api/v1/topic/bgp/" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "admin:Embe1mpls" --insecure
 ```
-
 ### playbooks management
 
 Add a playbook to healthbot candidate configuration
