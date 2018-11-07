@@ -114,7 +114,7 @@ curl -X POST "https://10.49.102.129:8080/api/v1/configuration" -u "admin:Embe1mp
 
 ## How to load these rules and playbooks using Healthbot CLI
 
-You can load rules and playbooks using Healthbot GUI, CLI, API. 
+You can also load rules and playbooks using Healthbot CLI 
 
 ssh to healthbot and start a shell session in the MGD container
 ```
