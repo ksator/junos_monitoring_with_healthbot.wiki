@@ -1,6 +1,7 @@
-Healthbot uses Kapacitor containers
+Kapacitor is a data processing engine  
 
-Run this command to list Kapacitor containers
+Healthbot uses Kapacitor containers  
+Run this command on healthbot to list Kapacitor containers
 ```
 # docker ps | grep kapacitor
 ```
