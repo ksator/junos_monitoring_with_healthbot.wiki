@@ -22,9 +22,9 @@ Here's an end-to-end example
 If an interface is DOWN/DOWN, this rule triggers a User-Defined-Actions.  
 This UDA invokes this [python code]().  
 
-The python code: 
+The python code invoked: 
 - makes REST calls to healthbot to get the ip address and credentials of the "faulty" device   
 - uses pyez to connect to the "faulty" device and to enable the disabled interface (i.e configuring the "faulty" device with ```delete interfaces {{ interface }} disable```)
 
-[This healtboth playbook]() use this healthbot rule:  
+[This healtboth playbook]() use this healthbot rule.  
 
