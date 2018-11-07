@@ -24,7 +24,7 @@ This UDA invokes this [python code]().
 
 The python code invoked: 
 - makes REST calls to healthbot to get the ip address and credentials of the "faulty" device   
-- uses pyez to connect to the "faulty" device and to enable the disabled interface (i.e configuring the "faulty" device with ```delete interfaces {{ interface }} disable```)
+- uses pyez to connect to the "faulty" device and to enable the disabled interface, i.e configuring the "faulty" device with ```delete interfaces {{ interface }} disable```
 
 [This healtboth playbook]() use this healthbot rule.  
 
