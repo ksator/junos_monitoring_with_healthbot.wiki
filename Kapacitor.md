@@ -1,6 +1,6 @@
-Kapacitor is a data processing engine  
+Kapacitor is a data processing engine.  
 
-Healthbot uses Kapacitor containers  
+Healthbot uses Kapacitor containers.  
 Run this command on healthbot to list Kapacitor containers
 ```
 # docker ps | grep kapacitor
@@ -43,16 +43,6 @@ Example with container_id abe0146baa95
 ```
 docker exec -it abe0146baa95 bash
 ```
-# Healthbot functions
-
-Healthbot UDF (User-Defined-Functions) are executed on kapacitor containers.  
-
-Start a shell session in a Kapacitor container  
-Run this command to list Healthbot User-Defined-Functions
-```
-ls /etc/jfit/udfs/
-```
-
 # display Kapacitor configuration
 
 The Kapacitor configuration file uses a TOML format (Tom's Obvious, Minimal Language)  
@@ -83,6 +73,15 @@ run this command to list the ```.tick``` files
 ls /etc/jfit/load_dir/tasks/*.tick
 ```
 
+# Healthbot functions
+
+Healthbot UDF (User-Defined-Functions) are executed on kapacitor containers.  
+
+Start a shell session in a Kapacitor container  
+Run this command to list Healthbot User-Defined-Functions
+```
+ls /etc/jfit/udfs/
+```
 
 
 
