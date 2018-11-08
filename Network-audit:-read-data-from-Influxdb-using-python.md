@@ -150,6 +150,7 @@ peer_type
 {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.107+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:23:17.392132081Z', u'peer_address': u'11.0.0.107+179'}
 {u'peer_type': u'Internal', u'hostname': u'10.49.102.160', u'peer_state': u'Established', u'peer-address': u'11.0.0.106+179', u'flap_count': u'0', u'peer_as': u'11', u'time': u'2018-11-02T11:23:17.392132081Z', u'peer_address': u'11.0.0.106+179'}
 ```
+Print the ```peer-state``` 
 ```
 >>> gp=influx_client.query('select * from "bgpTable"  order by desc limit 10 ', database='Group1_vmx101').get_points()
 >>> for item in gp:
