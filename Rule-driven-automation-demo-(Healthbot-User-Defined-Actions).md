@@ -36,3 +36,14 @@ So you need to:
   - make sure your devices support openconfig 
 - instantiate this playbook for a device group 
 
+The script ```rule_based_automation.py``` executes the above tasks.  
+Update this script with your healthbot and devices ip address and credentials  
+```
+vi rule_based_automation.py
+```
+Run this command to execute this script
+```
+python ./rule_based_automation.py
+```
+Healthbot is collecting interfaces state using openconfig telemetry.  
+If you disable an interface on a device (```set interfaces {{ interface }} disable```), healthbot will re-enable it. 
