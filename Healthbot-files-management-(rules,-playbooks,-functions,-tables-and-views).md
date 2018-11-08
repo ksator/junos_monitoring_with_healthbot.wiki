@@ -1,6 +1,9 @@
+You will find here healthbot files (rules, playbooks, functions, tables and views).    
+You will see here how to load these files to healthbot.  
+
 # files examples
 
-This section has healthbot rules, playbooks, functions, tables and views examples:
+This section has examples of healthbot rules, playbooks, functions, tables and views:
 - [This directory](tables_and_views) has tables and views examples  
 - [This directory](rules) has healthbot rules examples  
 - [This directory](playbooks) has healthbot playbooks examples  
