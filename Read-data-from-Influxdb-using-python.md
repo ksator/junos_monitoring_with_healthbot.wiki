@@ -1,6 +1,7 @@
 InfluxDB is an open source time series database written in GO.  
 Healthbot uses InfluxDB (docker container).    
 The data collected by Healthbot from network devices is stored in InfluxDB.  
+So, to audit your network, you can query InfluxDB.  
 
 In the below demo, we will use Python to interact with InfluxDB.  
 
@@ -28,7 +29,7 @@ python ./configure_healthbot.py
   - The device group ```Group1``` is configured with 
     - devices ```vmx101``` to ```vmx107``` 
     - an instance of the playbook ```bgp-using-netconf```
-  - The device group ```Group3``` is configured with 
+  - The device group ```Group2``` is configured with 
     - devices ```vmx103``` and ```vmx104``` 
     - an instance of the playbook ```bgp-using-snmp```
 
