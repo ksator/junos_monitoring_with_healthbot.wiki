@@ -14,7 +14,7 @@ So you create your own python code, and healthbot will execute it automatically 
 [This directory](functions) has python functions.    
 These python functions can be triggered by Healthbot rules.  
 
-# Event driven automation demo 
+# Rule driven automation demo 
 
 Here's an end-to-end example 
 
