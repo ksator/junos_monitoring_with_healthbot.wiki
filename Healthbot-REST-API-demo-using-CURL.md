@@ -107,6 +107,7 @@ $ curl -X GET "https://10.49.126.46:8080/api/v1/devices/" -H  "accept: applicati
 ```
 ## Tables and views - Add a table to healthbot
 
+
 clone this repository
 ```
 git clone
@@ -120,6 +121,10 @@ curl -X POST "https://10.49.126.46:8080/api/v1/files/helper-files/bgp.yml" -H  "
 get a table from healthbot
 ```
 curl -X GET "https://10.49.126.46:8080/api/v1/files/helper-files/bgp.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "Embe1mpls:Embe1mpls" --insecure
+```
+Get the list of tables from healthbot
+```
+curl -X GET "https://10.49.126.46:8080/api/v1/files/helper-files/" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u "Embe1mpls:Embe1mpls" --insecure
 ```
 
 ## Remove a device from healthbot
