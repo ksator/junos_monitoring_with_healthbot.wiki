@@ -30,7 +30,7 @@ The python code invoked:
 
 [This healtboth playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/enforce-int-state.playbook) uses the above healthbot rule.  
 
-So you need to: 
+So, to run this demo, you need to: 
 - load this python [code](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/functions/enable_a_disabled_interface.py) to healthbot
 - load this healthbot [rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/enforce-interfaces-state.rule) to healthbot
 - load this healthbot [playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/enforce-int-state.playbook) to healthbot
