@@ -28,7 +28,7 @@ The python code invoked:
 - makes REST calls to healthbot to get the ip address and credentials of the "faulty" device   
 - uses pyez to connect to the "faulty" device and to enable the disabled interface, i.e configuring the "faulty" device with ```delete interfaces {{ interface }} disable```
 
-[This healtboth playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/enforce-int-state.playbook) uses this healthbot rule.  
+[This healtboth playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/enforce-int-state.playbook) uses the above healthbot rule.  
 
 So you need to: 
 - load this python [code](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/functions/enable_a_disabled_interface.py) to healthbot
