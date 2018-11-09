@@ -8,11 +8,11 @@ Iagent is scheduled by SaltStack.
 # Configure healthbot with a rule that uses an iagent sensor
 
 Example:  
-- edit the file python_input.yml to indicate healtbot ip address and credentials
+- edit the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml) to indicate healtbot ip address and credentials
 ```
 vi  python_input.yml
 ```
-- Run this command to configure healthbot with the details described in the file python_input.yml
+- Run this command to configure healthbot with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)
 ```
 python ./configure_healthbot.py
 ```
