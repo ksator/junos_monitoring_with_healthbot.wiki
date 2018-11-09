@@ -12,8 +12,6 @@ $ curl --help
 
 Here's a basic Healthbot REST API demo using CURL. 
 
-Healthbot IP is ```10.49.126.46```, Healthbot credentials are ```Embe1mpls```/```Embe1mpls```
-
 ## Add a device to healthbot
 
 get the list of devices from the running configuration 
