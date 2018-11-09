@@ -48,4 +48,4 @@ Run this command to execute this script
 python ./rule_driven_automation.py
 ```
 Healthbot is collecting interfaces state using openconfig telemetry.  
-If you disable an interface on a device (```set interfaces {{ interface }} disable```), healthbot will re-enable it (```delete interfaces {{ interface }} disable```). 
+If you disable an interface on a device (```set interfaces {{ interface }} disable```), healthbot will automatically re-enable it (```delete interfaces {{ interface }} disable```). 
