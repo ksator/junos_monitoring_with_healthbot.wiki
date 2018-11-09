@@ -45,8 +45,6 @@ You should see the notebook notebook.ipynb open in your default browser.
 
 ### Start the notebook server with the notepbook ```healthbot.ipynb```
 ```
-$ git clone 
-$ cd
 $ ls | grep healthbot.ipynb
 $ jupyter notebook healthbot.ipynb
 ```
