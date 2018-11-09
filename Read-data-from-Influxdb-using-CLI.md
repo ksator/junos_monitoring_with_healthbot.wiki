@@ -3,7 +3,8 @@ influxdb is an open source time series database written in GO.
 Healthbot uses influxdb (docker container)  
 The data collected by Healthbot from network devices is stored in Influxdb  
 
-In the below demo, we will use Python to configure heathbot. It will collect data from the network and save the data collected in Influxdb. We will then use Influxdb  
+In the below demo, we will use Python to configure heathbot. It will collect data from the network and save the data collected in Influxdb. We will then use Influxdb CLI to query the database.  
+
 ## Configure healthbot to collect some data from network devices
 
 - edit the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml) to indicate healtbot ip address and credentials
