@@ -13,14 +13,14 @@ pip install requests
 ```
 ## Describe healthbot desired configuration 
 
-edit the file ``` python_input.yml``` to indicate healtbot ip address and credentials, and the healthbot desired configuration (devices ip address ...)  
+edit the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml) to indicate healtbot ip address and credentials, and the healthbot desired configuration (devices ip address ...)  
 ```
 vi  python_input.yml
 ```
 
 ## configure healthbot using Python
 
-Run this command to configure healthbot with the details described in the file ```python_input.yml```  
+Run this command to configure healthbot with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)  
 This will add an **end to end** configuration:  
    - tables and views
    - devices
@@ -34,7 +34,7 @@ python ./configure_healthbot.py
 ```
 
 ## Verify healthbot configuration using Python
-Run this verify you were able to configure Healthbot properly with the details described in the file ```python_input.yml```  .  
+Run this command to verify you were able to configure Healthbot properly with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml).  
 This will collect configuration from Healthbot and print it.
 ```
 python ./audit_healthbot.py
@@ -42,7 +42,7 @@ python ./audit_healthbot.py
 
 ## Delete healthbot configuration using Python
 
-Run this command to delete the healthtbot configuration described in the file ```python_input.yml```  
+Run this command to delete the healthtbot configuration described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)  
 This will delete:  
    - device-groups (including playbook instances)
    - playbooks 
@@ -50,7 +50,7 @@ This will delete:
    - notifications
    - devices
 
-This will also remove the tables and views listed in the file ```python_input.yml```
+This will also remove the tables and views listed in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)
 ```
 python ./delete_healthbot_configuration 
 ```
