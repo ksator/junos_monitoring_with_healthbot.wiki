@@ -50,5 +50,5 @@ $ jupyter notebook healthbot.ipynb
 ```
 It opens your default web browser.  
 You should see the notebook [healthbot.ipynb](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/healthbot.ipynb) opened in your default browser.  
-It contains live python code making rest calls to healthbot (using the python module requests).  
+It contains live python code making rest calls to healthbot (using the python module ```requests```).  
 
