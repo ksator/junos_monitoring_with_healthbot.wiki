@@ -1,20 +1,15 @@
-You will find below healthbot files: 
- - rules
- - playbooks
- - functions 
- - tables and views  
-    
-We will also see below how to load these files to healthbot.  
+You will find below healthbot files (rules, playbooks, functions, tables and views)      
+We will also see below how to load these files to healthbot using CLI, GUI, API  
 
-# files examples
+# Files examples
 
-This section has examples of healthbot rules, playbooks, functions, tables and views:
+This section has examples of healthbot files:
 - [This directory has tables and views examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/tables_and_views)  
 - [This directory has rules examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/rules)   
 - [This directory has playbooks examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/playbooks)    
 - [This directory has functions examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/functions)  
 
-# How to load these files 
+# How to load these files to healthbot 
 
 This section shows how to load these files using healthbot API (python and curl) and healthbot CLI
 
