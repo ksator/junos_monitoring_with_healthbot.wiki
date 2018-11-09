@@ -1,5 +1,5 @@
-We will use the python module ```requests``` to make REST API calls to healthbot to: 
-- configure healthbot with an **end to end** configuration
+We will use the python module ```requests``` to make REST calls to healthbot to: 
+- configure healthbot with an end to end configuration
 - collect and print the healthbot configuration 
 - delete healthbot configuration
 
