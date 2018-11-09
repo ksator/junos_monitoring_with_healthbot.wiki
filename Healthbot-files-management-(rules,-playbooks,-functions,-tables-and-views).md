@@ -9,10 +9,10 @@ We will also see below how to load these files to healthbot.
 # files examples
 
 This section has examples of healthbot rules, playbooks, functions, tables and views:
-- [This directory](tables_and_views) has tables and views examples  
-- [This directory](rules) has healthbot rules examples  
-- [This directory](playbooks) has healthbot playbooks examples  
-- [This directory](functions) has healthbot functions examples  
+- [This directory has tables and views examples](tables_and_views)  
+- [This directory has rules examples](rules)   
+- [This directory has playbooks examples](playbooks)    
+- [This directory has functions examples](functions)  
 
 # How to load these files 
 
