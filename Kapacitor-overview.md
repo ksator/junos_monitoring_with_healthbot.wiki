@@ -1,3 +1,8 @@
+You can use Heathbot to:
+- collect data from the network  
+- store the data collected 
+- process the data collected
+
 Kapacitor is a data processing engine.  
 
 Healthbot uses Kapacitor containers.  
