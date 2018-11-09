@@ -16,7 +16,9 @@ These python functions can be triggered by Healthbot rules.
 
 # Rule driven automation demo 
 
-Here's an end-to-end example 
+Here's an end-to-end demo: 
+- Healthbot will collect interfaces state 
+- If you disable an interface on a device, healthbot will automatically re-enable it 
 
 [This healthbot rule]() uses openconfig telemetry to monitor interfaces state (admin state, op state, ...) of Junos devices.  
 If an interface is DOWN/DOWN, this rule triggers a User-Defined-Actions.  
@@ -46,4 +48,4 @@ Run this command to execute this script
 python ./rule_driven_automation.py
 ```
 Healthbot is collecting interfaces state using openconfig telemetry.  
-If you disable an interface on a device (```set interfaces {{ interface }} disable```), healthbot will re-enable it. 
+If you disable an interface on a device (```set interfaces {{ interface }} disable```), healthbot will re-enable it (```delete interfaces {{ interface }} disable```). 
