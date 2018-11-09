@@ -1,11 +1,12 @@
+We will use Ansible to interact with Healthbot.  
 
-This Ansible playbook:
+[This Ansible playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/pb_configure_healthbot.yml):
 - generates healthbot configuration for new devices 
 - load this configuration on healthbot
 - commit this changeset on healthbot
 - collects the healthtbot running configuration for devices.  
 
-So this is a very basic demo.    
+So, this is a very basic Ansible demo.    
 
 # Demo 
 
@@ -21,7 +22,6 @@ vi ansible_input.yml
 python ./generate_ansible_inventory.py
 more hosts
 ```
-
 ### generate ansible variables 
 ```
 python ./generate_vars_for_ansible.py
