@@ -12,11 +12,6 @@ So this is a very basic demo.
 ### install ansible 
 This is not covered 
 
-### clone this repository
-```
-git clone
-cd 
-```
 ### indicate healthbot ip address and credentials, and the devices you want to add to healthbot
 ```
 vi ansible_input.yml
