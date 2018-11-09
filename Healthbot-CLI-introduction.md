@@ -2,7 +2,15 @@ Healthbot uses MGD (management daemon)
 So you can use ```commit```, ```compare```, ```rollback```, ```set```, ```delete```, ```show xxx | display xml``` ....  
 The data model is Healthbot specific. It is described in YANG.  
 
-# Healthbot configuration using CLI 
+# Healthbot configuration using CLI end to end demo
+
+in this end to end demo, we will use Healthbot CLI to:
+- create devices
+- create a topic and a rule
+- create a playbook
+- create a device group
+- instantiate the playbook 
+- commit the configuration
 
 ssh to healthbot and start a shell session in the MGD container
 ```
