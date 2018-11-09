@@ -9,10 +9,10 @@ We will also see below how to load these files to healthbot.
 # files examples
 
 This section has examples of healthbot rules, playbooks, functions, tables and views:
-- [This directory has tables and views examples](tables_and_views)  
-- [This directory has rules examples](rules)   
-- [This directory has playbooks examples](playbooks)    
-- [This directory has functions examples](functions)  
+- [This directory has tables and views examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/tables_and_views)  
+- [This directory has rules examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/rules)   
+- [This directory has playbooks examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/playbooks)    
+- [This directory has functions examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/functions)  
 
 # How to load these files 
 
@@ -148,7 +148,7 @@ root@b0841c08522a> edit
 ```
 to load these rules and playbooks:
  - run the below command
- - copy the files from [rules directory](rules) and [playbooks directory](playbooks) 
+ - copy the files from [rules directory](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/rules) and [playbooks directory](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/playbooks) 
  - and paste them
 
 ```
