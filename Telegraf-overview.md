@@ -1,5 +1,5 @@
 telegraf is an open source collector written in GO.  
-Telegraf collects data and writes them in to a database.  
+Telegraf collects data and writes them into a database.  
 It is plugin-driven (it has input plugins, output plugins, ...)  
 
 heathbot uses telegraf to collect data using SNMP (SNMP input plugin) and write the data collected to influxdb (influxdb output plugin).  
