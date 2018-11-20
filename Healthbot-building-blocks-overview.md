@@ -1,9 +1,3 @@
-# install Heathbot
-Download, install, and start Healthbot.  
-This is not covered 
-
-# Verify
-
 Healthbot is installed in the directory ```/var/local/healthbot``` 
 ```
 $ ls /var/local/healthbot 
