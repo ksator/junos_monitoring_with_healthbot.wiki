@@ -60,6 +60,7 @@ jfit_telegraf            healthbot-1.0.0     1c39f31c8702        3 months ago   
 jfit_postgres            healthbot-1.0.0     e6c5e6a76255        10 months ago       38.2MB
 
 ```
+Display healthbot status
 ```
 $ healthbot status
 Name of service     Status
