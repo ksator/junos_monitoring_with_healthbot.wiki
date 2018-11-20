@@ -88,6 +88,7 @@ module: openconfig-interfaces
               +--ro carrier-transitions?   oc-yang:counter64
               +--ro last-clear?            oc-types:timeticks64
 ```
+Old openconfig BGP path, used by Junos 16.1R3 to 17.2
 ```
 $ pyang openconfig-bgp.yang -f tree --tree-path=/bgp/neighbors/neighbor/state --tree-depth=5
 module: openconfig-bgp
@@ -117,6 +118,8 @@ module: openconfig-bgp
               +--ro dynamically-configured?    boolean
 
 ```
+New openconfig BGP path, used from Junos 17.3
+
 ```
 $ pyang openconfig-network-instance.yang --tree-path=/network-instances/network-instance/protocols/protocol/bgp/neighbors/neighbor/state -f tree
 module: openconfig-network-instance
