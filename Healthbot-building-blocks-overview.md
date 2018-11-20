@@ -1,14 +1,31 @@
-Healthbot uses several docker containers:   
+# install Heathbot
+Download, install, and start Healthbot.  
+This is not covered 
 
-ssh to healthbot
+# Verify
+
+Healthbot is installed in the directory ```/var/local/healthbot``` 
 ```
-ssh root@10.49.126.46
+$ ls /var/local/healthbot 
 ```
-run this command to list docker images 
+Healthbot parameters such as port numbers are indicated in the file ```/var/local/healthbot/healthbot.sys``` 
 ```
-docker images
+$ more /var/local/healthbot/healthbot.sys
 ```
-run this command to list docker containers running: 
+Check if all the images are present
 ```
-docker ps
+$ healthbot version --detail
 ```
+Healthbot uses several docker containers.  
+Run this command to list docker images  
+```
+$ docker images
+```
+```
+$ healthbot status
+```
+run this command to list docker containers running:
+```
+$ docker ps
+```
+
