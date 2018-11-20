@@ -80,4 +80,11 @@ run this command to list docker containers running:
 ```
 $ docker ps
 ```
+The list of running containers depends on HB configuration
+- jtimon is used to collect telemetry from junos devices
+- telegraf is used for SNMP
+- iagent is used to collect data using Netconf
+- influxdb is the database to store the data collected
+- Kapacitor is used to process the data collected 
+- mgd is management daemon (netconf server, cli) 
 
