@@ -6,7 +6,12 @@ Healthbot parameters such as port numbers are indicated in the file ```/var/loca
 ```
 $ more /var/local/healthbot/healthbot.sys
 ```
-Check if all the images are present
+Check version
+```
+$ healthbot version
+Healthbot vhealthbot-1.0.0
+```
+Check components version
 ```
 $ healthbot version --detail
 Healthbot vhealthbot-1.0.0
