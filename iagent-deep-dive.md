@@ -26,17 +26,13 @@ python ./configure_healthbot.py
 
 ## Start a shell session in an iagent container
 
-ssh to healthbot
+ssh to healthbot and run this command to list iagent containers
 ```
-$ ssh root@10.49.102.129
-```
-Run this command to list iagent containers
-```
-# docker ps | grep iagent
+$ docker ps | grep iagent
 ```
 Start a shell session in an iagent container
 ```
-# docker exec -it <container-id> bash
+$ docker exec -it <container-id> bash
 ```
 ## Tables and Views (PyEZ)
 ```
