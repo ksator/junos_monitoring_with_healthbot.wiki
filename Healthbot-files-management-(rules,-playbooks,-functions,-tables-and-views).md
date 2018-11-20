@@ -159,5 +159,5 @@ root@b0841c08522a# commit and-quit
 ```
 deploy the change from mgd to heathbot
 ```
-root@b0841c08522a> request iceberg deploy action merge 
+root@b0841c08522a> request iceberg deploy 
 ``` 
