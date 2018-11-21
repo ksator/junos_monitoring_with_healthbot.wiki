@@ -25,4 +25,5 @@ Run this command on jtimon container  to list the config files
 Run this command on jtimon container to exit the container
 ```
 /u # exit
+$ 
 ```
