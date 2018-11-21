@@ -7,21 +7,23 @@ We will use the python module ```requests``` to make REST calls to healthbot to:
 
 ## install the requirements 
 
-run this command on ubuntu to install the ```requests``` python library  
+run this command on ubuntu to install these python libraries  
 ```
-pip install requests
+$ pip install requests
+$ pip install pyyaml
+$ pip install jinja2
 ```
 ## Describe healthbot desired configuration 
 
-edit the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml) to indicate healtbot ip address and credentials, and the healthbot desired configuration (devices ip address ...)  
+edit the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml) to indicate healthbot ip address and credentials, and the healthbot desired configuration (devices ip address ...)  
 ```
-vi  python_input.yml
+$ vi  python_input.yml
 ```
 
 ## configure healthbot using Python
 
 Run this command to configure healthbot with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)  
-This will add an **end to end** configuration:  
+This will add an end to end configuration:  
    - tables and views
    - devices
    - topics and rules 
@@ -30,14 +32,14 @@ This will add an **end to end** configuration:
    - device-groups (including playbook instances)
 
 ```
-python ./configure_healthbot.py
+$ python ./configure_healthbot.py
 ```
 
 ## Verify healthbot configuration using Python
 Run this command to verify you were able to configure Healthbot properly with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml).  
 This will collect configuration from Healthbot and print it.
 ```
-python ./audit_healthbot.py
+$ python ./audit_healthbot.py
 ```
 
 ## Delete healthbot configuration using Python
@@ -52,5 +54,5 @@ This will delete:
 
 This will also remove the tables and views listed in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)
 ```
-python ./delete_healthbot_configuration 
+$ python ./delete_healthbot_configuration 
 ```
