@@ -6,15 +6,15 @@ heathbot uses telegraf to collect data using SNMP (SNMP input plugin) and write 
 
 ssh to healthbot and run this command to list telegraf containers
 ```
-docker ps | grep telegraf
+$ docker ps | grep telegraf
 ```
 Start a shell session in an telegraf container
 ```
-docker exec -it <container-id> bash
+$ docker exec -it <container-id> bash
 ```
 Example with container_id 3c0070b7f7c6
 ```
-docker exec -it 3c0070b7f7c6 bash
+$ docker exec -it 3c0070b7f7c6 bash
 ```
 Run this command to print the telegraf version
 ```
