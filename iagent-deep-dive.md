@@ -34,13 +34,18 @@ Start a shell session in an iagent container
 ```
 $ docker exec -it <container-id> bash
 ```
+Example with container_id 8eb6358d7a9a
+```
+$ docker exec -it 8eb6358d7a9a bash
+```
+
 ## Tables and Views (PyEZ)
 ```
-# ls jfit/salt/_tables/
+root@8eb6358d7a9a:/# ls jfit/salt/_tables/
 bgp_sessions_state.yml
 ```
 ```
-# more jfit/salt/_tables/bgp_sessions_state.yml
+root@8eb6358d7a9a:/# more jfit/salt/_tables/bgp_sessions_state.yml
 ---
 bgpTable:
  rpc: get-bgp-neighbor-information
@@ -62,7 +67,7 @@ bgpView:
 
 ### SaltStack pillars (variables)
 ```
-# more /srv/pillar/top.sls 
+root@8eb6358d7a9a:/# more /srv/pillar/top.sls 
 base:
 
     Group1_vmx101:
@@ -88,12 +93,12 @@ base:
 
 ```
 ```
-# ls /srv/pillar/        
+root@8eb6358d7a9a:/# ls /srv/pillar/        
 Group1_vmx101.sls  Group1_vmx103.sls  Group1_vmx105.sls  Group1_vmx107.sls
 Group1_vmx102.sls  Group1_vmx104.sls  Group1_vmx106.sls  top.sls
 ```
 ```
-# more /srv/pillar/Group1_vmx101.sls
+root@8eb6358d7a9a:/# more /srv/pillar/Group1_vmx101.sls
 proxy:
    proxytype: junos
    host: 10.49.102.160
@@ -104,7 +109,7 @@ proxy:
 ```
 ### SaltStack states 
 ```
-# more jfit/salt/top.sls
+root@8eb6358d7a9a:/# more jfit/salt/top.sls
 base:
   Group1_vmx101:
         - Group1_vmx101*
@@ -123,7 +128,7 @@ base:
 
 ```  
 ```
-# more jfit/salt/Group1_vmx101__scheduler__bgp_sessions_state_bgpTable.sls
+root@8eb6358d7a9a:/# more jfit/salt/Group1_vmx101__scheduler__bgp_sessions_state_bgpTable.sls
 bgp_sessions_state.yml bgpTable:
   schedule.present:
     - function: iagent.run
@@ -139,7 +144,7 @@ bgp_sessions_state.yml bgpTable:
 
 ```
 ```
-# ls jfit/salt/
+root@8eb6358d7a9a:/# ls jfit/salt/
 Group1_vmx101__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx104__scheduler__bgp_sessions_state_bgpTable.sls  
 Group1_vmx107__scheduler__bgp_sessions_state_bgpTable.sls  top.sls  
 Group1_vmx102__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx105__scheduler__bgp_sessions_state_bgpTable.sls  
@@ -149,7 +154,7 @@ Group1_vmx103__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx106__schedu
 ### jobs currently scheduled 
 Run this command to list the jobs currently scheduled 
 ```
-# salt '*' schedule.list
+root@8eb6358d7a9a:/# salt '*' schedule.list
 Group1_vmx103:
     schedule:
       bgp_sessions_state.yml bgpTable:
@@ -273,7 +278,7 @@ Group1_vmx105:
 ### Salt keys
 Run this command to list the keys
 ```
-# salt-key -L
+root@8eb6358d7a9a:/# salt-key -L
 Accepted Keys:
 Group1_vmx101
 Group1_vmx102
@@ -290,7 +295,7 @@ Rejected Keys:
 ### Salt-proxy processes
 Run this command to see the Salt-proxy processes
 ```
-# ps -ef | grep salt-proxy
+root@8eb6358d7a9a:/# ps -ef | grep salt-proxy
 root        31     1  0 11:03 ?        00:00:58 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx101 -d
 root        41     1  0 11:03 ?        00:00:59 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx102 -d
 root       120     1  0 11:03 ?        00:00:57 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx103 -d
@@ -303,7 +308,7 @@ root       209     1  0 11:03 ?        00:00:55 /usr/bin/python /usr/local/bin/s
 ### master <-> proxies communication 
 Run this command to make sure the proxies are up and responding to the master. This is not an ICMP ping.
 ```
-# salt '*' test.ping
+root@8eb6358d7a9a:/# salt '*' test.ping
 Group1_vmx106:
     True
 Group1_vmx107:
@@ -323,7 +328,7 @@ Group1_vmx101:
 ### proxies <-> junos communication
 Run this command to make sure the proxies can communicate with Junos devices
 ```
-# salt '*' junos.cli "show chassis hardware"
+root@8eb6358d7a9a:/# salt '*' junos.cli "show chassis hardware"
 Group1_vmx103:
     ----------
     message:
@@ -472,7 +477,7 @@ Salt provides a runner that displays events in real-time as they are received on
 Run this command to watch the events bus.  
 You should see the data collected from Junos devices by SaltStack.
 ```
-# salt-run state.event pretty=True
+root@8eb6358d7a9a:/# salt-run state.event pretty=True
 salt/job/20181102085112629925/ret/Group1_vmx102 {
     "_stamp": "2018-11-02T08:51:12.631546",
     "arg": [
