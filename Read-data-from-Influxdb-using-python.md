@@ -9,11 +9,11 @@ In the below demo, we will use Python to configure healthbot. healthbot will col
 Example:  
 - edit the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml) to indicate healtbot ip address and credentials
 ```
-vi  python_input.yml
+$ vi python_input.yml
 ```
 - Run this command to configure healthbot with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)
 ```
-python ./configure_healthbot.py
+$ python ./configure_healthbot.py
 ```
 - so, healthbot is now configured with 
   - devices ```vmx101``` to ```vmx107``` 
@@ -39,11 +39,11 @@ install the ```influxdb``` python library.
 This python library is a client for interacting with InfluxDB.
 
 ```
-pip install influxdb
+$ pip install influxdb
 ```
 Verify
 ```
-pip list | grep influx
+$ pip list | grep influx
 ```
 
 you can now interact with InfluxDB using Python
