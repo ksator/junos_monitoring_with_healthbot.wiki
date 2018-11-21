@@ -1,3 +1,5 @@
+## Telegraf
+
 telegraf is an open source collector written in GO.  
 Telegraf collects data and writes them into a database.  
 It is plugin-driven (it has input plugins, output plugins, ...)  
@@ -23,4 +25,23 @@ bash-4.3# telegraf --version
 Run this command to print the telegraf configuration file
 ```
 bash-4.3# more  /etc/telegraf/telegraf.conf
+```
+Exit telegraf container
+```
+bash-4.3# exit
+```
+
+## How to test SNMP from Ubuntu  
+
+```
+$ sudo apt install snmp
+```
+Verify
+```
+$ snmpwalk --version
+$ snmpwalk --help
+```
+Run this snmpwalk command to use the community public, snmp version 2c, ip 100.123.1.0, oid .1.3.6.1.2.1.2.2
+```
+$ snmpwalk -v 2c -c public 100.123.1.0 .1.3.6.1.2.1.2.2
 ```
