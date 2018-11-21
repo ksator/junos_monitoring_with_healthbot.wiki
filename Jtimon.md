@@ -18,7 +18,7 @@ Run this command on jtimon container to read the jtimon config-file-list
 ```
 /u # more /etc/jtimon/jti_oc_jtimon.json
 ```
-Run this command on jtimon container  to list the config files
+Run this command on jtimon container to list the jtimon config files
 ```
 /u # ls /etc/jtimon/configs/
 ```
