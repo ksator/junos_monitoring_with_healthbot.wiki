@@ -4,11 +4,7 @@ It is plugin-driven (it has input plugins, output plugins, ...)
 
 heathbot uses telegraf to collect data using SNMP (SNMP input plugin) and write the data collected to influxdb (influxdb output plugin).  
 
-ssh to healthbot
-```
-ssh root@10.49.102.129
-```
-Run this command to list telegraf containers
+ssh to healthbot and run this command to list telegraf containers
 ```
 docker ps | grep telegraf
 ```
