@@ -1,0 +1,28 @@
+jtimon is a grpc client.  
+it is opensourced and written in GO  
+Healthbot uses jtimon to collect telemetry on junos devices.
+
+Run these commands on healthbot to connect to jtimon container
+```
+$ docker ps | grep jtimon
+```
+```
+$ docker exec -it <container-id> sh
+```
+Example with container_id 25791fbca153
+```
+$ docker exec -it 25791fbca153 sh
+/u #
+```
+Run this command on jtimon container to read the jtimon config-file-list
+```
+/u # more /etc/jtimon/jti_oc_jtimon.json
+```
+Run this command on jtimon container  to list the config files
+```
+/u # ls /etc/jtimon/configs/
+```
+Run this command on jtimon container to exit the container
+```
+/u # exit
+```
