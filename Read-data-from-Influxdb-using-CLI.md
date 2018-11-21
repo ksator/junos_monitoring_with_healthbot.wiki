@@ -34,11 +34,7 @@ $ python ./configure_healthbot.py
 
 ## Start a shell session in influxdb container
 
-ssh to healthbot
-```
-$ ssh root@10.49.102.129
-```
-Run the command influx
+ssh to healthbot and run this command
 ```
 $ docker ps | grep influxdb
 ```
@@ -53,7 +49,7 @@ $ docker exec -it b8897cfb9d8c bash
 
 ## influxdb CLI demo
 
-Run this command
+Run the command influx
 ```
 bash-4.3# influx
 Connected to http://localhost:8086 version 1.5.2
