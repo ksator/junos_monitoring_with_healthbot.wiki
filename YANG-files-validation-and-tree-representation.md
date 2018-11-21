@@ -9,7 +9,7 @@ You can use pyang to:
 
 pyang installation from pypi: 
 ```
-pip install pyang
+$ pip install pyang
 ```
 
 
@@ -20,8 +20,8 @@ Example: let's validate the modules openconfig-bgp.yang and openconfig-interface
 ## Get Openconfig yang modules 
 clone the openconfig repository
 ```
-git clone https://github.com/openconfig/public.git
-ls public
+$ git clone https://github.com/openconfig/public.git
+$ ls public
 ```
 ## move all the yang files from Openconfig to the same directory
 
@@ -29,27 +29,27 @@ The YANG modules openconfig-bgp.yang and openconfig-interfaces.yang import other
 
 move all the yang files to the directory yang_modules
 ```
-mkdir yang_modules
-cp public/release/models/*.yang yang_modules/.
-cp -R public/release/models/*/*.yang yang_modules/.
-ls yang_modules
-cd yang_modules
+$ mkdir yang_modules
+$ cp public/release/models/*.yang yang_modules/.
+$ cp -R public/release/models/*/*.yang yang_modules/.
+$ ls yang_modules
+$ cd yang_modules
 ```
 
 ## validate yang modules
 
 ```
-pyang openconfig-bgp.yang
-pyang openconfig-interfaces.yang 
+$ pyang openconfig-bgp.yang
+$ pyang openconfig-interfaces.yang 
 ```
 
 # Generate a tree representation of YANG models for quick visualization
 
 ```
-pyang -f tree openconfig-bgp.yang 
+$ pyang -f tree openconfig-bgp.yang 
 ```
 ```
-pyang -f tree openconfig-interfaces.yang
+$ pyang -f tree openconfig-interfaces.yang
 ```
 ```
 $ pyang openconfig-interfaces.yang -f tree --tree-path=/interfaces/interface/state
