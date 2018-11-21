@@ -9,11 +9,11 @@ In the below demo, we will use Python to configure healthbot. It will collect da
 
 - edit the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml) to indicate healtbot ip address and credentials
 ```
-vi  python_input.yml
+$ vi  python_input.yml
 ```
 - Run this command to configure healthbot with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)
 ```
-python ./configure_healthbot.py
+$ python ./configure_healthbot.py
 ```
 - so, healthbot is now configured with 
   - devices ```vmx101``` to ```vmx107``` 
@@ -38,19 +38,27 @@ ssh to healthbot
 ```
 $ ssh root@10.49.102.129
 ```
-Run this command 
+Run the command influx
 ```
-# docker ps | grep influxdb
+$ docker ps | grep influxdb
 ```
 Start a shell session in influxdb container
 ```
-# docker exec -it <container-id> bash
+$ docker exec -it <container-id> bash
 ```
+Example with the container_id b8897cfb9d8c
+```
+$ docker exec -it b8897cfb9d8c bash
+```
+
 ## influxdb CLI demo
 
 Run this command
 ```
-# influx
+bash-4.3# influx
+Connected to http://localhost:8086 version 1.5.2
+InfluxDB shell version: 1.5.2
+>
 ```
 To list the databases, run this command. 
 
