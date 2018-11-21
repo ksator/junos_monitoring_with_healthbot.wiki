@@ -17,15 +17,16 @@ This section shows how to load these files using healthbot API (python and curl)
 
 requirements
 ```
-pip install requests
+$ pip install requests
+$ pip install pyyaml
 ```
 update this file with healthbot ip address and credentials
 ```
-vi add_files_to_healthbot.py
+$ vi add_files_to_healthbot.py
 ```
 Run this command to load these tables and views, functions, rules and playbooks to your healthbot
 ```
-python add_files_to_healthbot.py
+$ python add_files_to_healthbot.py
 ```
 
 ## How to load these files using Heathbot API and CURL
