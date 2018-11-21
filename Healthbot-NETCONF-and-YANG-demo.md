@@ -6,17 +6,18 @@ Note: NETCONF is currently not exposed outside Healthbot. I am invoking the NETC
 
 # connect to the MGD container
 
-ssh to healthbot
+ssh to healthbot and run these commands to connect to the mgd container:
 ```
-$ ssh root@10.49.126.46
-```
-run these commands to connect to the mgd container:
-```
-# docker ps | grep mgd
+$ docker ps | grep mgd
 ```
 ```
-# docker exec -it <container_id> bash
+$ docker exec -it <container_id> bash
 ```
+Example with container_id ```ab8f3f81af52```
+```
+$ docker exec -it ab8f3f81af52 bash
+```
+
 # YANG files
 
 The YANG files are located in the ```jfit``` directory of the MGD container:  
