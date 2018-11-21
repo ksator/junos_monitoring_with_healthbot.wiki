@@ -13,7 +13,7 @@ $ docker ps | grep mgd
 ```
 $ docker exec -it <container_id> bash
 ```
-Example with container_id ```ab8f3f81af52```
+Example with container_id ab8f3f81af52
 ```
 $ docker exec -it ab8f3f81af52 bash
 ```
