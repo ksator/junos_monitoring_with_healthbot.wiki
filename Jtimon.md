@@ -1,6 +1,6 @@
 jtimon is a grpc client.  
 it is opensourced and written in GO  
-Healthbot uses jtimon to collect telemetry on junos devices.
+Healthbot uses jtimon to collect telemetry on junos devices
 
 Run these commands on healthbot to connect to jtimon container
 ```
