@@ -1,8 +1,10 @@
-## Telegraf
+## About Telegraf
 
 telegraf is an open source collector written in GO.  
 Telegraf collects data and writes them into a database.  
 It is plugin-driven (it has input plugins, output plugins, ...)  
+
+## Telegraf and Healthbot 
 
 heathbot uses telegraf to collect data using SNMP (SNMP input plugin) and write the data collected to influxdb (influxdb output plugin).  
 
@@ -25,6 +27,16 @@ bash-4.3# telegraf --version
 Run this command to print the telegraf configuration file
 ```
 bash-4.3# more  /etc/telegraf/telegraf.conf
+```
+Run this command to print the MIBDIRS environment variable 
+```
+bash-4.3# echo $MIBDIRS
+/usr/share/snmp/mibs:/etc/telegraf/mibs
+```
+List the MIB files 
+```
+bash-4.3# ls /etc/telegraf/mibs
+bash-4.3# ls /usr/share/snmp/mibs
 ```
 Exit telegraf container
 ```
