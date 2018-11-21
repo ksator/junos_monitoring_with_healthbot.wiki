@@ -18,9 +18,9 @@ $ docker exec -it 3c0070b7f7c6 bash
 ```
 Run this command to print the telegraf version
 ```
-telegraf --version
+bash-4.3# telegraf --version
 ```
 Run this command to print the telegraf configuration file
 ```
-more  /etc/telegraf/telegraf.conf
+bash-4.3# more  /etc/telegraf/telegraf.conf
 ```
