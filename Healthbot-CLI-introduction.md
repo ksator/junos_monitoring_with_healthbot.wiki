@@ -4,7 +4,7 @@ The data model is Healthbot specific. It is described in YANG.
 
 # Healthbot configuration using CLI end to end demo
 
-in this end to end demo, we will use Healthbot CLI to:
+we will use Healthbot CLI to:
 - create devices
 - create a topic and a rule
 - create a playbook
