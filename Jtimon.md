@@ -27,3 +27,7 @@ Run this command on jtimon container to exit the container
 /u # exit
 $ 
 ```
+run this command on healthbot to show logs from jtimon container
+```
+$ docker logs 25791fbca153 --tail 30
+```
