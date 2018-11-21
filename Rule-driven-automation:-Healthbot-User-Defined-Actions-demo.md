@@ -41,11 +41,11 @@ So, to run this demo, you need to:
 The script [rule_driven_automation.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rule_driven_automation.py) executes the above tasks.  
 Update this script with your healthbot and devices ip address and credentials  
 ```
-vi rule_driven_automation.py
+$ vi rule_driven_automation.py
 ```
 Run this command to execute this script
 ```
-python ./rule_driven_automation.py
+$ python ./rule_driven_automation.py
 ```
 Healthbot is collecting interfaces state using openconfig telemetry.  
 If you disable an interface on a device (```set interfaces {{ interface }} disable```), healthbot will automatically re-enable it (```delete interfaces {{ interface }} disable```). 
