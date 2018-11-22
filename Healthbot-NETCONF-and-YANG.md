@@ -125,7 +125,7 @@ get a subset of the candidate configuration
 ]]>]]>
 ```
 
-update the candidate configuration with a new device (vmx1)
+update the candidate configuration with a new device (vMX6)
 ```
 <rpc>
     <edit-config>
@@ -137,9 +137,9 @@ update the candidate configuration with a new device (vmx1)
             <configuration>
                 <iceberg>
                     <device>
-                        <device-id>vmx101</device-id>
-                        <host>10.49.126.63</host>
-                        <system-id>vmx101:10.49.126.63</system-id>
+                        <device-id>vMX6</device-id>
+                        <host>100.123.1.5</host>
+                        <system-id>vMX6</system-id>
                         <open-config>
                             <port>32768</port>
                         </open-config>
@@ -148,8 +148,8 @@ update the candidate configuration with a new device (vmx1)
                         </iAgent>
                         <authentication>
                             <password>
-                                <username>root</username>
-                                <password>Embe1mpls</password>
+                                <username>jcluser</username>
+                                <password>Juniper!1</password>
                             </password>
                         </authentication>
                     </device>
@@ -168,7 +168,7 @@ update the candidate configuration with a new device (vmx1)
 
 
 ```
-update the candidate configuration with a new device (vmx2)
+update the candidate configuration with a new device (vMX7)
 ```
 <rpc>
     <edit-config>
@@ -180,9 +180,9 @@ update the candidate configuration with a new device (vmx2)
             <configuration>
                 <iceberg>
                     <device>
-                        <device-id>vmx102</device-id>
-                        <host>10.49.126.61</host>
-                        <system-id>vmx101:10.49.126.61</system-id>
+                        <device-id>vMX7</device-id>
+                        <host>100.123.1.6</host>
+                        <system-id>vMX7</system-id>
                         <open-config>
                             <port>32768</port>
                         </open-config>
@@ -191,8 +191,8 @@ update the candidate configuration with a new device (vmx2)
                         </iAgent>
                         <authentication>
                             <password>
-                                <username>root</username>
-                                <password>Embe1mpls</password>
+                                <username>jcluser</username>
+                                <password>Juniper!1</password>
                             </password>
                         </authentication>
                     </device>
@@ -236,9 +236,9 @@ verify the new candidate configuration
 <configuration xmlns="http://xml.juniper.net/xnm/1.1/xnm" junos:changed-seconds="1539261898" junos:changed-localtime="2018-10-11 12:44:58 UTC">
     <iceberg>
         <device>
-            <device-id>vmx101</device-id>
-            <host>10.49.126.63</host>
-            <system-id>vmx101:10.49.126.63</system-id>
+            <device-id>vMX6</device-id>
+            <host>100.123.1.5</host>
+            <system-id>vMX6</system-id>
             <open-config>
                 <port>32768</port>
             </open-config>
@@ -247,15 +247,15 @@ verify the new candidate configuration
             </iAgent>
             <authentication>
                 <password>
-                    <username>root</username>
-                    <password>Embe1mpls</password>
+                    <username>jcluser</username>
+                    <password>Juniper!1</password>
                 </password>
             </authentication>
         </device>
         <device>
-            <device-id>vmx102</device-id>
-            <host>10.49.126.61</host>
-            <system-id>vmx101:10.49.126.61</system-id>
+            <device-id>vMX7</device-id>
+            <host>100.123.1.6</host>
+            <system-id>vMX7</system-id>
             <open-config>
                 <port>32768</port>
             </open-config>
@@ -264,8 +264,8 @@ verify the new candidate configuration
             </iAgent>
             <authentication>
                 <password>
-                    <username>root</username>
-                    <password>Embe1mpls</password>
+                    <username>jcluser</username>
+                    <password>Juniper!1</password>
                 </password>
             </authentication>
         </device>
@@ -313,9 +313,9 @@ Verify the new running configuration
 <configuration xmlns="http://xml.juniper.net/xnm/1.1/xnm" junos:commit-seconds="1539262040" junos:commit-localtime="2018-10-11 12:47:20 UTC" junos:commit-user="root">
     <iceberg>
         <device>
-            <device-id>vmx101</device-id>
-            <host>10.49.126.63</host>
-            <system-id>vmx101:10.49.126.63</system-id>
+            <device-id>vMX6</device-id>
+            <host>100.123.1.5</host>
+            <system-id>vMX6</system-id>
             <open-config>
                 <port>32768</port>
             </open-config>
@@ -324,15 +324,15 @@ Verify the new running configuration
             </iAgent>
             <authentication>
                 <password>
-                    <username>root</username>
-                    <password>Embe1mpls</password>
+                    <username>jcluser</username>
+                    <password>Juniper!1</password>
                 </password>
             </authentication>
         </device>
         <device>
-            <device-id>vmx102</device-id>
-            <host>10.49.126.61</host>
-            <system-id>vmx101:10.49.126.61</system-id>
+            <device-id>vMX7</device-id>
+            <host>100.123.1.6</host>
+            <system-id>vMX7</system-id>
             <open-config>
                 <port>32768</port>
             </open-config>
@@ -341,8 +341,8 @@ Verify the new running configuration
             </iAgent>
             <authentication>
                 <password>
-                    <username>root</username>
-                    <password>Embe1mpls</password>
+                    <username>jcluser</username>
+                    <password>Juniper!1</password>
                 </password>
             </authentication>
         </device>
