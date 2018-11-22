@@ -1,18 +1,12 @@
-We will see how to load files (rules, playbooks, functions, tables and views) to healthbot using CLI, GUI, API  
-
-# Files examples
-
 This section has examples of healthbot files:
 - [This directory has tables and views examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/tables_and_views)  
 - [This directory has rules examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/rules)   
 - [This directory has playbooks examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/playbooks)    
 - [This directory has functions examples](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/functions)  
 
-# How to load these files to healthbot 
+We will see how to load files (rules, playbooks, functions, tables and views) to healthbot using  healthbot API (python and curl) and  healthbot CLI
 
-This section shows how to load these files using healthbot API (python and curl) and healthbot CLI
-
-## How to load these files using Heathbot API and Python
+## How to load these files using Heathbot API with Python
 
 requirements
 ```
@@ -28,7 +22,7 @@ Run this command to load these tables and views, functions, rules and playbooks 
 $ python add_files_to_healthbot.py
 ```
 
-## How to load these files using Heathbot API and CURL
+## How to load these files using Heathbot API with CURL
 
 ### tables and views management
 
