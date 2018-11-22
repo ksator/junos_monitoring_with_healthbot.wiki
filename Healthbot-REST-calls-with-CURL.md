@@ -109,15 +109,15 @@ $ ls tables_and_views
 ```
 add a table to healthbot
 ```
-curl -X POST "https://100.123.35.0:8080/api/v1/files/helper-files/bgp.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u jcluser:Juniper\!1 -F "up_file=@tables_and_views/bgp.yml" --insecure
+$ curl -X POST "https://100.123.35.0:8080/api/v1/files/helper-files/bgp.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u jcluser:Juniper\!1 -F "up_file=@tables_and_views/bgp.yml" --insecure
 ```
 get a table from healthbot
 ```
-curl -X GET "https://100.123.35.0:8080/api/v1/files/helper-files/bgp.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u jcluser:Juniper\!1 --insecure
+$ curl -X GET "https://100.123.35.0:8080/api/v1/files/helper-files/bgp.yml" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u jcluser:Juniper\!1 --insecure
 ```
 Get the list of tables from healthbot
 ```
-curl -X GET "https://100.123.35.0:8080/api/v1/files/helper-files/" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u jcluser:Juniper\!1 --insecure
+$ curl -X GET "https://100.123.35.0:8080/api/v1/files/helper-files/" -H  "accept: application/json" -H  "Content-Type: multipart/form-data" -u jcluser:Juniper\!1 --insecure
 ```
 
 ## Remove a device from healthbot
