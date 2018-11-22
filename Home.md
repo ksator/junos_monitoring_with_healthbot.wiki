@@ -10,7 +10,7 @@ You can use Healthbot to:
 
 #### Building blocks 
 - Junos devices (VMX)
-- One Ubuntu VM (16.04) with healthbot 
+- One Ubuntu VM (16.04) with healthbot (1.0)
 
 #### IP addresses 
 
