@@ -27,4 +27,4 @@ You can use Healthbot to:
 
 ## Instructions
 
-Visit the wiki pages to see examples.  
+Visit the wiki pages 
