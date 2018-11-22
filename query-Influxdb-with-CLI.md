@@ -16,7 +16,7 @@ $ vi  python_input.yml
 $ python ./configure_healthbot.py
 ```
 - so, healthbot is now configured with 
-  - devices ```vmx101``` to ```vmx107``` 
+  - devices ```vMX1``` to ```vMX7``` 
   - The rule ```check-bgp-state-using-netconf```. 
     - This rule uses an iagent sensor with the table and view ```bgp_sessions_state.yml```
   - The rule ```check-bgp-state-using-snmp```. 
@@ -26,10 +26,10 @@ $ python ./configure_healthbot.py
   - The playbook ```bgp-using-snmp``` 
     - This playbook uses the rule ```check-bgp-state-using-snmp```
   - The device group ```Group1``` is configured with 
-    - devices ```vmx101``` to ```vmx107``` 
+    - devices ```vMX1``` to ```vMX7``` 
     - an instance of the playbook ```bgp-using-netconf```
-  - The device group ```Group3``` is configured with 
-    - devices ```vmx103``` and ```vmx104``` 
+  - The device group ```Group2``` is configured with 
+    - devices ```vMX3``` and ```vMX4``` 
     - an instance of the playbook ```bgp-using-snmp```
 
 ## Start a shell session in influxdb container
