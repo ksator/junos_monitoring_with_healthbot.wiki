@@ -64,23 +64,24 @@ name: databases
 name
 ----
 _internal
-Group1_vmx101
-Group1_vmx102
-Group1_vmx103
-Group1_vmx104
-Group1_vmx105
-Group1_vmx106
-Group1_vmx107
-Group2_vmx103
-Group2_vmx104
+Group1_vMX1
+Group1_vMX2
+Group1_vMX3
+Group1_vMX4
+Group1_vMX5
+Group1_vMX6
+Group1_vMX7
+Group2_vMX3
+Group2_vMX4
 >
-```
-There is one database per device group/device pair.  
-To use the database related to the group ```Group1``` and device ```vmx101```, run this command
 
 ```
-> use Group1_vmx101
-Using database Group1_vmx101
+There is one database per device group/device pair.  
+To use the database related to the group ```Group1``` and device ```vMX1```, run this command
+
+```
+> use Group1_vMX1
+Using database Group1_vMX1
 ```
 Run this command to list measurements.  
 
@@ -91,49 +92,29 @@ name
 ----
 bgp/check-bgp-state-using-netconf
 bgp/check-bgp-state-using-netconf/neighborship
-bgpTable
 >
 
 ```
 ```bgp``` is a healthbot topic.  
 ```check-bgp-state-using-netconf``` is a healthbot rule.  
-```neighborship``` is a trigger for the rule ```check-bgp-state-using-netconf```  
-```bgpTable``` is a table (table and view ```bgp_sessions_state.yml```) used by iagent sensor in the rule ```check-bgp-state-using-netconf```   
+```neighborship``` is a trigger for the rule ```check-bgp-state-using-netconf```     
 
-```
-> select * from bgpTable order by desc limit 10
-name: bgpTable
-time                flap_count hostname      peer-address     peer_address     peer_as peer_state  peer_type
-----                ---------- --------      ------------     ------------     ------- ----------  ---------
-1541155389362533327 0          10.49.102.160 11.0.0.107+179   11.0.0.107+179   11      Established Internal
-1541155389362533327 0          10.49.102.160 11.0.0.102+179   11.0.0.102+179   11      Established Internal
-1541155389362533327 0          10.49.102.160 11.0.0.105+179   11.0.0.105+179   11      Established Internal
-1541155389362533327 0          10.49.102.160 11.0.0.106+179   11.0.0.106+179   11      Established Internal
-1541155389362533327 1          10.49.102.160 11.0.0.103+179   11.0.0.103+179   11      Established Internal
-1541155389362533327 1          10.49.102.160 11.0.0.104+52618 11.0.0.104+52618 11      Established Internal
-1541155372397470219 1          10.49.102.160 11.0.0.103+179   11.0.0.103+179   11      Established Internal
-1541155372397470219 1          10.49.102.160 11.0.0.104+52618 11.0.0.104+52618 11      Established Internal
-1541155372397470219 0          10.49.102.160 11.0.0.107+179   11.0.0.107+179   11      Established Internal
-1541155372397470219 0          10.49.102.160 11.0.0.106+179   11.0.0.106+179   11      Established Internal
->
-
-```
 
 ```
 > select * from "bgp/check-bgp-state-using-netconf" order by desc limit 10
 name: bgp/check-bgp-state-using-netconf
-time                _instance-id                    _playbook-name    hostname      peer-address     state
-----                ------------                    --------------    --------      ------------     -----
-1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.107+179   Established
-1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.102+179   Established
-1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.105+179   Established
-1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.106+179   Established
-1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.103+179   Established
-1541155455399029404 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.104+52618 Established
-1541155438328760892 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.103+179   Established
-1541155438328760892 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.104+52618 Established
-1541155438328760892 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.107+179   Established
-1541155438328760892 ["bgp_using_netconf_intance_1"] bgp-using-netconf 10.49.102.160 11.0.0.106+179   Established
+time                _instance-id                    _playbook-name    hostname    peer-address     state
+----                ------------                    --------------    --------    ------------     -----
+1542901602831757820 ["bgp_using_netconf_intance_1"] bgp-using-netconf 100.123.1.0 11.0.0.104+53942 Established
+1542901602831757820 ["bgp_using_netconf_intance_1"] bgp-using-netconf 100.123.1.0 11.0.0.103+55504 Established
+1542901602831757820 ["bgp_using_netconf_intance_1"] bgp-using-netconf 100.123.1.0 11.0.0.102+51849 Established
+1542901585784530703 ["bgp_using_netconf_intance_1"] bgp-using-netconf 100.123.1.0 11.0.0.104+53942 Established
+1542901585784530703 ["bgp_using_netconf_intance_1"] bgp-using-netconf 100.123.1.0 11.0.0.103+55504 Established
+1542901585784530703 ["bgp_using_netconf_intance_1"] bgp-using-netconf 100.123.1.0 11.0.0.102+51849 Established
+1542901569842932986 ["bgp_using_netconf_intance_1"] bgp-using-netconf 100.123.1.0 11.0.0.104+53942 Established
+1542901569842932986 ["bgp_using_netconf_intance_1"] bgp-using-netconf 100.123.1.0 11.0.0.103+55504 Established
+1542901569842932986 ["bgp_using_netconf_intance_1"] bgp-using-netconf 100.123.1.0 11.0.0.102+51849 Established
+1542901553802708433 ["bgp_using_netconf_intance_1"] bgp-using-netconf 100.123.1.0 11.0.0.104+53942 Established
 >
 
 ```
@@ -141,31 +122,30 @@ time                _instance-id                    _playbook-name    hostname  
 ```
 > select * from "bgp/check-bgp-state-using-netconf/neighborship" order by desc limit 10
 name: bgp/check-bgp-state-using-netconf/neighborship
-time                _instance-id                    _playbook-name    color hostname      message                                               peer-address     session_is_established_when1 state       used_fields
-----                ------------                    --------------    ----- --------      -------                                               ------------     ---------------------------- -----       -----------
-1541155473608691133 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.102+179 is in Established state   11.0.0.102+179   True                         Established peer-address, state
-1541155473608262994 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.103+179 is in Established state   11.0.0.103+179   True                         Established peer-address, state
-1541155473607740662 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.104+52618 is in Established state 11.0.0.104+52618 True                         Established peer-address, state
-1541155473607168047 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.105+179 is in Established state   11.0.0.105+179   True                         Established peer-address, state
-1541155473605377577 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.106+179 is in Established state   11.0.0.106+179   True                         Established peer-address, state
-1541155473604844460 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.107+179 is in Established state   11.0.0.107+179   True                         Established peer-address, state
-1541155443607186029 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.102+179 is in Established state   11.0.0.102+179   True                         Established peer-address, state
-1541155443600180220 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.103+179 is in Established state   11.0.0.103+179   True                         Established peer-address, state
-1541155443599834598 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.104+52618 is in Established state 11.0.0.104+52618 True                         Established peer-address, state
-1541155443599285583 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 10.49.102.160 BGP neighbor 11.0.0.105+179 is in Established state   11.0.0.105+179   True                         Established peer-address, state
+time                _instance-id                    _playbook-name    color hostname    message                                               peer-address     session_is_established_when_1 state
+----                ------------                    --------------    ----- --------    -------                                               ------------     ----------------------------- -----
+1542901645000000000 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 100.123.1.0 BGP neighbor 11.0.0.104+53942 is in Established state 11.0.0.104+53942 true                          Established
+1542901645000000000 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 100.123.1.0 BGP neighbor 11.0.0.103+55504 is in Established state 11.0.0.103+55504 true                          Established
+1542901645000000000 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 100.123.1.0 BGP neighbor 11.0.0.102+51849 is in Established state 11.0.0.102+51849 true                          Established
+1542901615000000000 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 100.123.1.0 BGP neighbor 11.0.0.104+53942 is in Established state 11.0.0.104+53942 true                          Established
+1542901615000000000 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 100.123.1.0 BGP neighbor 11.0.0.103+55504 is in Established state 11.0.0.103+55504 true                          Established
+1542901615000000000 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 100.123.1.0 BGP neighbor 11.0.0.102+51849 is in Established state 11.0.0.102+51849 true                          Established
+1542901585000000000 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 100.123.1.0 BGP neighbor 11.0.0.104+53942 is in Established state 11.0.0.104+53942 true                          Established
+1542901585000000000 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 100.123.1.0 BGP neighbor 11.0.0.103+55504 is in Established state 11.0.0.103+55504 true                          Established
+1542901585000000000 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 100.123.1.0 BGP neighbor 11.0.0.102+51849 is in Established state 11.0.0.102+51849 true                          Established
+1542901555000000000 ["bgp_using_netconf_intance_1"] bgp-using-netconf green 100.123.1.0 BGP neighbor 11.0.0.104+53942 is in Established state 11.0.0.104+53942 true                          Established
 >
 
 ```
 ```
-> use Group2_vmx103
-Using database Group2_vmx103
+> use Group2_vMX3
+Using database Group2_vMX3
 ```
 ```
 > show measurements
 name: measurements
 name
 ----
-Group2_vmx103.1.3.6.1.2.1.15.3
 bgp/check-bgp-state-using-snmp
 bgp/check-bgp-state-using-snmp/state
 >
@@ -173,44 +153,30 @@ bgp/check-bgp-state-using-snmp/state
 ```bgp``` is a healthbot topic.  
 ```check-bgp-state-using-snmp``` is a healthbot rule.  
 ```state``` is a trigger for the rule ```check-bgp-state-using-snmp```  
-```1.3.6.1.2.1.15.3``` is the OID used by the SNMP sensor in the rule ```check-bgp-state-using-snmp```  
 ```
-> select * from "Group2_vmx103.1.3.6.1.2.1.15.3" order by desc limit 6
-name: Group2_vmx103.1.3.6.1.2.1.15.3
-time                agent_host    bgpPeerAdminStatus bgpPeerConnectRetryInterval bgpPeerFsmEstablishedTime bgpPeerFsmEstablishedTransitions bgpPeerHoldTime bgpPeerHoldTimeConfigured bgpPeerIdentifier bgpPeerInTotalMessages bgpPeerInUpdateElapsedTime bgpPeerInUpdates bgpPeerKeepAlive bgpPeerKeepAliveConfigured bgpPeerLastError bgpPeerLocalAddr bgpPeerLocalPort bgpPeerMinASOriginationInterval bgpPeerMinRouteAdvertisementInterval bgpPeerNegotiatedVersion bgpPeerOutTotalMessages bgpPeerOutUpdates bgpPeerRemoteAddr bgpPeerRemoteAs bgpPeerRemotePort bgpPeerState host         index
-----                ----------    ------------------ --------------------------- ------------------------- -------------------------------- --------------- ------------------------- ----------------- ---------------------- -------------------------- ---------------- ---------------- -------------------------- ---------------- ---------------- ---------------- ------------------------------- ------------------------------------ ------------------------ ----------------------- ----------------- ----------------- --------------- ----------------- ------------ ----         -----
-1541155675000000000 10.49.102.151 2                  32                          1447578                   2                                90              90                        11.0.0.107        52788                  1447578                    4                30               30                                        11.0.0.103       179              1                               1                                    4                        52782                   3                 11.0.0.107        11              55136             6            26860d972993 11.0.0.107
-1541155675000000000 10.49.102.151 2                  32                          1447596                   2                                90              90                        11.0.0.101        52796                  1447596                    8                30               30                                        11.0.0.103       179              1                               1                                    4                        52792                   5                 11.0.0.101        11              56257             6            26860d972993 11.0.0.101
-1541155675000000000 10.49.102.151 2                  32                          1447596                   2                                90              90                        11.0.0.105        52690                  1447596                    4                30               30                                        11.0.0.103       179              1                               1                                    4                        52790                   4                 11.0.0.105        11              54421             6            26860d972993 11.0.0.105
-1541155675000000000 10.49.102.151 2                  32                          1447588                   2                                90              90                        11.0.0.106        52789                  1447587                    6                30               30                                        11.0.0.103       65401            1                               1                                    4                        52782                   4                 11.0.0.106        11              179               6            26860d972993 11.0.0.106
-1541155675000000000 10.49.102.151 2                  32                          1447596                   2                                90              90                        11.0.0.102        52796                  1447596                    9                30               30                                        11.0.0.103       179              1                               1                                    4                        52792                   5                 11.0.0.102        11              61076             6            26860d972993 11.0.0.102
-1541155675000000000 10.49.102.151 2                  32                          850568                    3                                90              90                        11.0.0.104        31024                  850568                     10               30               30                                        11.0.0.103       179              1                               1                                    4                        31012                   5                 11.0.0.104        11              63029             6            26860d972993 11.0.0.104
->
-
-```
-```
-> select * from "bgp/check-bgp-state-using-snmp" order by desc limit 6
 name: bgp/check-bgp-state-using-snmp
-time                _instance-id                 _playbook-name agent_host    bgpPeerRemoteAddr bgpPeerState host         index
-----                ------------                 -------------- ----------    ----------------- ------------ ----         -----
-1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.107        6            26860d972993 11.0.0.107
-1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.101        6            26860d972993 11.0.0.101
-1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.105        6            26860d972993 11.0.0.105
-1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.106        6            26860d972993 11.0.0.106
-1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.102        6            26860d972993 11.0.0.102
-1541155810000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.104        6            26860d972993 11.0.0.104
+time                _instance-id                 _playbook-name agent_host  bgpPeerRemoteAddr bgpPeerState host         index
+----                ------------                 -------------- ----------  ----------------- ------------ ----         -----
+1542901780000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.104        6            f82c006a29a1 11.0.0.104
+1542901780000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.102        6            f82c006a29a1 11.0.0.102
+1542901780000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.101        6            f82c006a29a1 11.0.0.101
+1542901765000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.104        6            f82c006a29a1 11.0.0.104
+1542901765000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.102        6            f82c006a29a1 11.0.0.102
+1542901765000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.101        6            f82c006a29a1 11.0.0.101
 >
 ```
 ```
 > select * from "bgp/check-bgp-state-using-snmp/state" order by desc limit 6
 name: bgp/check-bgp-state-using-snmp/state
-time                _instance-id                 _playbook-name agent_host    bgpPeerRemoteAddr bgpPeerState color host         index      message                                         session_is_established_when1 used_fields
-----                ------------                 -------------- ----------    ----------------- ------------ ----- ----         -----      -------                                         ---------------------------- -----------
-1541155872272673366 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.101        6            green 26860d972993 11.0.0.101 BGP neighbor 11.0.0.101 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
-1541155872272150999 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.102        6            green 26860d972993 11.0.0.102 BGP neighbor 11.0.0.102 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
-1541155872271501992 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.104        6            green 26860d972993 11.0.0.104 BGP neighbor 11.0.0.104 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
-1541155872268607571 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.105        6            green 26860d972993 11.0.0.105 BGP neighbor 11.0.0.105 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
-1541155872268144266 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.106        6            green 26860d972993 11.0.0.106 BGP neighbor 11.0.0.106 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
-1541155872265986602 ["bgp_using_snmp_intance_1"] bgp-using-snmp 10.49.102.151 11.0.0.107        6            green 26860d972993 11.0.0.107 BGP neighbor 11.0.0.107 is in ESTABLISHED state True                         bgpPeerRemoteAddr, bgpPeerState
+time                _instance-id                 _playbook-name agent_host  bgpPeerRemoteAddr bgpPeerState color host         index      message                                         session_is_established_when_1
+----                ------------                 -------------- ----------  ----------------- ------------ ----- ----         -----      -------                                         -----------------------------
+1542901803000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.104        6            green f82c006a29a1 11.0.0.104 BGP neighbor 11.0.0.104 is in ESTABLISHED state true
+1542901803000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.102        6            green f82c006a29a1 11.0.0.102 BGP neighbor 11.0.0.102 is in ESTABLISHED state true
+1542901803000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.101        6            green f82c006a29a1 11.0.0.101 BGP neighbor 11.0.0.101 is in ESTABLISHED state true
+1542901773000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.104        6            green f82c006a29a1 11.0.0.104 BGP neighbor 11.0.0.104 is in ESTABLISHED state true
+1542901773000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.102        6            green f82c006a29a1 11.0.0.102 BGP neighbor 11.0.0.102 is in ESTABLISHED state true
+1542901773000000000 ["bgp_using_snmp_intance_1"] bgp-using-snmp 100.123.1.2 11.0.0.101        6            green f82c006a29a1 11.0.0.101 BGP neighbor 11.0.0.101 is in ESTABLISHED state true
 >
+
+
 ```
