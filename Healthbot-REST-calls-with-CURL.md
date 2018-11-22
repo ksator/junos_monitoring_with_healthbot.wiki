@@ -22,13 +22,14 @@ $ curl -X GET "https://100.123.35.0:8080/api/v1/device/" -H "accept: application
 ```
 Add a new device update to the candidate configuration
 ```
-$ curl -X POST "https://100.123.35.0:8080/api/v1/device/vmx101/" -H  "accept: application/json" -H "Content-Type: application/json" -u jcluser:Juniper\!1 -d '{"authentication": {"password": {"password": "Embe1mpls", "username": "root"}}, "description": "vmx101", "device-id": "vmx101", "host": "10.49.126.63", "iAgent": {"port": 830}, "open-config": {"port": 32768}, "system-id": "vmx101:10.49.126.63"}' --insecure
+$ curl -X POST "https://100.123.35.0:8080/api/v1/device/vMX1/" -H  "accept: application/json" -H "Content-Type: application/json" -u jcluser:Juniper\!1 -d '{"authentication": {"password": {"password": "Juniper!1", "username": "jcluser"}}, "description": "vMX1", "device-id": "vMX1", "host": "100.123.1.0", "iAgent": {"port": 830}, "open-config": {"port": 32768}, "system-id": "vMX1"}' --insecure
+
 ```
 get the list of devices from the candidate configuration
 ```
 $ curl -X GET "https://100.123.35.0:8080/api/v1/device/?working=true" -H "accept: application/json" -H "Content-Type: application/json" -u jcluser:Juniper\!1 --insecure
 [
-  "vmx101"
+  "vMX1"
 ]
 ```
 get the devices details from the candidate configuration
@@ -39,19 +40,19 @@ $ curl -X GET "https://100.123.35.0:8080/api/v1/devices/?working=true" -H  "acce
     {
       "authentication": {
         "password": {
-          "password": "Embe1mpls",
-          "username": "root"
+          "password": "$9$UTiqPFnCBIc5QIcylLXUjHq.P5QF",
+          "username": "jcluser"
         }
       },
-      "device-id": "vmx101",
-      "host": "10.49.126.63",
+      "device-id": "vMX1",
+      "host": "100.123.1.0",
       "iAgent": {
         "port": 830
       },
       "open-config": {
         "port": 32768
       },
-      "system-id": "vmx101:10.49.126.63"
+      "system-id": "vMX1"
     }
   ]
 }
@@ -73,7 +74,7 @@ get the list of devices from the running configuration
 ```
 $ curl -X GET "https://100.123.35.0:8080/api/v1/device/" -H "accept: application/json" -H "Content-Type: application/json" -u jcluser:Juniper\!1 --insecure
 [
-  "vmx101"
+  "vMX1"
 ]
 ```
 get the devices details from running configuration
@@ -84,19 +85,19 @@ $ curl -X GET "https://100.123.35.0:8080/api/v1/devices/" -H  "accept: applicati
     {
       "authentication": {
         "password": {
-          "password": "Embe1mpls",
-          "username": "root"
+          "password": "$9$UTiqPFnCBIc5QIcylLXUjHq.P5QF",
+          "username": "jcluser"
         }
       },
-      "device-id": "vmx101",
-      "host": "10.49.126.63",
+      "device-id": "vMX1",
+      "host": "100.123.1.0",
       "iAgent": {
         "port": 830
       },
       "open-config": {
         "port": 32768
       },
-      "system-id": "vmx101:10.49.126.63"
+      "system-id": "vMX1"
     }
   ]
 }
@@ -124,7 +125,7 @@ curl -X GET "https://100.123.35.0:8080/api/v1/files/helper-files/" -H  "accept: 
 
 remove a device from the candidate configuration 
 ```
-$ curl -X DELETE "https://100.123.35.0:8080/api/v1/device/vmx101/" -u jcluser:Juniper\!1 --insecure
+$ curl -X DELETE "https://100.123.35.0:8080/api/v1/device/vMX1/" -u jcluser:Juniper\!1 --insecure
 ```
 Get the devices list from healthbot candidate configuration
 
@@ -142,7 +143,7 @@ get the devices list from running configuration
 $ curl -X GET "https://100.123.35.0:8080/api/v1/device/" -H "accept: application/json" -H "Content-Type: application/json" -u jcluser:Juniper\!1 --insecure
 
 [
-  "vmx101"
+  "vMX1"
 ]
 
 ```
