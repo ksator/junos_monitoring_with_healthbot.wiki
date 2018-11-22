@@ -1,5 +1,4 @@
-You will find below healthbot files (rules, playbooks, functions, tables and views)      
-We will also see below how to load these files to healthbot using CLI, GUI, API  
+We will see how to load files (rules, playbooks, functions, tables and views) to healthbot using CLI, GUI, API  
 
 # Files examples
 
