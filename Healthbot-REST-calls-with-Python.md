@@ -39,7 +39,8 @@ $ python ./configure_healthbot.py
 Run this command to verify you were able to configure Healthbot properly with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml).  
 This will collect configuration from Healthbot and print it.
 ```
-$ python ./audit_healthbot.py
+$ python ./audit_healthbot_configuration.py
+
 ```
 
 ## Delete healthbot configuration using Python
@@ -54,5 +55,5 @@ This will delete:
 
 This will also remove the tables and views listed in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)
 ```
-$ python ./delete_healthbot_configuration 
+$ python python ./delete_healthbot_configuration.py
 ```
