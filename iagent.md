@@ -17,10 +17,10 @@ $ vi  python_input.yml
 $ python ./configure_healthbot.py
 ```
 - so, healthbot is now configured with 
-  - devices ```vmx101``` to ```vmx107``` 
+  - devices ```vMX1``` to ```vMX7``` 
   - The rule ```check-bgp-state-using-netconf```. This rule uses an iagent sensor with the table and view ```bgp_sessions_state.yml```
   - The playbook ```bgp-using-netconf``` uses the rule ```check-bgp-state-using-netconf```
-  - The device group ```Group1``` is configured with devices ```vmx101``` to ```vmx107``` and with an instance of the playbook ```bgp-using-netconf```
+  - The device group ```Group1``` is configured with devices ```vMX1``` to ```vMX7``` and with an instance of the playbook ```bgp-using-netconf```
 
 # iagent troubleshooting
 
@@ -69,66 +69,65 @@ bgpView:
 ```
 root@8eb6358d7a9a:/# more /srv/pillar/top.sls 
 base:
+    Group1_vMX1:
+        - Group1_vMX1
 
-    Group1_vmx101:
-        - Group1_vmx101
+    Group1_vMX2:
+        - Group1_vMX2
 
-    Group1_vmx102:
-        - Group1_vmx102
+    Group1_vMX3:
+        - Group1_vMX3
 
-    Group1_vmx103:
-        - Group1_vmx103
+    Group1_vMX4:
+        - Group1_vMX4
 
-    Group1_vmx104:
-        - Group1_vmx104
+    Group1_vMX5:
+        - Group1_vMX5
 
-    Group1_vmx105:
-        - Group1_vmx105
+    Group1_vMX6:
+        - Group1_vMX6
 
-    Group1_vmx106:
-        - Group1_vmx106
-
-    Group1_vmx107:
-        - Group1_vmx107
-
+    Group1_vMX7:
+        - Group1_vMX7
 ```
 ```
 root@8eb6358d7a9a:/# ls /srv/pillar/        
-Group1_vmx101.sls  Group1_vmx103.sls  Group1_vmx105.sls  Group1_vmx107.sls
-Group1_vmx102.sls  Group1_vmx104.sls  Group1_vmx106.sls  top.sls
+Group1_vMX1.sls  Group1_vMX2.sls  Group1_vMX3.sls  Group1_vMX4.sls  Group1_vMX5.sls  Group1_vMX6.sls  Group1_vMX7.sls  top.sls
+
 ```
 ```
-root@8eb6358d7a9a:/# more /srv/pillar/Group1_vmx101.sls
+root@8eb6358d7a9a:/# more /srv/pillar/Group1_vMX1.sls
 proxy:
    proxytype: junos
-   host: 10.49.102.160
-   username: root
-   passwd: Embe1mpls
+   host: 100.123.1.0
+   username: jcluser
+   passwd: Juniper!1
    timeout: 300
+   port: 830
 
 ```
 ### SaltStack states 
 ```
 root@8eb6358d7a9a:/# more jfit/salt/top.sls
 base:
-  Group1_vmx101:
-        - Group1_vmx101*
-  Group1_vmx102:
-        - Group1_vmx102*
-  Group1_vmx103:
-        - Group1_vmx103*
-  Group1_vmx104:
-        - Group1_vmx104*
-  Group1_vmx105:
-        - Group1_vmx105*
-  Group1_vmx106:
-        - Group1_vmx106*
-  Group1_vmx107:
-        - Group1_vmx107*
+  Group1_vMX1:
+        - Group1_vMX1*
+  Group1_vMX2:
+        - Group1_vMX2*
+  Group1_vMX3:
+        - Group1_vMX3*
+  Group1_vMX4:
+        - Group1_vMX4*
+  Group1_vMX5:
+        - Group1_vMX5*
+  Group1_vMX6:
+        - Group1_vMX6*
+  Group1_vMX7:
+        - Group1_vMX7*
 
 ```  
 ```
-root@8eb6358d7a9a:/# more jfit/salt/Group1_vmx101__scheduler__bgp_sessions_state_bgpTable.sls
+root@8eb6358d7a9a:/# more jfit/salt/Group1_vMX1__scheduler__bgp_sessions_state_bgpTable.sls
 bgp_sessions_state.yml bgpTable:
   schedule.present:
     - function: iagent.run
@@ -140,22 +139,19 @@ bgp_sessions_state.yml bgpTable:
     - splay: 2
     - run_on_start: True
     - returner: iagent_influxdb
-    - return_config: Group1_vmx101
-
+    - return_config: Group1_vMX1
 ```
 ```
 root@8eb6358d7a9a:/# ls jfit/salt/
-Group1_vmx101__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx104__scheduler__bgp_sessions_state_bgpTable.sls  
-Group1_vmx107__scheduler__bgp_sessions_state_bgpTable.sls  top.sls  
-Group1_vmx102__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx105__scheduler__bgp_sessions_state_bgpTable.sls  
-Group1_vmx103__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vmx106__scheduler__bgp_sessions_state_bgpTable.sls  
-      
-```
+Group1_vMX1__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vMX4__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vMX7__scheduler__bgp_sessions_state_bgpTable.sls  top.sls
+Group1_vMX2__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vMX5__scheduler__bgp_sessions_state_bgpTable.sls  
+Group1_vMX3__scheduler__bgp_sessions_state_bgpTable.sls  Group1_vMX6__scheduler__bgp_sessions_state_bgpTable.sls  
+```      
 ### jobs currently scheduled 
 Run this command to list the jobs currently scheduled 
 ```
 root@8eb6358d7a9a:/# salt '*' schedule.list
-Group1_vmx103:
+Group1_vMX7:
     schedule:
       bgp_sessions_state.yml bgpTable:
         args:
@@ -167,12 +163,12 @@ Group1_vmx103:
         jid_include: true
         maxrunning: 1
         name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx103
+        return_config: Group1_vMX7
         returner: iagent_influxdb
         seconds: 15
         splay: 2
       enabled: true
-Group1_vmx107:
+Group1_vMX1:
     schedule:
       bgp_sessions_state.yml bgpTable:
         args:
@@ -184,12 +180,12 @@ Group1_vmx107:
         jid_include: true
         maxrunning: 1
         name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx107
+        return_config: Group1_vMX1
         returner: iagent_influxdb
         seconds: 15
         splay: 2
       enabled: true
-Group1_vmx106:
+Group1_vMX2:
     schedule:
       bgp_sessions_state.yml bgpTable:
         args:
@@ -201,12 +197,12 @@ Group1_vmx106:
         jid_include: true
         maxrunning: 1
         name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx106
+        return_config: Group1_vMX2
         returner: iagent_influxdb
         seconds: 15
         splay: 2
       enabled: true
-Group1_vmx101:
+Group1_vMX4:
     schedule:
       bgp_sessions_state.yml bgpTable:
         args:
@@ -218,12 +214,12 @@ Group1_vmx101:
         jid_include: true
         maxrunning: 1
         name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx101
+        return_config: Group1_vMX4
         returner: iagent_influxdb
         seconds: 15
         splay: 2
       enabled: true
-Group1_vmx104:
+Group1_vMX5:
     schedule:
       bgp_sessions_state.yml bgpTable:
         args:
@@ -235,12 +231,12 @@ Group1_vmx104:
         jid_include: true
         maxrunning: 1
         name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx104
+        return_config: Group1_vMX5
         returner: iagent_influxdb
         seconds: 15
         splay: 2
       enabled: true
-Group1_vmx102:
+Group1_vMX6:
     schedule:
       bgp_sessions_state.yml bgpTable:
         args:
@@ -252,12 +248,12 @@ Group1_vmx102:
         jid_include: true
         maxrunning: 1
         name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx102
+        return_config: Group1_vMX6
         returner: iagent_influxdb
         seconds: 15
         splay: 2
       enabled: true
-Group1_vmx105:
+Group1_vMX3:
     schedule:
       bgp_sessions_state.yml bgpTable:
         args:
@@ -269,7 +265,7 @@ Group1_vmx105:
         jid_include: true
         maxrunning: 1
         name: bgp_sessions_state.yml bgpTable
-        return_config: Group1_vmx105
+        return_config: Group1_vMX3
         returner: iagent_influxdb
         seconds: 15
         splay: 2
@@ -280,193 +276,154 @@ Run this command to list the keys
 ```
 root@8eb6358d7a9a:/# salt-key -L
 Accepted Keys:
-Group1_vmx101
-Group1_vmx102
-Group1_vmx103
-Group1_vmx104
-Group1_vmx105
-Group1_vmx106
-Group1_vmx107
+Group1_vMX1
+Group1_vMX2
+Group1_vMX3
+Group1_vMX4
+Group1_vMX5
+Group1_vMX6
+Group1_vMX7
 Denied Keys:
 Unaccepted Keys:
 Rejected Keys:
-
 ```
 ### Salt-proxy processes
 Run this command to see the Salt-proxy processes
 ```
 root@8eb6358d7a9a:/# ps -ef | grep salt-proxy
-root        31     1  0 11:03 ?        00:00:58 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx101 -d
-root        41     1  0 11:03 ?        00:00:59 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx102 -d
-root       120     1  0 11:03 ?        00:00:57 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx103 -d
-root       138     1  0 11:03 ?        00:00:58 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx104 -d
-root       152     1  0 11:03 ?        00:00:56 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx105 -d
-root       167     1  0 11:03 ?        00:00:57 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx106 -d
-root       209     1  0 11:03 ?        00:00:55 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vmx107 -d
+root        34     1  1 13:58 ?        00:00:11 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vMX1 -d
+root        65     1  1 13:58 ?        00:00:10 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vMX2 -d
+root        75     1  1 13:58 ?        00:00:09 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vMX3 -d
+root        90     1  1 13:58 ?        00:00:09 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vMX4 -d
+root       112     1  1 13:58 ?        00:00:08 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vMX5 -d
+root       125     1  1 13:58 ?        00:00:08 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vMX6 -d
+root       139     1  1 13:58 ?        00:00:08 /usr/bin/python /usr/local/bin/salt-proxy --proxyid=Group1_vMX7 -d
 
 ```
 ### master <-> proxies communication 
 Run this command to make sure the proxies are up and responding to the master. This is not an ICMP ping.
 ```
 root@8eb6358d7a9a:/# salt '*' test.ping
-Group1_vmx106:
+Group1_vMX7:
     True
-Group1_vmx107:
+Group1_vMX6:
     True
-Group1_vmx102:
+Group1_vMX5:
     True
-Group1_vmx104:
+Group1_vMX2:
     True
-Group1_vmx105:
+Group1_vMX1:
     True
-Group1_vmx103:
+Group1_vMX4:
     True
-Group1_vmx101:
+Group1_vMX3:
     True
-
 ```
 ### proxies <-> junos communication
 Run this command to make sure the proxies can communicate with Junos devices
 ```
 root@8eb6358d7a9a:/# salt '*' junos.cli "show chassis hardware"
-Group1_vmx103:
+Group1_vMX2:
     ----------
     message:
         Hardware inventory:
         Item             Version  Part number  Serial number     Description
-        Chassis                                VMXc65d           MX960
+        Chassis                                VM5B6A238173      VMX
         Midplane
-        Routing Engine 0                       e1fe9cec-d0       RE-VMX
+        Routing Engine 0                                         RE-VMX
         CB 0                                                     VMX SCB
-        CB 1                                                     VMX SCB
         FPC 0                                                    Virtual FPC
           CPU            Rev. 1.0 RIOT-LITE    BUILTIN
-          MIC 0                                                  Virtual 20x 1GE(LAN) SFP
-            PIC 0                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-            PIC 1                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-          MIC 1                                                  Virtual 4x 10GE(LAN) XFP
-            PIC 2                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
-            PIC 3                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
+          MIC 0                                                  Virtual
+            PIC 0                 BUILTIN      BUILTIN           Virtual
     out:
         True
-Group1_vmx107:
+Group1_vMX3:
     ----------
     message:
         Hardware inventory:
         Item             Version  Part number  Serial number     Description
-        Chassis                                VMX86d9           MX960
+        Chassis                                VM5BBCC0B520      VMX
         Midplane
-        Routing Engine 0                       e1fe9f08-d0       RE-VMX
+        Routing Engine 0                                         RE-VMX
         CB 0                                                     VMX SCB
-        CB 1                                                     VMX SCB
         FPC 0                                                    Virtual FPC
           CPU            Rev. 1.0 RIOT-LITE    BUILTIN
-          MIC 0                                                  Virtual 20x 1GE(LAN) SFP
-            PIC 0                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-            PIC 1                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-          MIC 1                                                  Virtual 4x 10GE(LAN) XFP
-            PIC 2                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
-            PIC 3                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
+          MIC 0                                                  Virtual
+            PIC 0                 BUILTIN      BUILTIN           Virtual
     out:
         True
-Group1_vmx104:
+Group1_vMX4:
     ----------
     message:
         Hardware inventory:
         Item             Version  Part number  Serial number     Description
-        Chassis                                VMXb6ba           MX960
+        Chassis                                VM5B6A238173      VMX
         Midplane
-        Routing Engine 0                       e1fe9d6e-d0       RE-VMX
+        Routing Engine 0                                         RE-VMX
         CB 0                                                     VMX SCB
-        CB 1                                                     VMX SCB
         FPC 0                                                    Virtual FPC
           CPU            Rev. 1.0 RIOT-LITE    BUILTIN
-          MIC 0                                                  Virtual 20x 1GE(LAN) SFP
-            PIC 0                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-            PIC 1                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-          MIC 1                                                  Virtual 4x 10GE(LAN) XFP
-            PIC 2                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
-            PIC 3                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
+          MIC 0                                                  Virtual
+            PIC 0                 BUILTIN      BUILTIN           Virtual
     out:
         True
-Group1_vmx105:
+Group1_vMX5:
     ----------
     message:
         Hardware inventory:
         Item             Version  Part number  Serial number     Description
-        Chassis                                VMXa69b           MX960
+        Chassis                                VM5AE25B176A      VMX
         Midplane
-        Routing Engine 0                       e1fe9dfa-d0       RE-VMX
+        Routing Engine 0                                         RE-VMX
         CB 0                                                     VMX SCB
-        CB 1                                                     VMX SCB
         FPC 0                                                    Virtual FPC
           CPU            Rev. 1.0 RIOT-LITE    BUILTIN
-          MIC 0                                                  Virtual 20x 1GE(LAN) SFP
-            PIC 0                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-            PIC 1                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-          MIC 1                                                  Virtual 4x 10GE(LAN) XFP
-            PIC 2                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
-            PIC 3                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
+          MIC 0                                                  Virtual
+            PIC 0                 BUILTIN      BUILTIN           Virtual
     out:
         True
-Group1_vmx102:
+Group1_vMX6:
     ----------
     message:
         Hardware inventory:
         Item             Version  Part number  Serial number     Description
-        Chassis                                VMXd67c           MX960
+        Chassis                                VM5BBCC0B520      VMX
         Midplane
-        Routing Engine 0                       e1fe9c60-d0       RE-VMX
+        Routing Engine 0                                         RE-VMX
         CB 0                                                     VMX SCB
-        CB 1                                                     VMX SCB
         FPC 0                                                    Virtual FPC
           CPU            Rev. 1.0 RIOT-LITE    BUILTIN
-          MIC 0                                                  Virtual 20x 1GE(LAN) SFP
-            PIC 0                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-            PIC 1                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-          MIC 1                                                  Virtual 4x 10GE(LAN) XFP
-            PIC 2                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
-            PIC 3                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
+          MIC 0                                                  Virtual
+            PIC 0                 BUILTIN      BUILTIN           Virtual
     out:
         True
-Group1_vmx106:
+Group1_vMX1:
     ----------
     message:
         Hardware inventory:
         Item             Version  Part number  Serial number     Description
-        Chassis                                VMX96f8           MX960
+        Chassis                                VM5B6A238173      VMX
         Midplane
-        Routing Engine 0                       e1fe9e7c-d0       RE-VMX
+        Routing Engine 0                                         RE-VMX
         CB 0                                                     VMX SCB
-        CB 1                                                     VMX SCB
         FPC 0                                                    Virtual FPC
           CPU            Rev. 1.0 RIOT-LITE    BUILTIN
-          MIC 0                                                  Virtual 20x 1GE(LAN) SFP
-            PIC 0                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-            PIC 1                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-          MIC 1                                                  Virtual 4x 10GE(LAN) XFP
-            PIC 2                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
-            PIC 3                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
+          MIC 0                                                  Virtual
+            PIC 0                 BUILTIN      BUILTIN           Virtual
     out:
         True
-Group1_vmx101:
+Group1_vMX7:
     ----------
     message:
         Hardware inventory:
         Item             Version  Part number  Serial number     Description
-        Chassis                                VMXe61f           MX960
+        Chassis                                VM5BBCC0B520      VMX
         Midplane
-        Routing Engine 0                       e1fe9b98-d0       RE-VMX
+        Routing Engine 0                                         RE-VMX
         CB 0                                                     VMX SCB
-        CB 1                                                     VMX SCB
         FPC 0                                                    Virtual FPC
-          CPU            Rev. 1.0 RIOT-LITE    BUILTIN
-          MIC 0                                                  Virtual 20x 1GE(LAN) SFP
-            PIC 0                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-            PIC 1                 BUILTIN      BUILTIN           Virtual 10x 1GE(LAN) SFP
-          MIC 1                                                  Virtual 4x 10GE(LAN) XFP
-            PIC 2                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
-            PIC 3                 BUILTIN      BUILTIN           Virtual 2x 10GE(LAN) XFP
+          CPU
     out:
         True
 
@@ -478,8 +435,8 @@ Run this command to watch the events bus.
 You should see the data collected from Junos devices by SaltStack.
 ```
 root@8eb6358d7a9a:/# salt-run state.event pretty=True
-salt/job/20181102085112629925/ret/Group1_vmx102 {
-    "_stamp": "2018-11-02T08:51:12.631546",
+salt/job/20181122142445854179/ret/Group1_vMX1   {
+    "_stamp": "2018-11-22T14:24:45.854809",
     "arg": [
         "bgpTable",
         "bgp_sessions_state.yml",
@@ -492,53 +449,32 @@ salt/job/20181102085112629925/ret/Group1_vmx102 {
         "bgp_sessions_state.yml",
         "/jfit/salt/_tables"
     ],
-    "id": "Group1_vmx102",
-    "jid": "20181102085112629925",
-    "pid": 45,
-    "ret_config": "Group1_vmx102",
+    "id": "Group1_vMX1",
+    "jid": "20181122142445854179",
+    "pid": 34,
+    "ret_config": "Group1_vMX1",
     "return": {
         "changes": {
-            "hostname": "10.49.102.157",
+            "hostname": "100.123.1.0",
             "out": true,
             "reply": {
-                "11.0.0.101+49922": {
-                    "flap_count": "9",
-                    "peer_address": "11.0.0.101+49922",
+                "11.0.0.102+51849": {
+                    "flap_count": "5",
+                    "peer_address": "11.0.0.102+51849",
                     "peer_as": "11",
                     "peer_state": "Established",
                     "peer_type": "Internal"
                 },
-                "11.0.0.103+179": {
-                    "flap_count": "1",
-                    "peer_address": "11.0.0.103+179",
+                "11.0.0.103+55504": {
+                    "flap_count": "5",
+                    "peer_address": "11.0.0.103+55504",
                     "peer_as": "11",
                     "peer_state": "Established",
                     "peer_type": "Internal"
                 },
-                "11.0.0.104+59203": {
-                    "flap_count": "1",
-                    "peer_address": "11.0.0.104+59203",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.105+179": {
-                    "flap_count": "0",
-                    "peer_address": "11.0.0.105+179",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.106+179": {
-                    "flap_count": "0",
-                    "peer_address": "11.0.0.106+179",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.107+50107": {
-                    "flap_count": "0",
-                    "peer_address": "11.0.0.107+50107",
+                "11.0.0.104+53942": {
+                    "flap_count": "6",
+                    "peer_address": "11.0.0.104+53942",
                     "peer_as": "11",
                     "peer_state": "Established",
                     "peer_type": "Internal"
@@ -569,11 +505,11 @@ salt/job/20181102085112629925/ret/Group1_vmx102 {
     },
     "schedule": "bgp_sessions_state.yml bgpTable",
     "success": true,
-    "tgt": "Group1_vmx102",
+    "tgt": "Group1_vMX1",
     "tgt_type": "glob"
 }
-salt/job/20181102085115436098/ret/Group1_vmx106 {
-    "_stamp": "2018-11-02T08:51:15.437705",
+salt/job/20181122142446186042/ret/Group1_vMX2   {
+    "_stamp": "2018-11-22T14:24:46.186711",
     "arg": [
         "bgpTable",
         "bgp_sessions_state.yml",
@@ -586,53 +522,32 @@ salt/job/20181102085115436098/ret/Group1_vmx106 {
         "bgp_sessions_state.yml",
         "/jfit/salt/_tables"
     ],
-    "id": "Group1_vmx106",
-    "jid": "20181102085115436098",
-    "pid": 167,
-    "ret_config": "Group1_vmx106",
+    "id": "Group1_vMX2",
+    "jid": "20181122142446186042",
+    "pid": 65,
+    "ret_config": "Group1_vMX2",
     "return": {
         "changes": {
-            "hostname": "10.49.102.140",
+            "hostname": "100.123.1.1",
             "out": true,
             "reply": {
-                "11.0.0.101+59901": {
+                "11.0.0.101+179": {
                     "flap_count": "0",
-                    "peer_address": "11.0.0.101+59901",
+                    "peer_address": "11.0.0.101+179",
                     "peer_as": "11",
                     "peer_state": "Established",
                     "peer_type": "Internal"
                 },
-                "11.0.0.102+53939": {
-                    "flap_count": "0",
-                    "peer_address": "11.0.0.102+53939",
+                "11.0.0.103+55811": {
+                    "flap_count": "17",
+                    "peer_address": "11.0.0.103+55811",
                     "peer_as": "11",
                     "peer_state": "Established",
                     "peer_type": "Internal"
                 },
-                "11.0.0.103+65401": {
-                    "flap_count": "1",
-                    "peer_address": "11.0.0.103+65401",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.104+60912": {
-                    "flap_count": "1",
-                    "peer_address": "11.0.0.104+60912",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.105+55522": {
-                    "flap_count": "0",
-                    "peer_address": "11.0.0.105+55522",
-                    "peer_as": "11",
-                    "peer_state": "Established",
-                    "peer_type": "Internal"
-                },
-                "11.0.0.107+57889": {
-                    "flap_count": "0",
-                    "peer_address": "11.0.0.107+57889",
+                "11.0.0.104+179": {
+                    "flap_count": "5",
+                    "peer_address": "11.0.0.104+179",
                     "peer_as": "11",
                     "peer_state": "Established",
                     "peer_type": "Internal"
@@ -663,9 +578,8 @@ salt/job/20181102085115436098/ret/Group1_vmx106 {
     },
     "schedule": "bgp_sessions_state.yml bgpTable",
     "success": true,
-    "tgt": "Group1_vmx106",
+    "tgt": "Group1_vMX2",
     "tgt_type": "glob"
 }
-
 ```
 
