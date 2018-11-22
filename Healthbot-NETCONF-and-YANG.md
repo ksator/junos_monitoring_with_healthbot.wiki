@@ -2,6 +2,7 @@ Healthbot uses MGD (management daemon) and a NETCONF server.
 Its data model is defined with YANG files.    
 
 In the below demo we will invoke the NETCONF service, and we will add new devices to Healthbot using NETCONF.  
+
 Note: NETCONF is currently not exposed outside Healthbot. I am invoking the NETCONF service from inside Healthbot. So this section is currently useless but still interesting.
 
 # connect to the MGD container
