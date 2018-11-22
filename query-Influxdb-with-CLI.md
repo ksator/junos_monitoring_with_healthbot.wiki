@@ -154,6 +154,7 @@ bgp/check-bgp-state-using-snmp/state
 ```check-bgp-state-using-snmp``` is a healthbot rule.  
 ```state``` is a trigger for the rule ```check-bgp-state-using-snmp```  
 ```
+> select * from "bgp/check-bgp-state-using-snmp" order by desc limit 6
 name: bgp/check-bgp-state-using-snmp
 time                _instance-id                 _playbook-name agent_host  bgpPeerRemoteAddr bgpPeerState host         index
 ----                ------------                 -------------- ----------  ----------------- ------------ ----         -----
