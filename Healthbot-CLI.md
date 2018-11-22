@@ -33,22 +33,22 @@ edit candidate configuration
 ```
 root@b0841c08522a> edit 
 ```
-copy and paste these lines to create the devices ```vmx103``` and ```vmx104```
+copy and paste these lines to create the devices ```vMX3``` and ```vMX4```
 ```
-set iceberg device vmx103 host 10.49.102.151
-set iceberg device vmx103 system-id vmx103
-set iceberg device vmx103 open-config port 32768
-set iceberg device vmx103 iAgent port 830
-set iceberg device vmx103 authentication password username root
-set iceberg device vmx103 authentication password password Embe1mpls
+set iceberg device vMX3 host 100.123.1.2
+set iceberg device vMX3 system-id vMX3
+set iceberg device vMX3 open-config port 32768
+set iceberg device vMX3 iAgent port 830
+set iceberg device vMX3 authentication password username jcluser
+set iceberg device vMX3 authentication password password Juniper!1
 ```
 ```
-set iceberg device vmx104 host 10.49.102.148
-set iceberg device vmx104 system-id vmx104
-set iceberg device vmx104 open-config port 32768
-set iceberg device vmx104 iAgent port 830
-set iceberg device vmx104 authentication password username root
-set iceberg device vmx104 authentication password password Embe1mpls
+set iceberg device vMX4 host 100.123.1.3
+set iceberg device vMX4 system-id vMX4
+set iceberg device vMX4 open-config port 32768
+set iceberg device vMX4 iAgent port 830
+set iceberg device vMX4 authentication password username jcluser
+set iceberg device vMX4 authentication password password Juniper!1
 ```
 copy and paste these lines to add the rule ```check-bgp-state-using-snmp``` to the topic ```bgp```  
 - the rule ```check-bgp-state-using-snmp``` uses SNMP to monitor bgp sessions state.  
@@ -79,14 +79,14 @@ set iceberg playbook bgp-using-snmp description "playbook to monitor bgp using s
 set iceberg playbook bgp-using-snmp synopsis "playbook to monitor bgp using snmp"
 ```
 copy and paste these lines to add the group ```Group2```  
-- this will create the ```Group2``` with the devices ```vmx103``` and ```vmx103```    
+- this will create the ```Group2``` with the devices ```vMX3``` and ```vMX4```    
 - This will also instanciate the playbook ```bgp-using-snmp``` for this group.  
 
 ```
 
 set iceberg device-group Group2 description Group2
-set iceberg device-group Group2 devices vmx103
-set iceberg device-group Group2 devices vmx104
+set iceberg device-group Group2 devices vMX3
+set iceberg device-group Group2 devices vMX4
 set iceberg device-group Group2 playbooks bgp-using-snmp
 set iceberg device-group Group2 variable bgp_using_snmp_intance_1 bgp-using-snmp bgp/check-bgp-state-using-snmp
 
@@ -150,9 +150,9 @@ root@b0841c08522a# show | compare
 +       synopsis "playbook to monitor bgp using snmp";
 +   }
 [edit iceberg]
-+   device vmx103 {
++   device vMX3 {
 +       host 10.49.102.151;
-+       system-id vmx103;
++       system-id vMX3;
 +       open-config {
 +           port 32768;
 +       }
@@ -166,9 +166,9 @@ root@b0841c08522a# show | compare
 +           }
 +       }
 +   }
-+   device vmx104 {
++   device vMX4 {
 +       host 10.49.102.148;
-+       system-id vmx104;
++       system-id vMX4;
 +       open-config {
 +           port 32768;
 +       }
@@ -184,7 +184,7 @@ root@b0841c08522a# show | compare
 +   }
 +   device-group Group2 {
 +       description Group2;
-+       devices [ vmx103 vmx104 ];
++       devices [ vMX3 vMX4 ];
 +       playbooks bgp-using-snmp;
 +       variable bgp_using_snmp_intance_1 bgp-using-snmp bgp/check-bgp-state-using-snmp;
 +   }
@@ -197,11 +197,11 @@ commit the candidate configuration
 ```
 root@b0841c08522a# commit and-quit
 ```
-display device ```vmx3``` configuration in text format 
+display device ```vMX3``` configuration in text format 
 ```
-root@b0841c08522a> show configuration iceberg device vmx103
+root@b0841c08522a> show configuration iceberg device vMX3
 host 10.49.102.151;
-system-id vmx103;
+system-id vMX3;
 open-config {
     port 32768;
 }
