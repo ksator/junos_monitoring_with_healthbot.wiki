@@ -28,7 +28,8 @@ $ jupyter --version
 
 ### install the ```requests``` python library
 
-This repository has a notebook [healthbot.ipynb](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/healthbot.ipynb) that contains a basic healthbot REST API demo using live python code (using the python module ```requests```).   
+This repository has a notebook [healthbot.ipynb](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/healthbot.ipynb) that contains live python code making rest calls to healthbot (using the python module ```requests```).  
+
 run this command on ubuntu to install the ```requests``` python library
 ```
 $ pip install requests
