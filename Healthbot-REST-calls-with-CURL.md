@@ -104,9 +104,8 @@ $ curl -X GET "https://100.123.35.0:8080/api/v1/devices/" -H  "accept: applicati
 ```
 ## Tables and views - Add a table to healthbot
 
-
 ```
-ls tables_and_views
+$ ls tables_and_views
 ```
 add a table to healthbot
 ```
