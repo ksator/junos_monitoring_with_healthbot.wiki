@@ -19,7 +19,7 @@ It describes some of the heathbot components.
 
 #### IP addresses 
 
-Here are the management ip addresses I am using my scripts.  
+Here are the management ip addresses I am using in my scripts.  
 Update the scripts to use the management ip addresses of your lab.  
 You can use less Junos devices if you want.  
 
