@@ -21,7 +21,7 @@ It describes some of the heathbot components.
 
 Here are the management ip addresses I am using in my scripts.  
 Update the scripts to use the management ip addresses of your lab.  
-You can use less Junos devices if you want.  
+You can use less Junos devices if you want (you need at least 2 devices to test protocols).    
 
 | Device        | Management IP address           |
 | ------------- |:-------------:| 
