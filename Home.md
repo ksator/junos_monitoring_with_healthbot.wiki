@@ -6,6 +6,11 @@ You can use Healthbot to:
  - store the data collected  
  - process the data collected
 
+## About this repository
+
+This repository has healthbot automation examples and healthbot configuration examples.  
+It describes some of the heathbot components.  
+
 ## About the lab
 
 #### Building blocks 
