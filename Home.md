@@ -9,10 +9,14 @@ You can use Healthbot to:
 ## About the lab
 
 #### Building blocks 
-- Junos devices (VMX)
+- Junos devices 
 - One Ubuntu VM (16.04) with healthbot (1.0)
 
 #### IP addresses 
+
+Here are the management ip addresses I am using my scripts.  
+Update the scripts to use the management ip addresses of your lab.  
+You can use less Junos devices if you want.  
 
 | Device        | Management IP address           |
 | ------------- |:-------------:| 
