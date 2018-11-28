@@ -19,7 +19,7 @@ It describes some of the heathbot components.
 - Junos devices 
 - One Ubuntu VM (16.04) with healthbot (1.0)
 
-#### IP addresses 
+#### Management IP addresses 
 
 Here are the management ip addresses I am using in my scripts.  
 Update the scripts to use the management ip addresses of your lab.  
@@ -35,6 +35,11 @@ You can use less Junos devices if you want (you need at least 2 devices to test 
 | vMX5      | 100.123.1.4   |
 | vMX6      | 100.123.1.5   |
 | vMX7      | 100.123.1.6   |
+
+#### Topology
+
+![topology.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/topology.png)  
+
 
 ## Instructions
 
