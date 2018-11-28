@@ -38,7 +38,5 @@ You can use less Junos devices if you want (you need at least 2 devices to test 
 
 - Download Healthbot https://support.juniper.net/support/downloads/  
 - Install Healthbot  
-- clone this repository ```git clone https://github.com/ksator/junos_monitoring_with_healthbot.git```
+- clone this repository
 - Visit the repository wiki
-
-- Visit the wiki pages  
