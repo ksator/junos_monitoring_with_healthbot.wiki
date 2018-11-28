@@ -38,6 +38,8 @@ You can use less Junos devices if you want (you need at least 2 devices to test 
 
 #### Topology
 
+You can use less Junos devices if you want (you need at least 2 devices to test protocols).  
+
 ![topology.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/topology.png)  
 
 
