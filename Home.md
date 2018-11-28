@@ -36,4 +36,6 @@ You can use less Junos devices if you want (you need at least 2 devices to test 
 
 ## Instructions
 
-Visit the wiki pages 
+- Download Healthbot https://support.juniper.net/support/downloads/  
+- Install Heathbot  
+- Visit the wiki pages  
