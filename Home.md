@@ -15,7 +15,8 @@ It describes some of the heathbot components.
 
 ## About the lab
 
-#### Building blocks 
+#### Building blocks   
+You will need:  
 - Junos devices 
 - One Ubuntu VM (16.04) with healthbot (1.0)
 
