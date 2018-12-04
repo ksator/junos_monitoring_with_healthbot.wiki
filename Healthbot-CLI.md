@@ -4,7 +4,7 @@ The data model is Healthbot specific. It is described in YANG.
 
 # Healthbot configuration using CLI end to end demo
 
-This demo will monitor BGP sessions state.
+This demo will monitor BGP sessions state using SNMP. 
 
 we will use Healthbot CLI to:
 - create devices
