@@ -24,7 +24,7 @@ configured device vMX6
 configured device vMX7
 ```
 The generated junos configuration files are saved in the directory configure_junos.
-This includes SNMP, BGP, and interfaces configuration.
+This includes BGP, interfaces configuration, SNMP, gPRC, ...
 ```
 $ ls configure_junos
 ```
