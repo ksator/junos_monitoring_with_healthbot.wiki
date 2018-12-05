@@ -17,5 +17,5 @@ It describes some of the heathbot components.
 
 - Download Healthbot https://support.juniper.net/support/downloads/  
 - Install Healthbot  
-- clone this repository
-- Visit the repository wiki
+- clone this repository ```git clone https://github.com/ksator/junos_monitoring_with_healthbot.git```
+- Visit the repository wiki https://github.com/ksator/junos_monitoring_with_healthbot/wiki
