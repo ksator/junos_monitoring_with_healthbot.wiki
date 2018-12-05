@@ -63,5 +63,5 @@ This will delete:
 
 This will also remove the tables and views listed in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)
 ```
-$ python python ./delete_healthbot_configuration.py
+$ python ./delete_healthbot_configuration.py
 ```
