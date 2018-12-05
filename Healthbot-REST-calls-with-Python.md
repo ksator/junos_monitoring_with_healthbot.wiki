@@ -24,7 +24,7 @@ $ vi  python_input.yml
 
 Run this command to configure healthbot with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)  
 This will add an end to end configuration:  
-   - tables and views
+   - tables and views for BGP
    - devices
    - topics and rules to monitor BGP using 
      - SNMP
