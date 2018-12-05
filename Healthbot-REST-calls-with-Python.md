@@ -22,7 +22,7 @@ $ vi  python_input.yml
 
 ## configure healthbot using Python
 
-The python script [configure_healthbot.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/masterconfigure_healthbot.py) configures healthbot with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)  
+The python script [configure_healthbot.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/configure_healthbot.py) configures healthbot with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)  
 It adds an end to end configuration:  
    - devices (```vMX1``` to ```vMX7```)
    - A topic (```bgp```) and rules to monitor BGP using 
@@ -37,7 +37,7 @@ It adds an end to end configuration:
      - ```Group1``` with devices ```vMX1``` to ```vMX7``` and an instance of playbook ```bgp-using-netconf```
      - ```Group2``` with devices ```vMX3``` and ```vMX4``` and an instance of playbook ```bgp-using-snmp```
 
-Run this command to execute the The python script [configure_healthbot.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/masterconfigure_healthbot.py)
+Run this command to execute the The python script [configure_healthbot.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/configure_healthbot.py)
    
 ```
 $ python ./configure_healthbot.py
