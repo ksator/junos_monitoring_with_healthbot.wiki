@@ -28,7 +28,7 @@ You can use less Junos devices if you want (you need at least 2 devices to test 
 
 ## Junos version
 
-In order to collect data from Junos using openconfig telemetry, the devices require the packages Junos packages ```openconfig``` and ```network agent```
+In order to collect data from Junos using openconfig telemetry, the devices require the Junos packages ```openconfig``` and ```network agent```
 
 ```
 jcluser@vMX1> show version | match "Junos:|openconfig|na telemetry"
