@@ -1,6 +1,6 @@
 We will use Ansible to interact with Healthbot.  
 
-[This Ansible playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/pb_configure_healthbot.yml):
+This Ansible playbook [pb_configure_healthbot.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/pb_configure_healthbot.yml):
 - generates healthbot configuration for new devices 
 - load this configuration on healthbot
 - commit this changeset on healthbot
