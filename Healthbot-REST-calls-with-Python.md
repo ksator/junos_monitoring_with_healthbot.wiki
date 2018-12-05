@@ -32,7 +32,7 @@ This will add an end to end configuration:
    - playbooks
      - ```bgp-using-netconf``` uses the rule ```check-bgp-state-using-netconf```
      - ```bgp-using-snmp``` uses the rule ```check-bgp-state-using-snmp```
-   - notifications
+   - webhook notifications 
    - device-groups 
      - ```Group1``` with devices ```vMX1``` to ```vMX7``` and an instance of playbook ```bgp-using-netconf```
      - ```Group2``` with devices ```vMX3``` and ```vMX4``` and an instance of playbook ```bgp-using-snmp```
