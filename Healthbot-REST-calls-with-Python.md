@@ -26,7 +26,9 @@ Run this command to configure healthbot with the details described in the file [
 This will add an end to end configuration:  
    - tables and views
    - devices
-   - topics and rules 
+   - topics and rules to monitor BGP using 
+     - SNMP
+     - NETCONF
    - playbooks 
    - notifications
    - device-groups (including playbook instances)
