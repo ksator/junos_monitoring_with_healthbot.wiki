@@ -22,8 +22,8 @@ $ vi  python_input.yml
 
 ## configure healthbot using Python
 
-Run this command to configure healthbot with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)  
-This will add an end to end configuration:  
+The python script [configure_healthbot.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/masterconfigure_healthbot.py) configures healthbot with the details described in the file [python_input.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/python_input.yml)  
+It adds an end to end configuration:  
    - devices (```vMX1``` to ```vMX7```)
    - A topic (```bgp```) and rules to monitor BGP using 
      - snmp (rule ```check-bgp-state-using-snmp```)
@@ -36,6 +36,8 @@ This will add an end to end configuration:
    - device-groups 
      - ```Group1``` with devices ```vMX1``` to ```vMX7``` and an instance of playbook ```bgp-using-netconf```
      - ```Group2``` with devices ```vMX3``` and ```vMX4``` and an instance of playbook ```bgp-using-snmp```
+
+Run this command to execute the The python script [configure_healthbot.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/masterconfigure_healthbot.py)
    
 ```
 $ python ./configure_healthbot.py
