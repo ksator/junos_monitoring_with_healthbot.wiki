@@ -35,8 +35,6 @@ This script uses:
 - the variables [junos.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/configure_junos/junos.yml) 
 
 It generates the junos configuration for each device and load the junos configuration on devices.  
-The generated junos configuration files are saved in the directory [configure_junos](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/configure_junos).  
-This includes SNMP, BGP, and interfaces configuration.    
  
 
 Install the requirements: 
@@ -55,6 +53,8 @@ configured device vMX5
 configured device vMX6
 configured device vMX7
 ```
+The generated junos configuration files are saved in the directory configure_junos.
+This includes SNMP, BGP, and interfaces configuration.
 ```
 $ ls configure_junos
 ```
