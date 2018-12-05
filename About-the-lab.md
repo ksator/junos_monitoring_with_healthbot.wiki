@@ -26,7 +26,7 @@ You can use less Junos devices if you want (you need at least 2 devices to test 
 
 ![topology.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/topology.png)  
 
-## Configure the lab
+## Configure Junos devices
 
 we will the python script [configure_junos.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/configure_junos.py) to configure the lab.
 
