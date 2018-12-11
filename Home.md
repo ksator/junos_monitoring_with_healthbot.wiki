@@ -13,16 +13,18 @@ It describes some of the heathbot components.
 
 - Install Docker (Docker is required before to install Healthbot)
 - Download Healthbot from https://support.juniper.net/support/downloads/  
-- Install Healthbot 
-  - example with ```healthbot-1.0.0.tar.gz``` file
-   ```
-   $ tar xvf healthbot-1.0.0.tar.gz
-   $ cd healthbot-1.0.0
-   $ sudo ./install
-   ```
+- Install Healthbot  
+  Example with ```healthbot-1.0.0.tar.gz``` file
+  ```
+  $ tar xvf healthbot-1.0.0.tar.gz
+  $ cd healthbot-1.0.0
+  $ sudo ./install
+  ```
 
 - Start Healthbot
-  - ```$ healthbot start```  
+  ```
+  $ healthbot start
+  ```  
 - clone this repository
    ```
    $ cd 
