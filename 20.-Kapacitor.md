@@ -5,6 +5,8 @@ You can use Heathbot to:
 
 Kapacitor is a data processing engine.  
 
+This wiki page can be useful for troubleshooting purpose.  
+
 # list Kapacitor containers
 Healthbot uses Kapacitor containers.  
 Run this command on healthbot to list Kapacitor containers
