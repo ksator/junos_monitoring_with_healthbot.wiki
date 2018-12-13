@@ -43,7 +43,7 @@ $ pyang openconfig-bgp.yang
 $ pyang openconfig-interfaces.yang 
 ```
 
-# Generate a tree representation of YANG models for quick visualization
+# Generate a tree representation of YANG modules for quick visualization
 
 ```
 $ pyang -f tree openconfig-bgp.yang 
