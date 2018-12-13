@@ -33,6 +33,8 @@ tcp4       0      0  *.830                                         *.*          
 
 # iagent troubleshooting
 
+This section can be useful for troubleshooting purpose.  
+
 ## Start a shell session in an iagent container
 
 ssh to healthbot and run this command to list iagent containers
