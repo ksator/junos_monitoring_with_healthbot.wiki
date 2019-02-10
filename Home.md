@@ -1,6 +1,7 @@
 Welcome to the wiki!
 
 [Lab description](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Lab-description)  
+[About Healthbot](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/About-Healthbot)  
 [About this repository](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/About-this-repository)  
 [Junos packages](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Junos-packages)  
 [Openconfig yang modules](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Openconfig-yang-modules)  
