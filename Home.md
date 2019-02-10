@@ -1,4 +1,4 @@
-Welcome to the wiki!
+Welcome to the wiki of this awesome project!
 
 [About Healthbot](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/About-HealthBot)  
 [About this repository](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/About-this-repository)  
@@ -27,8 +27,5 @@ Welcome to the wiki!
 [Cross devices correlation and closed loop automation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Cross-devices-correlation-and-closed-loop-automation)  
 [Webhook notifications](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/webhook-notifications)  
 [Jtimon troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Jtimon-troubleshooting)  
-
-
-
 
 
