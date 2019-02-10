@@ -35,19 +35,19 @@ The rule [check-bgp-routes.rule]() monitors the number of bgp prefixes uing Open
 
 ## Basic closed loop automation: 
 
-The rule [enforce-interfaces-state.rule]() monitors interfaces status using openconfig, and in case one of these interfaces is disabled, it re-enabled it (closed loop automation) 
+The rule [enforce-interfaces-state.rule]() monitors interfaces status using openconfig, and in case one of these interfaces is disabled, it re-enabled it (**closed loop automation**) 
 
-## Cross devices corelation and closed loop automation:
+## Cross devices correlation and closed loop automation:
 
 The rule [collect-interfaces-mtu.rule]() uses openconfig to collect interfaces mtu and update the database with this.  
 
-The rule [compare-interfaces-mtu.rule]() queries the database updated by the rule [collect-interfaces-mtu.rule](), compares the mtu of 2 connected interfaces (cross devices corelation), and in case of mismacth, it changes the junos configuration (closed loop automation) to enforce the same mtu across the 2 connected interfaces  
+The rule [compare-interfaces-mtu.rule]() queries the database updated by the rule [collect-interfaces-mtu.rule](), compares the mtu of 2 connected interfaces (**cross devices correlation**), and in case of mismacth, it changes the junos configuration (**closed loop automation**) to enforce the same mtu across the 2 connected interfaces  
 
 ## Machine learning: 
 
-The rule [check-bgp-routes-with-3-sigma.rule]() use Openconfig to monitor the number of bgp prefixes and uses 3 sigma machine learning algorithm to indicated if the current value is normal or not.  
+The rule [check-bgp-routes-with-3-sigma.rule]() use Openconfig to monitor the number of bgp prefixes and uses **3 sigma** **machine learning** algorithm to indicated if the current value is normal or not.  
 
-The rule [check-bgp-routes-with-k-means.rule]() use Openconfig to monitor the number of bgp prefixes uing Openconfig and uses k-means machine learning algorithm to indicated if the current value is normal or not.  
+The rule [check-bgp-routes-with-k-means.rule]() use Openconfig to monitor the number of bgp prefixes uing Openconfig and uses **k-means** **machine learning** algorithm to indicated if the current value is normal or not.  
 
 
 The rule [monitor-interfaces-errors-using-openconfig.rule]  
