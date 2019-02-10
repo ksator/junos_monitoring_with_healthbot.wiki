@@ -8,12 +8,16 @@ This setup is using an older Junos release, so it is required to install these t
 
 Download these two packages from Juniper website and save them in your local directory.    
 
-we will execute the python script [upgrade_junos.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/upgrade_junos.py) to add these two packages to the Junos devices
+we will execute the python script [upgrade_junos.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/upgrade_junos.py) to add these two packages to the Junos devices indicated in this [inventory.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/inventory.yml) file   
 
 Install the requirements:
 ```
 $ sudo apt install python-pip
 $ pip install junos-eznc
+```
+Update the devices inventory: 
+```
+$ vi inventory.yml
 ```
 Run this command to execute the python script [upgrade_junos.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/upgrade_junos.py)
 ```
