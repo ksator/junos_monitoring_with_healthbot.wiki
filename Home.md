@@ -7,6 +7,7 @@ Welcome to the wiki!
 [Openconfig yang modules](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Openconfig-yang-modules)  
 [YANG modules validation and tree representation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/YANG-modules-validation-and-tree-representation)  
 [Junos configuration](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Junos-configuration)  
+[HealthBot installation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/HealthBot-installation)  
 [Healthbot building blocks](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Healthbot-building-blocks)  
 [Healthbot CLI](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Healthbot-CLI)  
 [Healthbot NETCONF and YANG](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Healthbot-NETCONF-and-YANG)  
