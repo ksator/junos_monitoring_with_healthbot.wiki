@@ -1,4 +1,4 @@
-This repository has HealthBot configuration examples and healthbot automation examples.  
+This repository has HealthBot configuration examples and HealthBot automation examples.  
 It describes some of the HeathBot components.  
 
 - clone this repository
