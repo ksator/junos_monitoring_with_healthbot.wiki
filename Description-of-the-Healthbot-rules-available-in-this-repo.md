@@ -56,9 +56,9 @@ The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitorin
 
 ## Machine learning: 
 
-The rule [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) use Openconfig to monitor the number of bgp prefixes and uses **3 sigma** **machine learning** algorithm to indicated if the current value is normal or not.  
+The rule [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) use Openconfig to monitor the number of bgp prefixes received and uses **3 sigma** **machine learning** algorithm to indicated if the current value is normal or not.  
 
-The rule [check-bgp-routes-with-k-means.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) use Openconfig to monitor the number of bgp prefixes uing Openconfig and uses **k-means** **machine learning** algorithm to indicated if the current value is normal or not.  
+The rule [check-bgp-routes-with-k-means.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) use Openconfig to monitor the number of bgp prefixes received uing Openconfig and uses **k-means** **machine learning** algorithm to indicated if the current value is normal or not.  
 
 
 The rule [monitor-interfaces-errors-using-openconfig.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/monitor-interfaces-errors-using-openconfig.rule)  
