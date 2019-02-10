@@ -9,6 +9,7 @@ Welcome to the wiki of this awesome project!
 [Junos configuration](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Junos-configuration)  
 [HealthBot installation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/HealthBot-installation)  
 [Healthbot building blocks](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Healthbot-building-blocks)  
+[Description of the Healthbot rules available in this repo](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Description-of-the-Healthbot-rules-available-in-this-repo)  
 [Healthbot CLI](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Healthbot-CLI)  
 [Healthbot NETCONF and YANG](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Healthbot-NETCONF-and-YANG)  
 [Healthbot files management (rules, playbooks) with CLI](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Healthbot-files-management-(rules,-playbooks)-with-CLI)  
