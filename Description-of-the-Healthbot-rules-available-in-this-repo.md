@@ -12,55 +12,55 @@ As example: to continously checking if bgp sessions are established, ...
 
 #### Product name and software version analyzer 
 
-The rule [check-system-info.rule]() uses netconf to collect devices details and indicates if the product name and Junos version are the ones we expected or not  
+The rule [check-system-info.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-system-info.rule) uses netconf to collect devices details and indicates if the product name and Junos version are the ones we expected or not  
 
-The rule [check-hw-sw.rule]() uses netconf collect devices details and indicates if the product name and Junos version are are the ones we expected or not  
+The rule [check-hw-sw.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-hw-sw.rule) uses netconf collect devices details and indicates if the product name and Junos version are are the ones we expected or not  
 
 So the two rules aboves achieve the same thing, using differents netconf rpc.  
 
 #### OSPF
 
-The rule [check-ospf-state-using-netconf.rule]() monitors ospf state using netconf  
+The rule [check-ospf-state-using-netconf.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-ospf-state-using-netconf.rule) monitors ospf state using netconf  
 
-The rule [check-ospf-state-using-snmp.rule]() monitors ospf state using snmp  
+The rule [check-ospf-state-using-snmp.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-ospf-state-using-snmp.rule) monitors ospf state using snmp  
 
 #### Interfaces
 
-The rule [check-interfaces-status-using-snmp.rule]() monitors interfaces status using snmp   
+The rule [check-interfaces-status-using-snmp.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-interfaces-status-using-snmp.rule) monitors interfaces status using snmp   
 
-The rule [check-interfaces-status-using-openconfig.rule]() monitors interfaces status using openconfig  
+The rule [check-interfaces-status-using-openconfig.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-interfaces-status-using-openconfig.rule) monitors interfaces status using openconfig  
 
-The rule [check-interfaces-description.rule]() uses openconfig indicated which interfaces has no description configured   
+The rule [check-interfaces-description.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-interfaces-description.rule) uses openconfig indicated which interfaces has no description configured   
 
 #### BGP
 
-The rule [check-bgp-state-using-netconf.rule]() monitors bgp state using netconf  
+The rule [check-bgp-state-using-netconf.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-netconf.rule) monitors bgp state using netconf  
 
-The rule [check-bgp-state-using-snmp.rule]() monitors bgp state using snmp  
+The rule [check-bgp-state-using-snmp.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-snmp.rule) monitors bgp state using snmp  
 
-The rule [check-bgp-state-using-openconfig.rule]() monitors bgp state using openconfig with recent Junos releases  
+The rule [check-bgp-state-using-openconfig.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule) monitors bgp state using openconfig with recent Junos releases  
 
-The rule [check-bgp-state-using-openconfig-bgp-path.rule  ]() monitors bgp state using openconfig with old Junos releases  
+The rule [check-bgp-state-using-openconfig-bgp-path.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig-bgp-path.rule) monitors bgp state using openconfig with old Junos releases  
 
-The rule [check-bgp-routes.rule]() monitors the number of bgp prefixes using Openconfig  
+The rule [check-bgp-routes.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes.rule) monitors the number of bgp prefixes using Openconfig  
 
 ## Basic closed loop automation: 
 
-The rule [enforce-interfaces-state.rule]() monitors interfaces status using openconfig, and in case one of these interfaces is disabled, it re-enabled it (**closed loop automation**) 
+The rule [enforce-interfaces-state.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/enforce-interfaces-state.rule) monitors interfaces status using openconfig, and in case one of these interfaces is disabled, it re-enabled it (**closed loop automation**) 
 
 ## Cross devices correlation and closed loop automation:
 
-The rule [collect-interfaces-mtu.rule]() uses openconfig to collect interfaces mtu and update the database with this.  
+The rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule) uses openconfig to collect interfaces mtu and update the database with this.  
 
-The rule [compare-interfaces-mtu.rule]() queries the database updated by the rule [collect-interfaces-mtu.rule](), compares the mtu of 2 connected interfaces (**cross devices correlation**), and in case of mismacth, it changes the junos configuration (**closed loop automation**) to enforce the same mtu across the 2 connected interfaces  
+The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) queries the database updated by the rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule), compares the mtu of 2 connected interfaces (**cross devices correlation**), and in case of mismacth, it changes the junos configuration (**closed loop automation**) to enforce the same mtu across the 2 connected interfaces  
 
 ## Machine learning: 
 
-The rule [check-bgp-routes-with-3-sigma.rule]() use Openconfig to monitor the number of bgp prefixes and uses **3 sigma** **machine learning** algorithm to indicated if the current value is normal or not.  
+The rule [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) use Openconfig to monitor the number of bgp prefixes and uses **3 sigma** **machine learning** algorithm to indicated if the current value is normal or not.  
 
-The rule [check-bgp-routes-with-k-means.rule]() use Openconfig to monitor the number of bgp prefixes uing Openconfig and uses **k-means** **machine learning** algorithm to indicated if the current value is normal or not.  
+The rule [check-bgp-routes-with-k-means.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) use Openconfig to monitor the number of bgp prefixes uing Openconfig and uses **k-means** **machine learning** algorithm to indicated if the current value is normal or not.  
 
 
-The rule [monitor-interfaces-errors-using-openconfig.rule]  
-The rule [bgp-flap-detection-using-netconf.rule]  
+The rule [monitor-interfaces-errors-using-openconfig.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/monitor-interfaces-errors-using-openconfig.rule)  
+The rule [bgp-flap-detection-using-netconf.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/bgp-flap-detection-using-netconf.rule)  
 
