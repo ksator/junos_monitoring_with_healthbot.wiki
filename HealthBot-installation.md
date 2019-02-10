@@ -16,6 +16,6 @@ The content of this repository has been tested with healthbot version 1.0.0 and 
   ```  
 ## Instructions to install HealthBot 1.0.1
 
-Visit the Installation Guide https://www.juniper.net/documentation/en_US/healthbot/information-products/pathway-pages/healthbot-installation-guide.html  
+Visit the [Installation Guide](https://www.juniper.net/documentation/en_US/healthbot/information-products/pathway-pages/healthbot-installation-guide.html)  
  
 
