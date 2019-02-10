@@ -1,5 +1,7 @@
 This repository has HealthBot configuration examples and HealthBot automation examples.  
-It includes openconfig telemetry, cross devices correlation, closed loop automation, webhook notifications, ...  
+
+It includes openconfig telemetry, cross devices correlation, closed loop automation, webhook notifications, machine learning ...  
+
 It has been tested with healthbot version 1.0.0 and 1.0.1  
 
 This repository describes also some of the HeathBot components.  
