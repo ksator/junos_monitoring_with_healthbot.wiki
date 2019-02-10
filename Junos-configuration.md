@@ -4,14 +4,17 @@ This script uses:
 - the template [junos.j2](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/configure_junos/junos.j2) 
 - the variables [junos.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/configure_junos/junos.yml) 
 
-It generates the junos configuration for each device and load the junos configuration on devices.  
+It generates the junos configuration for each device in the [inventory.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/inventory.yml) file and load the junos configuration on devices.  
  
-
 Install the requirements: 
 ```
 $ sudo apt install python-pip
 $ pip install junos-eznc
 $ pip install jinja2
+```
+Run this command to update the devices inventory file:
+```
+$ vi inventory.yml
 ```
 Run this command to configure the lab:  
 ```
