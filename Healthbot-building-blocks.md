@@ -63,16 +63,16 @@ Display healthbot status
 $ healthbot status
 Name of service     Status
 ------------------------------
-mgd                 Up
+lfa                 Up
+gateway             Up
+grafana             Up
 redis               Up
 influxdb            Up
+alerta              Up
+hbmon               Up
 postgres            Up
 api_server          Up
-gateway             Up
-lfa                 Up
-grafana             Up
-hbmon               Up
-alerta              Up
+mgd                 Up
 
 ```
 run this command to list docker containers running:
@@ -86,4 +86,5 @@ The list of running containers depends on HB configuration
 - **influxdb** is the database to store the data collected
 - **Kapacitor** is used to process the data collected 
 - **mgd** is Juniper management daemon (netconf server, cli) 
+...
 
