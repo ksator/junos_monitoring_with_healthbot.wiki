@@ -9,56 +9,54 @@ $ more /var/local/healthbot/healthbot.sys
 Check version
 ```
 $ healthbot version
-Healthbot vhealthbot-1.0.0
+HealthBot 1.0.1
 ```
 Check components version
 ```
-$ healthbot version --detail
-Healthbot vhealthbot-1.0.0
+healthbot version --detail
+HealthBot 1.0.1
 COMPONENT                     VERSION
-jfit_alerta                   healthbot-1.0.0
-jfit_analytical_engine        healthbot-1.0.0
-jfit_api_server               healthbot-1.0.0
-jfit_core                     healthbot-1.0.0
-jfit_fluentd                  healthbot-1.0.0
-jfit_gateway                  healthbot-1.0.0
-jfit_grafana                  healthbot-1.0.0
-jfit_gui                      healthbot-1.0.0
-jfit_hbmon                    healthbot-1.0.0
-jfit_iagent                   healthbot-1.0.0
-jfit_influxdb                 healthbot-1.0.0
-jfit_jtimon                   healthbot-1.0.0
-jfit_kapacitor                healthbot-1.0.0
-jfit_lfa                      1.2.4
-jfit_mgd                      healthbot-1.0.0
-jfit_postgres                 healthbot-1.0.0
-jfit_redis                    healthbot-1.0.0
-jfit_telegraf                 healthbot-1.0.0
-ml                            healthbot-1.0.0
-
+healthbot_alerta              1.0.1
+healthbot_analytical_engine   1.0.1
+healthbot_api_server          1.0.1
+healthbot_fluentd             1.0.1
+healthbot_gateway             1.0.1
+healthbot_grafana             1.0.1
+healthbot_gui                 1.0.1
+healthbot_hbmon               1.0.1
+healthbot_iagent              1.0.1
+healthbot_influxdb            1.0.1
+healthbot_jtimon              1.0.1
+healthbot_kapacitor           1.0.1
+healthbot_lfa                 1.2.4
+healthbot_mgd                 1.0.1
+healthbot_postgres            1.0.1
+healthbot_redis               1.0.1
+healthbot_telegraf            1.0.1
+jfit_core                     1.0.1
+ml                            1.0.1
 ```
 Healthbot uses several docker containers.  
 Run this command to list docker images  
 ```
-$ docker images
-REPOSITORY               TAG                 IMAGE ID            CREATED             SIZE
-jfit_iagent              healthbot-1.0.0     f8f2d72580c9        6 days ago          867MB
-jfit_kapacitor           healthbot-1.0.0     cc9a6ca0f588        6 days ago          1.29GB
-jfit_api_server          healthbot-1.0.0     74a3462d3cb4        6 days ago          688MB
-jfit_gateway             healthbot-1.0.0     091311b31391        6 days ago          23.6MB
-jfit_mgd                 healthbot-1.0.0     2b5cbedaf4bd        6 days ago          716MB
-jfit_alerta              healthbot-1.0.0     cb63a6948c42        6 days ago          602MB
-jfit_analytical_engine   healthbot-1.0.0     d773e9029d90        6 days ago          1.05GB
-jfit_hbmon               healthbot-1.0.0     3e1f7b987020        6 days ago          806MB
-jfit_lfa                 1.2.4               c30c51dfb954        6 days ago          2.47GB
-jfit_fluentd             healthbot-1.0.0     6cb4e2eabca9        6 days ago          195MB
-jfit_influxdb            healthbot-1.0.0     9bfb790b4a23        9 days ago          81.3MB
-jfit_grafana             healthbot-1.0.0     d4df2a3f57dc        9 days ago          301MB
-jfit_jtimon              healthbot-1.0.0     f26debdfd739        5 weeks ago         16MB
-jfit_redis               healthbot-1.0.0     05097a3a0549        6 weeks ago         30MB
-jfit_telegraf            healthbot-1.0.0     1c39f31c8702        3 months ago        44.6MB
-jfit_postgres            healthbot-1.0.0     e6c5e6a76255        10 months ago       38.2MB
-
+ docker images
+REPOSITORY                    TAG                 IMAGE ID            CREATED             SIZE
+healthbot_kapacitor           1.0.1               14fce4515b73        2 weeks ago         1.27GB
+healthbot_api_server          1.0.1               73c305f998e7        2 weeks ago         700MB
+healthbot_gateway             1.0.1               ea9cc7ec46e5        2 weeks ago         184MB
+healthbot_alerta              1.0.1               fcce25010ea7        2 weeks ago         604MB
+healthbot_iagent              1.0.1               aa6fc63d492b        2 weeks ago         857MB
+healthbot_jtimon              1.0.1               c686fd7c14f6        2 weeks ago         906MB
+healthbot_mgd                 1.0.1               31fdb3c8ba1b        2 weeks ago         695MB
+healthbot_analytical_engine   1.0.1               987182db902f        2 weeks ago         1.29GB
+healthbot_fluentd             1.0.1               92eaa868ecb6        2 weeks ago         372MB
+healthbot_influxdb            1.0.1               77fb21a0c798        2 weeks ago         211MB
+healthbot_hbmon               1.0.1               48b7c9050372        2 weeks ago         806MB
+healthbot_grafana             1.0.1               17a2287c2941        2 weeks ago         301MB
+healthbot_lfa                 1.2.4               cc501ac7cfb9        3 weeks ago         2.47GB
+healthbot_postgres            1.0.1               c84d60f08a71        3 months ago        244MB
+healthbot_redis               1.0.1               508467f0faae        3 months ago        144MB
+healthbot_telegraf            1.0.1               596d9fe391a0        3 months ago        207MB
 ```
 Display healthbot status
 ```
