@@ -1,4 +1,4 @@
-Here is a short description of the Healthbot rules you can find in this repository  
+Here is a short description of the Healthbot rules available in this repository  
 
 ## Simple rules
 
@@ -44,17 +44,17 @@ The rule [check-bgp-state-using-openconfig-bgp-path.rule](https://github.com/ksa
 
 The rule [check-bgp-routes.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes.rule) monitors the number of bgp prefixes using Openconfig  
 
-## Basic closed loop automation: 
+## Basic closed loop automation 
 
 The rule [enforce-interfaces-state.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/enforce-interfaces-state.rule) monitors interfaces status using openconfig, and in case one of these interfaces is disabled, it re-enabled it (**closed loop automation**) 
 
-## Cross devices correlation and closed loop automation:
+## Cross devices correlation and closed loop automation
 
 The rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule) uses openconfig to collect interfaces mtu and update the database with this.  
 
 The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) queries the database updated by the rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule), compares the mtu of 2 connected interfaces (**cross devices correlation**), and in case of mismacth, it changes the junos configuration (**closed loop automation**) to enforce the same mtu across the 2 connected interfaces  
 
-## Machine learning: 
+## Machine learning 
 
 The rule [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) use Openconfig to monitor the number of bgp prefixes received and uses **3 sigma** **machine learning** algorithm to indicated if the current value is normal or not.  
 
