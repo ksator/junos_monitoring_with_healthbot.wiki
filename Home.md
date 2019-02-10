@@ -25,6 +25,7 @@ Welcome to the wiki!
 [Kapacitor troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Kapacitor-troubleshooting)  
 [Basic closed loop automation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Basic-closed-loop-automation)  
 [Cross devices correlation and closed loop automation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Cross-devices-correlation-and-closed-loop-automation)  
+[Webhook notifications](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/webhook-notifications)  
 [Jtimon troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Jtimon-troubleshooting)  
 
 
