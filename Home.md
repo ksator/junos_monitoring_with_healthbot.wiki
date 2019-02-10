@@ -28,5 +28,5 @@ Welcome to the wiki of this awesome project!
 [Cross devices correlation and closed loop automation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Cross-devices-correlation-and-closed-loop-automation)  
 [Machine learning](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Machine-learning)  
 [Jtimon troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Jtimon-troubleshooting)  
-[Webhook notifications](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/webhook-notifications)  
+[Event driven automation with webhook notifications](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/event-driven-automation-with-webhook-notifications)  
 
