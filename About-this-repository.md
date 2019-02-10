@@ -3,7 +3,6 @@ It describes some of the HeathBot components.
 
 - clone this repository
    ```
-   $ cd 
    $ git clone https://github.com/ksator/junos_monitoring_with_healthbot.git
    $ cd junos_monitoring_with_healthbot
    ```
