@@ -1,7 +1,7 @@
 ## Building blocks   
 You will need:  
 - Junos devices 
-- One Ubuntu VM (16.04) with healthbot (1.0)
+- One Ubuntu VM (16.04) with healthbot (1.0.1)
 
 ## Management IP addresses 
 
