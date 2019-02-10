@@ -1,4 +1,8 @@
+This repository has been tested with healthbot version 1.0.0 and 1.0.1  
+
 ## Instructions to install HealthBot
+
+### HealthBot 1.0.0 
 
 - Install Docker (Docker is required before to install Healthbot)
 - Download Healthbot from https://support.juniper.net/support/downloads/  
