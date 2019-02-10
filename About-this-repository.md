@@ -1,5 +1,3 @@
-## About this repository
-
 This repository has healthbot automation examples and healthbot configuration examples.  
 It describes some of the heathbot components.  
 
