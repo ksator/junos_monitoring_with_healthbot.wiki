@@ -1,3 +1,15 @@
+## Healthbot and Machine learning
+
+Healthbot supports the following machine learning algorithms: 
+- 3 sigma
+- k-means 
+
+Healthbot continuously monitors devices (using Openconfig telemetry, SNMP, NETCONF ...), stores the data collected in a database, and uses machine learning (k-means or 3 sigma) to classify the new datapoint as `normal` or `abnormal`  
+
+The rule [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) uses Openconfig to continuously monitor the number of bgp prefixes received, and uses **3 sigma machine learning** algorithm to indicated if the current value is normal or not.  
+
+The rule [check-bgp-routes-with-k-means.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) uses Openconfig to continuously monitor the number of bgp prefixes received and uses **k-means machine learning** algorithm to indicated if the current value is normal or not.  
+
 ## Update the number of BGP prefixes received  
 
 To update the number of BGP prefixes received, we will use the python script [update_routes.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/machine_learning/update_routes.py).  
@@ -29,3 +41,5 @@ Run this command on vMX1 peer (ip 100.123.1.4 as example) to see the number of B
 ```
 jcluser@vMX-addr-4> show bgp summary
 ```
+
+
