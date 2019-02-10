@@ -21,6 +21,7 @@ jcluser@vMX-addr-0> show system commit
 jcluser@vMX-addr-0> show system uptime
 jcluser@vMX-addr-0> show configuration | compare rollback 1
 jcluser@vMX-addr-0> show configuration routing-options static
+jcluser@vMX-addr-0> show route advertising-protocol bgp 192.168.1.1
 ```
 Run this command on vMX1 peer (ip 100.123.1.4 as example) to see the number of BGP prefixes received 
 ```
