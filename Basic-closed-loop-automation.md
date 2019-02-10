@@ -14,7 +14,7 @@ So you create your own python code, and healthbot will execute it automatically 
 [This directory](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/functions) has python functions.    
 These python functions can be triggered by Healthbot rules.  
 
-# Rule driven automation demo 
+# Basic closed loop automation
 
 Here's an end-to-end demo: 
 - Healthbot will collect interfaces state 
