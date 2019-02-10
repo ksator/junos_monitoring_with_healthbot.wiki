@@ -1,4 +1,4 @@
-This repository has been tested with healthbot version 1.0.0 and 1.0.1  
+This repository has been tested with healthbot version 1.0.0 and 1.0.1 installed on a Ubuntu 16.04 VM
 
 ## Instructions to install HealthBot
 
