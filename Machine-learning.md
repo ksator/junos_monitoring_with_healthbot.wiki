@@ -12,6 +12,11 @@ The rule [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_mo
 
 The rule [check-bgp-routes-with-k-means.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) uses Openconfig telemetry to continuously monitor the number of bgp prefixes received and uses **k-means** machine learning algorithm to classify the new datapoints as `normal` or `abnormal`  
 
+The playbook [machine-learning-for-bgp.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/machine-learning-for-bgp.playbook) monitors the number of BGP prefixes received using the rules: 
+- [check-bgp-routes.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes.rule) (static threshold without machine learning) 
+- [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) (dynamic threshold with 3 sigma)  
+- [check-bgp-routes-with-k-means.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) (dynamic threshold with k means)  
+
 ## Update the number of BGP prefixes received  
 
 To update the number of BGP prefixes received, we will use the python script [update_routes.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/machine_learning/update_routes.py).  
