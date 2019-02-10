@@ -1,4 +1,4 @@
-Here is a short description of the Healthbot rules you will find in this repository  
+Here is a short description of the Healthbot rules you can find in this repository  
 
 ## Simple rules
 
