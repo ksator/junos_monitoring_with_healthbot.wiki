@@ -11,27 +11,38 @@ These simple rules:
 As example: to continously checking if bgp sessions are established, ... 
 
 #### Product name and software version analyzer 
+
 The rule [check-system-info.rule]() uses netconf to collect devices details and indicates if the product name and Junos version are the ones we expected or not  
+
 The rule [check-hw-sw.rule]() uses netconf collect devices details and indicates if the product name and Junos version are are the ones we expected or not  
-So the two aboves rules achieve the same thing, using differents netconf rpc.  
+
+So the two rules aboves achieve the same thing, using differents netconf rpc.  
 
 #### OSPF
+
 The rule [check-ospf-state-using-netconf.rule]() monitors ospf state using netconf  
+
 The rule [check-ospf-state-using-snmp.rule]() monitors ospf state using snmp  
 
 #### Interfaces
 
 The rule [check-interfaces-status-using-snmp.rule]() monitors interfaces status using snmp   
+
 The rule [check-interfaces-status-using-openconfig.rule]() monitors interfaces status using openconfig  
+
 The rule [check-interfaces-description.rule]() uses openconfig indicated which interfaces has no description configured   
 
 #### BGP
 
 The rule [check-bgp-state-using-netconf.rule]() monitors bgp state using netconf  
+
 The rule [check-bgp-state-using-snmp.rule]() monitors bgp state using snmp  
+
 The rule [check-bgp-state-using-openconfig.rule]() monitors bgp state using openconfig with recent Junos releases  
+
 The rule [check-bgp-state-using-openconfig-bgp-path.rule  ]() monitors bgp state using openconfig with old Junos releases  
-The rule [check-bgp-routes.rule]() monitors the number of bgp prefixes uing Openconfig  
+
+The rule [check-bgp-routes.rule]() monitors the number of bgp prefixes using Openconfig  
 
 ## Basic closed loop automation: 
 
