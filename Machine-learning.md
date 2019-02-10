@@ -4,7 +4,7 @@ Healthbot supports the following machine learning algorithms:
 - 3 sigma
 - k-means 
 
-Healthbot continuously monitors devices (using Openconfig telemetry, SNMP, NETCONF ...), stores the data collected in a database, and uses machine learning (k-means or 3 sigma) to classify the new datapoint as `normal` or `abnormal`  
+Healthbot continuously monitors devices (using Openconfig telemetry, SNMP, NETCONF ...), stores the data collected in a database, and uses machine learning (k-means or 3 sigma) to classify the new datapoints as `normal` or `abnormal`  
 
 The rule [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) uses Openconfig to continuously monitor the number of bgp prefixes received, and uses **3 sigma machine learning** algorithm to indicate if the current value is normal or not.  
 
