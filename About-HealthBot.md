@@ -1,3 +1,4 @@
-You can use HealthBot to collect data from the network, store the data collected, process the data collected.  
-Here's the Healthbot documentation https://techlibrary.juniper.net/documentation/product/en_US/contrail-healthbot 
+You can use HealthBot to collect data from the network (SNMP, NETCONF, OpenConfig ...), store the data collected in it's database, process the data collected.  
+Healthbot has CLI, GUI, API.  
+Here's the HealthBot documentation https://techlibrary.juniper.net/documentation/product/en_US/contrail-healthbot 
 
