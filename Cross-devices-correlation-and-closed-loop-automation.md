@@ -41,6 +41,8 @@ Here's the UDA [change-mtu-config.py](https://github.com/ksator/junos_monitoring
 
 The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) is a `network-rule`  
 
+The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) uses these 6 variables to define a connection between two devices: `device1-group-variable`, `device1-inter-variable`, `device1-name-variable`, `device2-group-variable`, `device2-inter-variable`, `device2-name-variable` (so which interface of which device of which group is connected to which interface of which device of which group)  
+
 The playbook [compare-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/compare-mtu.playbook) uses the rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule)  
 
 You need to instanciate the playbook [compare-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/compare-mtu.playbook) for a `network group`  
