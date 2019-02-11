@@ -47,7 +47,7 @@ The rule [check-interfaces-status-using-snmp.rule](https://github.com/ksator/jun
 
 The rule [check-interfaces-status-using-openconfig.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-interfaces-status-using-openconfig.rule) monitors interfaces status using openconfig  
 
-The rule [check-interfaces-description.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-interfaces-description.rule) uses openconfig indicated which interfaces has no description configured   
+The rule [check-interfaces-description.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-interfaces-description.rule) uses openconfig to collect interfaces description and indicates which interfaces has no description configured   
 
 #### BGP
 
@@ -69,11 +69,11 @@ The rule [bgp-flap-detection-using-netconf.rule](https://github.com/ksator/junos
 ## Load these files to Healthbot
 
 The directory [rules](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/rules) has rules  
-The directory [playbooks](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/playbooks) has playbooks
-The directory [tables_and_views](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/tables_and_views) has tables and views 
-The directory [functions](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/functions) has functions
+The directory [playbooks](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/playbooks) has playbooks  
+The directory [tables_and_views](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/tables_and_views) has tables and views  
+The directory [functions](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/functions) has functions  
 
-To load these files (rules, playbooks, functions, tables and views) to healthbot using  healthbot API with python: 
+Load these files (rules, playbooks, functions, tables and views) to healthbot using  healthbot API with python: 
 
 requirements
 ```
