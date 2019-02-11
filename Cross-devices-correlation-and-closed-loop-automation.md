@@ -51,7 +51,7 @@ The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitorin
 - `device2-inter-variable` 
 - `device2-name-variable` 
 
-The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) uses the field `` and `` to refer to data collected by the rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule)  
+The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) uses the field `device1-mtu` and `device2-mtu` with the argument `reference` to refer to data collected by the rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule)  
 
 The playbook [compare-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/compare-mtu.playbook) uses the rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule)  
 
@@ -61,25 +61,25 @@ For this topology with 3 spines and 4 leaves,
 
 ![topology.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/topology.png)  
 
-We need 1 One instance for each connection.  
+We need 1 instance for each connection.  
 There are 3 spines, each spine is connected to 4 leaves, so it is 3*4 connections to monitor  
 So we need 12 instances of the playbook [compare-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/compare-mtu.playbook).  
 Here's the variables for the 12 instances/connections:   
 ```
-device group vmx, device vMX1, interface ge-0/0/0 / device group vmx, device vMX4, interface ge-0/0/0  
-device group vmx, device vMX1, interface ge-0/0/1 / device group vmx, device vMX5, interface ge-0/0/0  
-device group vmx, device vMX1, interface ge-0/0/2 / device group vmx, device vMX6, interface ge-0/0/0  
-device group vmx, device vMX1, interface ge-0/0/3 / device group vmx, device vMX7, interface ge-0/0/0  
+device1-group-variable vmx, device1-group-variable vMX1, device1-inter-variable ge-0/0/0 / device2-group-variable vmx, device2-group-variable vMX4, device2-inter-variable ge-0/0/0  
+device1-group-variable vmx, device1-group-variable vMX1, device1-inter-variable ge-0/0/1 / device2-group-variable vmx, device2-group-variable vMX5, device2-inter-variable ge-0/0/0  
+device1-group-variable vmx, device1-group-variable vMX1, device1-inter-variable ge-0/0/2 / device2-group-variable vmx, device2-group-variable vMX6, device2-inter-variable ge-0/0/0  
+device1-group-variable vmx, device1-group-variable vMX1, device1-inter-variable ge-0/0/3 / device2-group-variable vmx, device2-group-variable vMX7, device2-inter-variable ge-0/0/0  
 
-device group vmx, device vMX2, interface ge-0/0/0 / device group vmx, device vMX4, interface ge-0/0/1  
-device group vmx, device vMX2, interface ge-0/0/1 / device group vmx, device vMX5, interface ge-0/0/1  
-device group vmx, device vMX2, interface ge-0/0/2 / device group vmx, device vMX6, interface ge-0/0/1  
-device group vmx, device vMX2, interface ge-0/0/3 / device group vmx, device vMX7, interface ge-0/0/1  
+device1-group-variable vmx, device1-group-variable vMX2, device1-inter-variable ge-0/0/0 / device2-group-variable vmx, device2-group-variable vMX4, device2-inter-variable ge-0/0/1  
+device1-group-variable vmx, device1-group-variable vMX2, device1-inter-variable ge-0/0/1 / device2-group-variable vmx, device2-group-variable vMX5, device2-inter-variable ge-0/0/1  
+device1-group-variable vmx, device1-group-variable vMX2, device1-inter-variable ge-0/0/2 / device2-group-variable vmx, device2-group-variable vMX6, device2-inter-variable ge-0/0/1  
+device1-group-variable vmx, device1-group-variable vMX2, device1-inter-variable ge-0/0/3 / device2-group-variable vmx, device2-group-variable vMX7, device2-inter-variable ge-0/0/1  
 
-device group vmx, device vMX3, interface ge-0/0/0 / device group vmx, device vMX4, interface ge-0/0/2  
-device group vmx, device vMX3, interface ge-0/0/1 / device group vmx, device vMX5, interface ge-0/0/2  
-device group vmx, device vMX3, interface ge-0/0/2 / device group vmx, device vMX6, interface ge-0/0/2  
-device group vmx, device vMX3, interface ge-0/0/3 / device group vmx, device vMX7, interface ge-0/0/2  
+device1-group-variable vmx, device1-group-variable vMX3, device1-inter-variable ge-0/0/0 / device2-group-variable vmx, device2-group-variable vMX4, device2-inter-variable ge-0/0/2  
+device1-group-variable vmx, device1-group-variable vMX3, device1-inter-variable ge-0/0/1 / device2-group-variable vmx, device2-group-variable vMX5, device2-inter-variable ge-0/0/2  
+device1-group-variable vmx, device1-group-variable vMX3, device1-inter-variable ge-0/0/2 / device2-group-variable vmx, device2-group-variable vMX6, device2-inter-variable ge-0/0/2  
+device1-group-variable vmx, device1-group-variable vMX3, device1-inter-variable ge-0/0/3 / device2-group-variable vmx, device2-group-variable vMX7, device2-inter-variable ge-0/0/2  
 ```
 
 
