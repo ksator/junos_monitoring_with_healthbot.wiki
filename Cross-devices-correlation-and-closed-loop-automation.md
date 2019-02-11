@@ -13,9 +13,10 @@ These python functions can be triggered by Healthbot rules.
 
 ## cross devices correlation 
 
-We will use one rule to collect data and update the database, and another rule to process/query the database and take actions.  
 
 ## demo 
+
+We will use one rule to collect data and update the database, and another rule to process/query the database and take actions.  
 
 #### Collect interfaces MTU
 
