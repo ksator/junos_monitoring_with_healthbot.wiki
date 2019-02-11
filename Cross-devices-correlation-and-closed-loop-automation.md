@@ -1,6 +1,23 @@
+## closed loop automation
+
+The ```then``` clause in Healtboth ```rules``` is used to set actions to be taken.  
+These actions can be: 
+- pre-defined-actions (ex: text message to show, color to show, ...) 
+- User-Defined-Actions (UDA).  
+
+UDA invoke functions. These functions are implemented in Python.  
+So you create your own python code, and healthbot will execute it automatically based on the data collected and the rules you defined. 
+
+[This directory](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/functions) has python functions.    
+These python functions can be triggered by Healthbot rules.  
+
+## cross devices correlation 
+
 We will use one rule to collect data and update the database, and another rule to process/query the database and take actions.  
 
-## Collect interfaces MTU
+## demo 
+
+#### Collect interfaces MTU
 
 The rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule) uses openconfig to continuously collect interfaces mtu and update the database with this.  
  
@@ -12,7 +29,7 @@ The playbook [collect-mtu.playbook](https://github.com/ksator/junos_monitoring_w
 
 Purpose of above rule and playbook is only to collect data and update the database. There is no database processing/queries in the above rule.  
 
-## Compare interfaces MTU across two differents devices, and enforce same MTU 
+#### Compare interfaces MTU across two differents devices, and enforce same MTU 
 
 The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) continuously queries the database updated by the rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule), compares the mtu of 2 connected interfaces (**cross devices correlation**), and in case of mtu mismacth, it changes the junos configuration (**closed loop automation**) to enforce the same mtu across the 2 connected interfaces  
 
