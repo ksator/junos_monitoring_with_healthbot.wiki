@@ -1,3 +1,5 @@
+This is currently not supported. So, FYI only:  
+
 Healthbot uses MGD (management daemon) and a NETCONF server.  
 Its data model is defined with YANG files.    
 
