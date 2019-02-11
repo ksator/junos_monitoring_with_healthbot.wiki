@@ -19,6 +19,8 @@ The playbook [machine-learning-for-bgp.playbook](https://github.com/ksator/junos
 - [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) (dynamic threshold with 3 sigma)  
 - [check-bgp-routes-with-k-means.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) (dynamic threshold with k means)  
 
+Load these 4 files to Healthbot, and instanciate the playbook [machine-learning-for-bgp.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/machine-learning-for-bgp.playbook) to the device-group  
+
 ## Update the number of BGP prefixes received  
 
 To update the number of BGP prefixes received, we will use the python script [update_routes.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/machine_learning/update_routes.py).  
