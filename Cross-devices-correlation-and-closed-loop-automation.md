@@ -16,6 +16,10 @@ Purpose of above rule and playbook is only to collect data and update the databa
 
 The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) continuously queries the database updated by the rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule), compares the mtu of 2 connected interfaces (**cross devices correlation**), and in case of mtu mismacth, it changes the junos configuration (**closed loop automation**) to enforce the same mtu across the 2 connected interfaces  
 
+The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) is a `network-rule`  
+
+The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) uses UDA (User Defined Action) the python script 
+
 The playbook [compare-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/compare-mtu.playbook) uses the rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule)  
 
 You need to instanciate the playbook [compare-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/compare-mtu.playbook)  
