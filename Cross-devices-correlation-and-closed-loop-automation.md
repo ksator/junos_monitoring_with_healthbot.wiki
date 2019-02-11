@@ -1,3 +1,5 @@
+We will use one rule to collect data and update the database, and another rule to process/query the database and take actions.  
+
 ## Collect interfaces MTU
 
 The rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule) uses openconfig to continuously collect interfaces mtu and update the database with this.  
