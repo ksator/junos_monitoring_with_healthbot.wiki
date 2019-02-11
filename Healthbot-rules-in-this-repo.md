@@ -66,3 +66,27 @@ The rule [monitor-interfaces-errors-using-openconfig.rule](https://github.com/ks
 
 The rule [bgp-flap-detection-using-netconf.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/bgp-flap-detection-using-netconf.rule)  
 
+## Load these files to Healthbot
+
+The directory [rules](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/rules) has rules  
+The directory [playbooks](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/playbooks) has playbooks
+The directory [tables_and_views](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/tables_and_views) has tables and views 
+The directory [functions](https://github.com/ksator/junos_monitoring_with_healthbot/tree/master/functions) has functions
+
+To load these files (rules, playbooks, functions, tables and views) to healthbot using  healthbot API with python: 
+
+requirements
+```
+$ pip install requests
+$ pip install pyyaml
+```
+
+update this file with healthbot ip address and credentials
+```
+$ vi add_files_to_healthbot.py
+```
+
+Run this command to load these tables and views, functions, rules and playbooks to your healthbot
+```
+$ python add_files_to_healthbot.py
+```
