@@ -4,6 +4,8 @@ Healthbot supports the following machine learning algorithms:
 - 3 sigma
 - k-means 
 
+Healthbot uses machine learning (k-means or 3 sigma) to classify the new datapoints as `normal` or `abnormal`  
+
 Healthbot continuously monitors devices (using Openconfig telemetry, SNMP, NETCONF ...), stores the data collected in a database, and uses machine learning (k-means or 3 sigma) to classify the new datapoints as `normal` or `abnormal`  
 
 ## Examples 
