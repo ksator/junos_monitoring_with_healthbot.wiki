@@ -39,12 +39,17 @@ The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitorin
 - and in case of mtu mismacth, it changes the junos configuration (**closed loop automation**) to enforce the same mtu across the 2 connected interfaces  
 
 The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) uses User-Defined-Actions (UDA) (python code).  
-
 Here's the UDA [change-mtu-config.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/functions/change-mtu-config.py) fired automatically by the rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) in order to change the junos configurationto enforce the same mtu across the 2 connected interfaces  
 
 The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) is a `network-rule`  
 
-The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) uses these 6 variables to define a connection between two devices: `device1-group-variable`, `device1-inter-variable`, `device1-name-variable`, `device2-group-variable`, `device2-inter-variable`, `device2-name-variable` (so which interface of which device of which group is connected to which interface of which device of which group)  
+The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) uses these 6 variables to define a connection between two devices (so which interface of which device of which group is connected to which interface of which device of which group): 
+- `device1-group-variable` 
+- `device1-inter-variable` 
+- `device1-name-variable` 
+- `device2-group-variable` 
+- `device2-inter-variable` 
+- `device2-name-variable` 
 
 The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule) uses the field `` and `` to refer to data collected by the rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule)  
 
