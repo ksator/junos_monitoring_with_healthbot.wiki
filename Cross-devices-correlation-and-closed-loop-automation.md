@@ -1,10 +1,14 @@
 ## Collect interfaces MTU
 
 The rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule) uses openconfig to continuously collect interfaces mtu and update the database with this.  
-
+ 
 The playbook [collect-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/collect-mtu.playbook) uses the rule [collect-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule).  
 
 You need to instanciate the playbook [collect-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/collect-mtu.playbook) for a device group.  
+
+This playbook doesnt show any data in Healthbot GUI because this rule doesnt use any `trigger`   
+
+Purpose of above details is just to collect data and update the database. There is no database processing/queries in the above rule.  
 
 ## Compare interfaces MTU across two differents devices, and enforce same MTU 
 
