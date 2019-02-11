@@ -61,10 +61,11 @@ The rule [check-bgp-state-using-openconfig-bgp-path.rule](https://github.com/ksa
 
 The rule [check-bgp-routes.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes.rule) monitors the number of bgp prefixes using Openconfig  
 
+## Rules checking if a value increased compared to a previous value
 
-The rule [monitor-interfaces-errors-using-openconfig.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/monitor-interfaces-errors-using-openconfig.rule)  
+The rule [bgp-flap-detection-using-netconf.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/bgp-flap-detection-using-netconf.rule) uses Netconf and monitors if BGP flaps increased  
 
-The rule [bgp-flap-detection-using-netconf.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/bgp-flap-detection-using-netconf.rule)  
+The rule [monitor-interfaces-errors-using-openconfig.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/monitor-interfaces-errors-using-openconfig.rule) uses Openconfig and monitors if errors increased  
 
 ## Load these files to Healthbot
 
