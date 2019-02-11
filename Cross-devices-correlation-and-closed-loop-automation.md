@@ -44,3 +44,24 @@ The rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitorin
 The playbook [compare-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/compare-mtu.playbook) uses the rule [compare-interfaces-mtu.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule)  
 
 You need to instanciate the playbook [compare-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/compare-mtu.playbook) for a `network group`  
+
+For this topology with 3 spines and 4 leaves,  
+
+![topology.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/topology.png)  
+
+We need to instanciate the playbook [compare-mtu.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/compare-mtu.playbook) 12 times using the below variables (3 spines, each spine is connected to 4 leaves, so it is 3*4 connections to monitor):    
+  
+device group vmx, device vMX1, interface ge-0/0/0 / device group vmx, device vMX4, interface ge-0/0/0  
+device group vmx, device vMX1, interface ge-0/0/1 / device group vmx, device vMX5, interface ge-0/0/0  
+device group vmx, device vMX1, interface ge-0/0/2 / device group vmx, device vMX6, interface ge-0/0/0  
+device group vmx, device vMX1, interface ge-0/0/3 / device group vmx, device vMX7, interface ge-0/0/0  
+
+device group vmx, device vMX2, interface ge-0/0/0 / device group vmx, device vMX4, interface ge-0/0/1  
+device group vmx, device vMX2, interface ge-0/0/1 / device group vmx, device vMX5, interface ge-0/0/1  
+device group vmx, device vMX2, interface ge-0/0/2 / device group vmx, device vMX6, interface ge-0/0/1  
+device group vmx, device vMX2, interface ge-0/0/3 / device group vmx, device vMX7, interface ge-0/0/1  
+
+device group vmx, device vMX3, interface ge-0/0/0 / device group vmx, device vMX4, interface ge-0/0/2  
+device group vmx, device vMX3, interface ge-0/0/1 / device group vmx, device vMX5, interface ge-0/0/2  
+device group vmx, device vMX3, interface ge-0/0/2 / device group vmx, device vMX6, interface ge-0/0/2  
+device group vmx, device vMX3, interface ge-0/0/3 / device group vmx, device vMX7, interface ge-0/0/2  
