@@ -13,7 +13,8 @@ These python functions can be triggered by Healthbot rules.
 
 ## cross devices correlation 
 
-
+When we configure a rule `field`, we can use the argument `reference` to refer to another `field` from another `rule`.  
+ 
 ## demo 
 
 We will use one rule to collect data and update the database, and another rule to process/query the database and take actions.  
