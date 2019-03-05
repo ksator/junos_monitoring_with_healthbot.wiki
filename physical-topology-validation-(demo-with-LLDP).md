@@ -74,7 +74,7 @@ LldpNeighborView:
 ## HealthBot 
 
 We will use: 
-- one rule to collect LLDP details (using the above table and view) 
-- one rule to validate the physical topology. When we configure a rule `field`, we can use the argument `reference` to refer to another field from another rule.
+- one rule to collect LLDP details (using the above table and view) and to update the database
+- one rule to validate the physical topology. This rule will compare the desired/expected LLDP details against LLDP details collected by the rule above. When we configure a rule `field`, we can use the argument `reference` to refer to another `field` from another rule.  
 
 ```
