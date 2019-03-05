@@ -15,7 +15,7 @@ These python functions can be triggered by Healthbot rules.
 
 When we configure a rule `field`, we can use the argument `reference` to refer to another `field` from another `rule`.  
  
-## demo 
+## Example with MTU
 
 We will use one rule to collect data and update the database, and another rule to process/query the database and take actions.  
 
@@ -90,7 +90,7 @@ device1-group-variable vmx, device1-group-variable vMX3, device1-inter-variable 
 
 ## end to end demo
 
-The python script [enforce_same_mtu.py]() 
+The python script [enforce_same_mtu.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/enforce_same_mtu.py) executes all the required tasks:    
 ```
 $ python enforce_same_mtu.py
 loaded healthbot rule collect-interfaces-mtu.rule
