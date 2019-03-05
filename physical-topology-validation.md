@@ -53,9 +53,9 @@ pytraining@ex4300-9> show lldp neighbors interface | display xml
     </cli>
 </rpc-reply>
 ```
+## table and view 
 
-## tables and views 
-`lldp.yml` tables and views 
+we will use this `table and view` to collect LLDP details
 
 ```
 --- 
@@ -70,5 +70,11 @@ LldpNeighborView:
         local_port: lldp-local-port-id 
         remote_port: lldp-remote-port-description 
         remote_name: lldp-remote-system-name
+```
+## HealthBot 
+
+We will use: 
+- one rule to collect LLDP details (using the above table and view) 
+- one rule to validate the physical topology. When we configure a rule `field`, we can use the argument `reference` to refer to another field from another rule.
 
 ```
