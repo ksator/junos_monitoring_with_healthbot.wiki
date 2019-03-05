@@ -112,4 +112,8 @@ loaded healthbot configuration for the network group: MTU
 healthbot configuration commited!
 $
 ```
+![MTU.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU.png)
 
+Healthbot will collect the MTU on the interfaces between spines and leaves.  
+In case of MTU mismatch on a link, Healthbot will detect the issue (cross devices correlation) and will fix the MTU mismatch (closed loop automation): It will change the junos configuration to enforce the same MTU across the 2 connected interfaces (in that demo, it will enforce the minimum MTU).  
+ 
