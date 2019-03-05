@@ -24,7 +24,7 @@ Welcome to the wiki of this awesome project!
 [Influxdb troubleshooting using CLI](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Influxdb-troubleshooting-using-CLI)  
 [Influxdb troubleshooting using python](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Influxdb-troubleshooting-using-python)  
 [Kapacitor troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Kapacitor-troubleshooting)  
-[Basic closed loop automation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Basic-closed-loop-automation)  
+[Closed loop automation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Closed-loop-automation)  
 [Cross devices correlation and closed loop automation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Cross-devices-correlation-and-closed-loop-automation)  
 [Machine learning](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Machine-learning)  
 [Jtimon troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Jtimon-troubleshooting)  
