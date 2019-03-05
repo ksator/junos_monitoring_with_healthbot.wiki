@@ -88,4 +88,28 @@ device1-group-variable vmx, device1-group-variable vMX3, device1-inter-variable 
 device1-group-variable vmx, device1-group-variable vMX3, device1-inter-variable ge-0/0/3 / device2-group-variable vmx, device2-group-variable vMX7, device2-inter-variable ge-0/0/2  
 ```
 
+## end to end demo
+
+The python script [enforce_same_mtu.py]() 
+```
+$ python enforce_same_mtu.py
+loaded healthbot rule collect-interfaces-mtu.rule
+loaded healthbot playbook collect-mtu.playbook
+loaded healthbot configuration for the device: vMX1
+loaded healthbot configuration for the device: vMX2
+loaded healthbot configuration for the device: vMX3
+loaded healthbot configuration for the device: vMX4
+loaded healthbot configuration for the device: vMX5
+loaded healthbot configuration for the device: vMX6
+loaded healthbot configuration for the device: vMX7
+loaded healthbot configuration for the device group: vmx
+healthbot configuration commited!
+wait 60 sec
+loaded healthbot function change-mtu-config.py
+loaded healthbot rule compare-interfaces-mtu.rule
+loaded healthbot playbook compare-mtu.playbook
+loaded healthbot configuration for the network group: MTU
+healthbot configuration commited!
+$
+```
 
