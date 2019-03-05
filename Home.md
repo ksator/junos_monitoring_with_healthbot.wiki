@@ -27,6 +27,7 @@ Welcome to the wiki of this awesome project!
 [Closed loop automation (demo with interfaces admin status)](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Closed-loop-automation-(demo-with-interfaces-admin-status))  
 [Cross devices correlation and closed loop automation (demo with MTU mismatch)](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Cross-devices-correlation-and-closed-loop-automation-(demo-with-MTU-mismatch))  
 [Machine learning (demo with BGP prefixes received)](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Machine-learning-(demo-with-BGP-prefixes-received))  
+[Physical topology validation](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/physical-topology-validation)  
 [Jtimon troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Jtimon-troubleshooting)  
 [Event driven automation with webhook notifications (demo with Healthbot and SaltStack)](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/event-driven-automation-with-webhook-notifications-(demo-with-Healthbot-and-SaltStack))  
 
