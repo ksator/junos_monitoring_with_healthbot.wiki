@@ -78,6 +78,7 @@ LldpNeighborView:
 
 ```
 $ python check_lldp.py
+loaded table and view lldp.yml
 loaded healthbot rule collect-lldp.rule
 loaded healthbot playbook collect-lldp.playbook
 loaded healthbot configuration for the device: ex4300-9
