@@ -71,11 +71,15 @@ LldpNeighborView:
         remote_port: lldp-remote-port-description 
         remote_name: lldp-remote-system-name
 ```
-## HealthBot 
-- [lldp.yml table and view](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/tables_and_views/lldp.yml) 
-- [collect-lldp.rule rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-lldp.rule) to collect LLDP details (using the above table and view) and to update the database
-- [check-lldp.rule rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-lldp.rule) to validate the physical topology. This rule doesnt collect data from devices. This rule compares the desired/expected LLDP details against LLDP details collected by the rule above (i.e already available in the database). When we configure a rule `field`, we can use the argument `reference` to refer to another `field` from another rule.  
+## HealthBot configuration
 
+- [lldp.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/tables_and_views/lldp.yml) table and view
+- [collect-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-lldp.rule) rule to collect LLDP details (using the [lldp.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/tables_and_views/lldp.yml) table and view) and to update the database
+- [collect-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/collect-lldp.playbook) playbook uses the [collect-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-lldp.rule) rule
+- [check-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-lldp.rule) rule to validate the physical topology. This rule doesnt collect data from devices. This rule compares the desired/expected LLDP details against LLDP details collected by the rule above (i.e already available in the database). When we configure a rule `field`, we can use the argument `reference` to refer to another `field` from another rule.  
+- [check-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/check-lldp.playbook) playbook uses the [check-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-lldp.rule) rule  
+
+## Demo 
 ```
 $ python check_lldp.py
 loaded table and view lldp.yml
