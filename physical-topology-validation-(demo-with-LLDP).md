@@ -92,3 +92,5 @@ loaded healthbot configuration for the network group: LLDP
 healthbot configuration commited!
 $
 ```
+
+![LLDP.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/LLDP.png)
