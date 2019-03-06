@@ -80,7 +80,7 @@ LldpNeighborView:
 - [check-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/check-lldp.playbook) playbook uses the [check-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-lldp.rule) rule  
 
 ## Demo 
-The python script [check_lldp.py](check_lldp.py) executes all the required tasks:
+The python script [check_lldp.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/check_lldp.py) executes all the required tasks:
 ```
 $ python check_lldp.py
 loaded table and view lldp.yml
