@@ -77,7 +77,6 @@ LldpNeighborView:
 - one rule to validate the physical topology. This rule doesnt collect data from devices. This rule compares the desired/expected LLDP details against LLDP details collected by the rule above (i.e already available in the database). When we configure a rule `field`, we can use the argument `reference` to refer to another `field` from another rule.  
 
 ```
-```
 $ python check_lldp.py
 loaded healthbot rule collect-lldp.rule
 loaded healthbot playbook collect-lldp.playbook
