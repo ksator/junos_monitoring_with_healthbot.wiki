@@ -98,6 +98,16 @@ healthbot configuration commited!
 $
 ```
 
+Device `vMX1` health:     
+- BGP sessions are established 
+- number of BGP prefix received is below the configured threshold
+- SW release is the desired one
+- HW model is the desired one
+- interfaces to leaves are UP/UP
+- interfaces description is configured 
+
+![basic_demo.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/basic_demo.png)
+
 ## break something
 
 Run this script to remove interfaces description on devices `vMX1` to `vMX7`
@@ -128,3 +138,8 @@ jcluser@vMX-addr-0> show configuration | compare rollback 1
 
 jcluser@vMX-addr-0>
 ```
+
+Device `vMX1` health 
+ 
+![no_interface_description.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/no_interface_description.png)
+
