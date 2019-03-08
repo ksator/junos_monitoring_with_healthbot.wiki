@@ -13,10 +13,10 @@ Healthbot uses jtimon to collect telemetry on junos devices
 
 # Configure healthbot to collect telemetry on Junos devices.  
 
-Run this command to execute the script [rule_driven_automation.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rule_driven_automation.py)  
+Run this command to execute the script [enforce_interfaces_admin_status.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/enforce_interfaces_admin_status.py)  
 This script will configure healthbot to subscribe to the openconfig resource ```/interfaces``` on devices ```vMX1``` to ```vMX7``` with a frequency of 15s.  
 ```
-$ python ./rule_driven_automation.py
+$ python ./enforce_interfaces_admin_status.py
 ```
 To Display information about sensors, run this command on a Junos device:
 ```
