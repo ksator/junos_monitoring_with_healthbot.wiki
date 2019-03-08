@@ -15,11 +15,37 @@ The rule [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_mo
 The rule [check-bgp-routes-with-k-means.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) uses Openconfig telemetry to continuously monitor the number of bgp prefixes received and uses **k-means** machine learning algorithm to classify the new datapoints as `normal` or `abnormal`  
 
 The playbook [machine-learning-for-bgp.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/machine-learning-for-bgp.playbook) monitors the number of BGP prefixes received using the rules: 
-- [check-bgp-routes.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes.rule) (static threshold without machine learning) 
-- [check-bgp-routes-with-3-sigma.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) (dynamic threshold with 3 sigma)  
-- [check-bgp-routes-with-k-means.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) (dynamic threshold with k means)  
+- [check-bgp-routes](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes.rule) (static threshold without machine learning) 
+- [check-bgp-routes-with-3-sigma](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) (dynamic threshold with 3 sigma)  
+- [check-bgp-routes-with-k-means](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) (dynamic threshold with k means)  
+- [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule) (BGP sessions monitoring)
 
-Load these 4 files to Healthbot, and instanciate the playbook [machine-learning-for-bgp.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/machine-learning-for-bgp.playbook) to the device-group  
+Run the script [configure_machine_learning.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/configure_machine_learning.py).  
+It will:  
+- load to Healthbot the playbook [machine-learning-for-bgp.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/machine-learning-for-bgp.playbook)
+- load to Healthbot the rules [check-bgp-routes](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes.rule) and [check-bgp-routes-with-3-sigma](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) and [check-bgp-routes-with-k-means](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) and 
+[check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule)
+- create a device-group `vmx` with devices `vMX1` to `vMX7` 
+- instanciate the playbook [machine-learning-for-bgp.playbook](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/machine-learning-for-bgp.playbook) against the device-group `vmx`  
+
+```
+$ python configure_machine_learning.py
+loaded healthbot rule check-bgp-state-using-openconfig.rule
+loaded healthbot rule check-bgp-routes.rule
+loaded healthbot rule check-bgp-routes-with-k-means.rule
+loaded healthbot rule check-bgp-routes-with-3-sigma.rule
+loaded healthbot playbook machine-learning-for-bgp.playbook
+loaded healthbot configuration for the device: vMX1
+loaded healthbot configuration for the device: vMX2
+loaded healthbot configuration for the device: vMX3
+loaded healthbot configuration for the device: vMX4
+loaded healthbot configuration for the device: vMX5
+loaded healthbot configuration for the device: vMX6
+loaded healthbot configuration for the device: vMX7
+loaded healthbot configuration for the device group: vmx
+healthbot configuration commited!
+$
+```
 
 ## Update the number of BGP prefixes received  
 
