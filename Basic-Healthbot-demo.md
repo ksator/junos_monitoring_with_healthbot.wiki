@@ -98,3 +98,33 @@ healthbot configuration commited!
 $
 ```
 
+## break something
+
+Run this script to remove interfaces description on devices `vMX1` to `vMX7`
+```
+$ python remove_interface_description.py
+configured device vMX1
+configured device vMX2
+configured device vMX3
+configured device vMX4
+configured device vMX5
+configured device vMX6
+configured device vMX7
+```
+```
+$ ssh 100.123.1.0
+Password:
+Last login: Fri Mar  8 13:13:17 2019 from 100.123.35.0
+--- JUNOS 18.2R1.9 Kernel 64-bit  JNPR-11.0-20180614.6c3f819_buil
+jcluser@vMX-addr-0> show configuration | compare rollback 1
+[edit interfaces ge-0/0/0]
+-   description "to leaf vMX4";
+[edit interfaces ge-0/0/1]
+-   description "to leaf vMX5";
+[edit interfaces ge-0/0/2]
+-   description "to leaf vMX6";
+[edit interfaces ge-0/0/3]
+-   description "to leaf vMX7";
+
+jcluser@vMX-addr-0>
+```
