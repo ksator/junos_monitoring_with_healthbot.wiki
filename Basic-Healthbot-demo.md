@@ -95,13 +95,13 @@ healthbot configuration commited!
 $
 ```
 
-Device `vMX1` health:     
+Devices health:     
 - BGP sessions are established 
 - number of BGP prefix received is below the configured threshold
 - SW release is the desired one
 - HW model is the desired one
-- interfaces to leaves are UP/UP
-- interfaces description is configured 
+- spines <-> leaves interfaces are UP/UP
+- spines <-> leaves interfaces description are configured 
 
 ![basic_demo.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/basic_demo.png)
 
