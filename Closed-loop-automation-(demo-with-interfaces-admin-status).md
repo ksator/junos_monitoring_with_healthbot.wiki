@@ -38,14 +38,14 @@ So, to run this demo, you need to:
   - make sure your devices support openconfig 
 - instantiate this playbook for a device group 
 
-The script [rule_driven_automation.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rule_driven_automation.py) executes the above tasks.  
+The script [enforce_interfaces_admin_status.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/enforce_interfaces_admin_status.py) executes the above tasks.  
 Update this script with your healthbot and devices ip address and credentials  
 ```
-$ vi rule_driven_automation.py
+$ vi enforce_interfaces_admin_status.py
 ```
 Run this command to execute this script
 ```
-$ python ./rule_driven_automation.py
+$ python ./enforce_interfaces_admin_status.py
 loaded healthbot function enable_a_disabled_interface.py
 loaded healthbot rule enforce-interfaces-state.rule
 loaded healthbot playbook enforce-int-state.playbook
