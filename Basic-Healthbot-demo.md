@@ -103,6 +103,8 @@ Devices health:
 - spines <-> leaves interfaces are UP/UP
 - spines <-> leaves interfaces description are configured 
 
+Device vMX1 health: 
+ 
 ![basic_demo.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/basic_demo.png)
 
 ## break something
