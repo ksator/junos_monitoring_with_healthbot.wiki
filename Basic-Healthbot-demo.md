@@ -55,9 +55,10 @@ $
 ## configure Healthbot
 
 Run this script to configure Healthbot  
-it will load on Healthbot: 
+
+This will load on Healthbot these files:
 - [system-information.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/tables_and_views/system-information.yml) table and view file
-- [check-system-info](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-system-info.rule) 
+- [check-system-info](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-system-info.rule) rule 
 - [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule) rule
 - [check-bgp-routes](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes.rule) rule
 - [check-interfaces-status-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-interfaces-status-using-openconfig.rule) rule
@@ -65,6 +66,13 @@ it will load on Healthbot:
 - [bgp-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-using-openconfig.playbook) playbook
 - [inventory](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/inventory.playbook) playbook
 - [interfaces-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/interfaces-using-openconfig.playbook) playbook
+
+This will also configure a device group `vmx` with the devices `vMX1` to `vMX7`  
+
+This will also instanciate the playbooks [bgp-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-using-openconfig.playbook) and [inventory](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/inventory.playbook) and 
+[interfaces-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/interfaces-using-openconfig.playbook) against the device group `vmx`.  
+
+
 
 
 ```
