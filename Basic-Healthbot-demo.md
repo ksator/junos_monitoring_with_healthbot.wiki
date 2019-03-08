@@ -1,6 +1,6 @@
 ## configure Junos devices 
 
-Run this script to configure BGP and interfaces 
+Run the script [configure_junos.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/configure_junos.py) to configure BGP and interfaces 
 ```
 $ python configure_junos.py
 configured device vMX1
@@ -15,7 +15,7 @@ $
 
 ## audit BGP states
 
-Run this script to audit BGP states 
+Run the script [audit_junos.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/audit_junos.py) to audit BGP states 
 ```
 $ python audit_junos.py
 vMX1
@@ -54,7 +54,7 @@ $
 
 ## configure Healthbot
 
-Run this script to configure Healthbot  
+Run the script [basic_healthbot_demo.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/basic_healthbot_demo.py) to configure Healthbot  
 
 This will load on Healthbot these files:
 - [system-information.yml](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/tables_and_views/system-information.yml) table and view file
@@ -71,9 +71,6 @@ This will also configure a device group `vmx` with the devices `vMX1` to `vMX7`
 
 This will also instanciate the playbooks [bgp-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-using-openconfig.playbook) and [inventory](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/inventory.playbook) and 
 [interfaces-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/interfaces-using-openconfig.playbook) against the device group `vmx`.  
-
-
-
 
 ```
 $ python basic_healthbot_demo.py
@@ -110,7 +107,7 @@ Device `vMX1` health:
 
 ## break something
 
-Run this script to remove interfaces description on devices `vMX1` to `vMX7`
+Run the script [remove_interface_description.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/remove_interface_description.py) to remove interfaces description on devices `vMX1` to `vMX7`
 ```
 $ python remove_interface_description.py
 configured device vMX1
