@@ -1,6 +1,6 @@
 Here is a short description of the Healthbot rules available in this repository  
 
-## Basic closed loop automation 
+## Closed loop automation 
 
 The rule [enforce-interfaces-state.rule](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/enforce-interfaces-state.rule) continuously monitors interfaces status using openconfig.  
 In case one of the interfaces monitored by this rule is disabled, Healthbot re-enabled it (**closed loop automation**) 
