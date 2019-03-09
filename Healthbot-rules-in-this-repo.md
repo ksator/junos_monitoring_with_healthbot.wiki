@@ -25,6 +25,12 @@ The rule [check-bgp-routes-with-3-sigma](https://github.com/ksator/junos_monitor
 
 The rule [check-bgp-routes-with-k-means](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-k-means.rule) uses Openconfig to monitor the number of bgp prefixes received and uses **k-means** machine learning algorithm to indicate if the current value is normal or not.  
 
+## Physical topology validation
+
+The rule [collect-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-lldp.rule) uses Netconf and collects LLDP details and updates the database
+
+The rule [check-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-lldp.rule) validates the physical topology. This rule doesnt collect data from devices. This rule compares the desired/expected LLDP details against LLDP details collected by the rule [collect-lldp](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-lldp.rule)
+
 ## Simple rules
 
 These simple rules: 
