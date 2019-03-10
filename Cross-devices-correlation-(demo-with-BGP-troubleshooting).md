@@ -14,6 +14,22 @@ The playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_wi
 
 ### demo
 
-run the python script [bgp_troubleshooting.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/bgp_troubleshooting.py) to instanciate the playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook)
+Instanciate the playbook [bgp-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-using-openconfig.playbook)  
+
+Run the python script [bgp_troubleshooting.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/bgp_troubleshooting.py) to instanciate the playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook) for: 
+- vmx1 <-> vmx4 
+- vmx1 <-> vmx5
+- vmx1 <-> vmx6
+- vmx1 <-> vmx7
+- vmx2 <-> vmx4
+- vmx2 <-> vmx5
+- vmx2 <-> vmx6
+- vmx2 <-> vmx7
+- vmx3 <-> vmx4
+- vmx3 <-> vmx5
+- vmx3 <-> vmx6
+- vmx3 <-> vmx7
+
+
 
 
