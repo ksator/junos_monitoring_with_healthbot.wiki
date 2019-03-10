@@ -26,6 +26,7 @@ Welcome to the wiki of this awesome project!
 [Kapacitor troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Kapacitor-troubleshooting)  
 [Basic Healthbot demo](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Basic-Healthbot-demo)  
 [Closed loop automation (demo with interfaces admin status enforcement)](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Closed-loop-automation-(demo-with-interfaces-admin-status-enforcement))  
+[Cross devices correlation (demo with BGP troubleshooting)](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Cross-devices-correlation-(demo-with-BGP-troubleshooting))  
 [Cross devices correlation and closed loop automation (demo with MTU mismatch automatic correction)](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Cross-devices-correlation-and-closed-loop-automation-(demo-with-MTU-mismatch-automatic-correction))  
 [Machine learning for anomaly detection (demo with BGP prefixes received)](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/Machine-learning-for-anomaly-detection-(demo-with-BGP-prefixes-received))  
 [Physical topology validation (demo with LLDP)](https://github.com/ksator/junos_monitoring_with_healthbot/wiki/physical-topology-validation-(demo-with-LLDP))  
