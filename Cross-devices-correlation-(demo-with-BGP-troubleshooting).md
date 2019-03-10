@@ -12,5 +12,8 @@ The network rule [compare-as](https://github.com/ksator/junos_monitoring_with_he
 
 The playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook) uses the rule [compare-peer-type](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-peer-type.rule) and the rule rule [compare-as](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-as.rule)  
 
+### demo
+
+run the python script [bgp_troubleshooting.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/bgp_troubleshooting.py) to instanciate the playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook)
 
 
