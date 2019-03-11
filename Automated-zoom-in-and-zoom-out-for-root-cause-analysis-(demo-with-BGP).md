@@ -1,20 +1,17 @@
 ## monitoring rule/playbook
 
-The devices rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule) collects BGP details, store data in the database, and monitor sessions state. This rule doesnt run advanced tests (no cross devices correlation for root cause analysis).       
-
 The monitoring playbook [bgp-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-using-openconfig.playbook) uses the rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule)  
 
+The devices rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule) collects BGP details, store data in the database, and monitor sessions state. This rule doesnt run advanced tests (no cross devices correlation for root cause analysis).       
 If a BGP session state moves to a non established state, the devices rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule) uses the python script [bgp_zoom_in.py](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/functions/bgp_zoom_in.py) to automatically instanciate a BGP troubleshooting playbook.   
 
 ## troubleshooting rules/playbook
 
-These rules do not collect data from devices. They process the data stored in the database, with a cross devices correlation. These rules help to understand the root cause of BGP issues.   
+These rules do not collect data from devices. They process the data stored in the database, with a cross devices correlation. These rules help to understand the root cause of BGP issues:
+- The network rule [compare-peer-type](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-peer-type.rule) queries the database updated by the rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule), and compares the BGP peer type configured on 2 BGP peers (same peer type should be used)
+- The network rule [compare-as](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-as.rule) queries the database updated by the rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule), and compares the local-as configured on a router with the peer-as configured on one of his BGP peer (same AS should be used)
 
-The network rule [compare-peer-type](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-peer-type.rule) queries the database updated by the rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule), and compares the BGP peer type configured on 2 BGP peers (same peer type should be used)
-
-The network rule [compare-as](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-as.rule) queries the database updated by the rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule), and compares the local-as configured on a router with the peer-as configured on one of his BGP peer (same AS should be used)
-
-The playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook) uses the rule [compare-peer-type](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-peer-type.rule) and the rule rule [compare-as](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-as.rule)  
+The troubleshooting playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook) uses the rule [compare-peer-type](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-peer-type.rule) and the rule rule [compare-as](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-as.rule)  
 
 ## Automated zoom in and zoom out for root cause analysis 
 
