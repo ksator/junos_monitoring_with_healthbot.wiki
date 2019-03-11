@@ -57,7 +57,7 @@ jcluser@vMX-addr-0>
 The monitoring rule shows the issue: 
 ![BGP_monitoring_vmx1_active.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/BGP_monitoring_vmx1_active.png)
 
-The monitoring rule uses `UDA` (user defined action) to automatically instantiated the troubleshooting playbook.  
+The monitoring rule uses `UDA` (user defined action) to **automatically** instantiated the troubleshooting playbook.  
 Healthbot shows the root cause of the issue (AS configuration mismatch between vMX4 local-as and vMX1 remote-as).    
 ![bgp_zoom.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/bgp_zoom.png)
 
