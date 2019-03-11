@@ -9,6 +9,7 @@ If a BGP session state moves to a non established state, the devices rule [check
 ## troubleshooting rules/playbook
 
 These rules process the data stored in the database with a cross devices correlation.  
+These rules help to understand the root cause of BGP issues.   
 
 The network rule [compare-peer-type](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-peer-type.rule) queries the database updated by the rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule), and compares the BGP peer type configured on 2 BGP peers (same peer type should be used)
 
@@ -20,7 +21,9 @@ The playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_wi
 
 Instanciate the monitoring playbook [bgp-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-using-openconfig.playbook).    
 
-If a BGP session state moves to a non established state, the devices rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule) will automatically instanciate a BGP troubleshooting playbook.   
+Do not instanciate the BGP troubleshooting playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook)   
+
+If a BGP session state moves to a non established state, the devices rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule) will automatically instanciate a BGP troubleshooting playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook)   
 
 ## Automated zoom in demo
 
