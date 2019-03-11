@@ -15,11 +15,9 @@ The troubleshooting playbook [bgp-troubleshooting](https://github.com/ksator/jun
 
 ## Automated zoom in and zoom out for root cause analysis 
 
-Instanciate the monitoring playbook [bgp-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-using-openconfig.playbook).    
-
-Do not instanciate the BGP troubleshooting playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook)   
-
-If a BGP session state moves to a non established state, the devices rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule) will automatically instanciate a BGP troubleshooting playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook)   
+- Instanciate the monitoring playbook [bgp-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-using-openconfig.playbook).    
+- Do not instanciate the BGP troubleshooting playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook)   
+- If a BGP session state moves to a non established state, the devices rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule) will automatically instanciate a BGP troubleshooting playbook [bgp-troubleshooting](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-troubleshooting.playbook)   
 
 ## Automated zoom in demo
 
