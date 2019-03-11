@@ -13,7 +13,7 @@ These rules do not collect data from devices. They process the data stored in th
 
 The troubleshooting playbook [bgp-zoom](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-zoom.playbook) uses the network rule [troubleshooting-as](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/troubleshooting-as) and the network rule [troubleshooting-peer-type](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/troubleshooting-peer-type)
 
-## Automated zoom in and zoom out for root cause analysis 
+## Workflow overview 
 
 - Instanciate the BGP **monitoring** playbook [bgp-monitoring-with-automatic-zoom](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-monitoring-with-automatic-zoom.playbook).    
 - Do not instanciate the BGP **troubleshooting** playbook [bgp-zoom](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-zoom.playbook)   
