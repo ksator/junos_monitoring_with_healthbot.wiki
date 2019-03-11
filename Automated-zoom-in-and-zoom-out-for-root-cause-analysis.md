@@ -23,3 +23,6 @@ Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn St
 
 jcluser@vMX-addr-0>
 ```
+![vmx1_monitoring.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/vmx1_monitoring.png) 
+ 
+![bgp_troubleshooting.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/bgp_troubleshooting.png) 
