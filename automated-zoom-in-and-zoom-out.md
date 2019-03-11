@@ -1,4 +1,4 @@
-Let's connect on the vMX1 and apply a configuration change in order to break the BGP session session between vMX1 and vMX4
+Let's connect on the vMX1 and apply a wrong configuration change in order to break the BGP session session between vMX1 and vMX4
 ```
 jcluser@vMX-addr-0# show | compare
 [edit protocols bgp group underlay neighbor 192.168.1.1]
