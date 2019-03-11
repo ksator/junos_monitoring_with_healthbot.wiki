@@ -23,6 +23,9 @@ Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn St
 
 jcluser@vMX-addr-0>
 ```
+The monitoring rule shows the issue: 
 ![vmx1_monitoring.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/vmx1_monitoring.png) 
- 
+
+The monitoring rule uses `UDA` (user defined action) to automatically instantiated the troubleshooting rules.  
+These rules show the root cause of the issue.    
 ![bgp_troubleshooting.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/bgp_troubleshooting.png) 
