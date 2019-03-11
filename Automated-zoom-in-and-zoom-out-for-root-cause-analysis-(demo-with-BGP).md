@@ -21,7 +21,15 @@ The troubleshooting playbook [bgp-zoom](https://github.com/ksator/junos_monitori
 
 ## Automated zoom in demo
 
-Let's connect on the vMX1 and apply a bad configuration change in order to break the BGP session session between vMX1 and vMX4
+Instanciate the BGP **monitoring** playbook [bgp-monitoring-with-automatic-zoom](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/playbooks/bgp-monitoring-with-automatic-zoom.playbook).    
+
+All BGP sessions are established. Healthbot GUI shows all devices are in a good state. Also there is no network group configured.   
+
+![BGP_monitoring_dashboard.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/BGP_monitoring_dashboard.png)  
+
+![BGP_monitoring_vmx1.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/BGP_monitoring_vmx1.png)  
+
+Let's break a BGP session. Let's connect on the vMX1 and apply a bad configuration change in order to break the BGP session session between vMX1 and vMX4
 ```
 jcluser@vMX-addr-0# show | compare
 [edit protocols bgp group underlay neighbor 192.168.1.1]
