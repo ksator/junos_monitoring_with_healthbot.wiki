@@ -32,6 +32,8 @@ Run the python script [bgp_troubleshooting.py](https://github.com/ksator/junos_m
 - vmx3 <-> vmx6
 - vmx3 <-> vmx7
 
+Healthbot shows the root cause of the issue (AS configuration mismatch between vMX4 local-as and vMX1 remote-as) 
+
 ![bgp-troubleshooting.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/bgp-troubleshooting.png)  
 
 
