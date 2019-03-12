@@ -112,7 +112,46 @@ loaded healthbot configuration for the network group: MTU
 healthbot configuration commited!
 $
 ```
-![MTU.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU.png)
+
+![MTU_1514.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU_1514.png)
+![MTU-mismatch.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU-mismatch.png)  
+![MTU-mismatch-fixed.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU-mismatch-fixed.png) 
+
+
+vMX1: let's change the MTU on the vMX1 interface to vMX4
+
+```
+$ ssh 100.123.1.0
+Password:
+Last login: Mon Mar 11 17:23:00 2019 from 100.123.35.0
+--- JUNOS 18.2R1.9 Kernel 64-bit  JNPR-11.0-20180614.6c3f819_buil
+jcluser@vMX-addr-0> edit
+Entering configuration mode
+
+[edit]
+jcluser@vMX-addr-0# set interfaces ge-0/0/0 mtu 1300
+
+[edit]
+jcluser@vMX-addr-0# commit and-quit
+commit complete
+Exiting configuration mode
+
+jcluser@vMX-addr-0>
+```
+
+vMX4: let's check the MTU
+```
+$ ssh 100.123.1.3
+Password:
+--- JUNOS 18.2R1.9 Kernel 64-bit  JNPR-11.0-20180614.6c3f819_buil
+jcluser@vMX-addr-3> show configuration | compare rollback 1
+[edit interfaces ge-0/0/0]
++   mtu 1300;
+
+jcluser@vMX-addr-3> show system commit
+0   2019-03-12 13:46:41 UTC by jcluser via netconf
+
+```
 
 Healthbot will collect the MTU on the interfaces between spines and leaves.  
 In case of MTU mismatch on a link, Healthbot will detect the issue (cross devices correlation) and will fix the MTU mismatch (closed loop automation): It will change the junos configuration to enforce the same MTU across the 2 connected interfaces (in that demo, it will enforce the minimum MTU).  
