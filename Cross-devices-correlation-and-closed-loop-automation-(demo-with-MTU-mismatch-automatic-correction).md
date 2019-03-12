@@ -112,11 +112,13 @@ loaded healthbot configuration for the network group: MTU
 healthbot configuration commited!
 $
 ```
-
+Healthbot is collecting the MTU on the interfaces between spines and leaves.  
+There is currently no MTU mismatch.   
 ![MTU_1514.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU_1514.png)
 
+In case of MTU mismatch on a link, Healthbot will detect the issue (cross devices correlation) and will fix the MTU mismatch (closed loop automation): it will change the junos configuration to enforce the same MTU across the 2 connected interfaces (in that demo, it will enforce the minimum MTU). 
 
-vMX1: let's change the MTU on the vMX1 interface to vMX4
+let's connect on vMX1 device, and let's change the MTU on its interface to vMX4. This will create an MTU mismatch issue (between vMX1 and vMX4).   
 
 ```
 $ ssh 100.123.1.0
@@ -136,10 +138,14 @@ Exiting configuration mode
 
 jcluser@vMX-addr-0>
 ```
+Healthbot detected the issue 
 ![MTU-mismatch.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU-mismatch.png)  
+
+Healthbot fixed the issue
 ![MTU-mismatch-fixed.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU-mismatch-fixed.png) 
 
-vMX4: let's check the MTU
+
+Let's connect on vMX4 to verify 
 ```
 $ ssh 100.123.1.3
 Password:
@@ -153,6 +159,4 @@ jcluser@vMX-addr-3> show system commit
 
 ```
 
-Healthbot will collect the MTU on the interfaces between spines and leaves.  
-In case of MTU mismatch on a link, Healthbot will detect the issue (cross devices correlation) and will fix the MTU mismatch (closed loop automation): It will change the junos configuration to enforce the same MTU across the 2 connected interfaces (in that demo, it will enforce the minimum MTU).  
  
