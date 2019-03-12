@@ -114,8 +114,6 @@ $
 ```
 
 ![MTU_1514.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU_1514.png)
-![MTU-mismatch.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU-mismatch.png)  
-![MTU-mismatch-fixed.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU-mismatch-fixed.png) 
 
 
 vMX1: let's change the MTU on the vMX1 interface to vMX4
@@ -138,6 +136,8 @@ Exiting configuration mode
 
 jcluser@vMX-addr-0>
 ```
+![MTU-mismatch.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU-mismatch.png)  
+![MTU-mismatch-fixed.png](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/resources/MTU-mismatch-fixed.png) 
 
 vMX4: let's check the MTU
 ```
