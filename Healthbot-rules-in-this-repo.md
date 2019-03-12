@@ -19,6 +19,14 @@ The rule [collect-interfaces-mtu](https://github.com/ksator/junos_monitoring_wit
 
 The rule [compare-interfaces-mtu](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/compare-interfaces-mtu.rule)  queries the database updated by the rule [collect-interfaces-mtu](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/collect-interfaces-mtu.rule), compares the mtu of 2 connected interfaces, and in case of mtu mismacth, it changes the junos configuration to enforce the same mtu across the 2 connected interfaces  
 
+## Automated zoom in for root cause analysis 
+
+The devices rule [check-bgp-state-with-automatic-zoom](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-with-automatic-zoom.rule) collects BGP details, store data in the database, and monitor sessions state. This rule doesnt run advanced tests (no cross devices correlation for root cause analysis, just BGP sessions state monitoring). If a BGP session state moves to a non established state, this rule automatically instanciates a playbook with BGP troubleshooting rules.   
+
+These BGP troubleshooting rules do not collect data from devices. They process the data stored in the database, with a cross devices correlation. These rules help to understand the root cause of BGP issues:
+- The network rule [troubleshooting-peer-type](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/troubleshooting-peer-type) queries the database updated by the rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule), and compares the BGP peer type configured on 2 BGP peers (same peer type should be used)
+- The network rule [troubleshooting-as](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/troubleshooting-as) queries the database updated by the rule [check-bgp-state-using-openconfig](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-state-using-openconfig.rule), and compares the local-as configured on a router with the peer-as configured on one of his BGP peer (same AS should be used)
+
 ## Machine learning 
 
 The rule [check-bgp-routes-with-3-sigma](https://github.com/ksator/junos_monitoring_with_healthbot/blob/master/rules/check-bgp-routes-with-3-sigma.rule) uses Openconfig to monitor the number of bgp prefixes received, and uses **3 sigma** machine learning algorithm to indicate if the current value is normal or not.  
